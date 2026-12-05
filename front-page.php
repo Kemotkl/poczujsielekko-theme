@@ -39,7 +39,7 @@ $ebook_url = function_exists( 'psl_product' ) && psl_product( 'PSL-EBOOK-IO' ) ?
 	<section class="ebook-teaser">
 		<div class="container ebook-grid">
 			<div>
-				<span class="eyebrow">Dlaczego warto mi zaufać?<br>Kim jestem? Nazywam się</span>
+				<span class="eyebrow">Mój e-book</span>
 				<h2>Dieta z Głową<br>Zacznij Jeść Mądrzej</h2>
 				<p>Mój e-book „Insulinooporność to nie wyrok!” to praktyczny przewodnik, który krok po kroku pokaże Ci, jak jeść smacznie i zdrowo, odzyskać energię i lepsze samopoczucie.</p>
 				<a class="btn btn--white" href="<?php echo esc_url( $ebook_url ); ?>">Czytaj więcej</a>

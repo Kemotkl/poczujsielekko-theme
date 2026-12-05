@@ -467,3 +467,8 @@ p{margin:0 0 1em}
 .meta-grid>*,.blog-grid>*,.testimonials>*,.offer-grid>*,.clients-grid>*,.products-row>*,.hero-grid>*,.about-grid>*{min-width:0}
 @media (max-width:900px){.meta-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.meta-photo figcaption{font-size:.62rem;padding:6px 8px;gap:4px}.meta-photo figcaption span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+/* 1.0.2: more side padding on tablets/small laptops; photo bleed only on wide screens */
+@media (min-width:768px){.container{width:min(100% - 64px,var(--container))}}
+@media (max-width:1399px){.about-photo img{margin-left:0}}
+@media (max-width:640px){.meta-photo figcaption{font-size:12px}}
+.pay-logos .p24{font-size:12px}
