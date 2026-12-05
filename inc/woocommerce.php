@@ -44,38 +44,36 @@ function psl_money( $amount ) {
 }
 
 /**
- * Product tile (used on the shop page).
+ * Product tile (shop, home teaser).
  */
-function psl_product_tile( $product, $show_bruto = false ) {
+function psl_product_tile( $product ) {
 	if ( ! $product ) {
 		return;
 	}
-	$img = $product->get_image_id() ? wp_get_attachment_image( $product->get_image_id(), 'woocommerce_thumbnail', false, array( 'loading' => 'lazy' ) ) : '';
+	$img = $product->get_image_id() ? wp_get_attachment_image( $product->get_image_id(), 'woocommerce_thumbnail', false, array( 'loading' => 'lazy', 'alt' => '' ) ) : '';
 	?>
-	<div class="product-tile">
-		<div class="thumb">
-		<a href="<?php echo esc_url( $product->get_permalink() ); ?>" tabindex="-1">
-			<?php echo $img; // phpcs:ignore ?>
-		</a>
-		<?php
-		printf(
-			'<a href="%s" data-quantity="1" class="add-plus add_to_cart_button ajax_add_to_cart" data-product_id="%d" data-product_sku="%s" aria-label="%s" rel="nofollow">+</a>',
-			esc_url( $product->add_to_cart_url() ),
-			(int) $product->get_id(),
-			esc_attr( $product->get_sku() ),
-			esc_attr( sprintf( 'Dodaj „%s” do koszyka', $product->get_name() ) )
-		);
-		?>
-		</div>
+	<article class="product-tile reveal">
+		<a class="thumb" href="<?php echo esc_url( $product->get_permalink() ); ?>" tabindex="-1" aria-hidden="true"><?php echo $img; // phpcs:ignore ?></a>
 		<h3><a href="<?php echo esc_url( $product->get_permalink() ); ?>"><?php echo esc_html( $product->get_name() ); ?></a></h3>
-		<div class="p">
-			<?php echo esc_html( psl_money( $product->get_price() ) ); ?>
-			<?php if ( $product->is_on_sale() ) : ?>
-				<del><?php echo esc_html( psl_money( $product->get_regular_price() ) ); ?></del>
-			<?php endif; ?>
-			<?php if ( $show_bruto ) : ?><small>brutto</small><?php endif; ?>
+		<div class="tile-foot">
+			<div class="p">
+				<?php echo esc_html( psl_money( $product->get_price() ) ); ?>
+				<?php if ( $product->is_on_sale() ) : ?>
+					<del><?php echo esc_html( psl_money( $product->get_regular_price() ) ); ?></del>
+				<?php endif; ?>
+			</div>
+			<?php
+			printf(
+				'<a href="%s" data-quantity="1" class="add-plus add_to_cart_button ajax_add_to_cart" data-product_id="%d" data-product_sku="%s" aria-label="%s" rel="nofollow">%s</a>',
+				esc_url( $product->add_to_cart_url() ),
+				(int) $product->get_id(),
+				esc_attr( $product->get_sku() ),
+				esc_attr( sprintf( 'Dodaj „%s” do koszyka', $product->get_name() ) ),
+				psl_line_icon( 'cart', 20, 1.8 ) // phpcs:ignore
+			);
+			?>
 		</div>
-	</div>
+	</article>
 	<?php
 }
 
@@ -115,10 +113,10 @@ remove_action( 'woocommerce_before_main_content', 'woocommerce_output_content_wr
 remove_action( 'woocommerce_after_main_content', 'woocommerce_output_content_wrapper_end', 10 );
 remove_action( 'woocommerce_sidebar', 'woocommerce_get_sidebar', 10 );
 add_action( 'woocommerce_before_main_content', function () {
-	echo '<div class="section bg-cream" style="padding-top:20px"><div class="container"><div class="entry">';
+	echo '<section class="section woo-wrap"><div class="container"><div class="entry entry--woo">';
 }, 10 );
 add_action( 'woocommerce_after_main_content', function () {
-	echo '</div></div></div>';
+	echo '</div></div></section>';
 }, 10 );
 
 /**

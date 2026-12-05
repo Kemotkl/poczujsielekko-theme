@@ -42,3 +42,43 @@ function psl_illustration_diets() {
 function psl_illustration_ebooks() {
 	return '<svg viewBox="0 0 150 130" aria-hidden="true"><ellipse cx="80" cy="122" rx="58" ry="6" fill="#000" opacity=".06"/><path d="M118 104c14-6 18-26 6-34-2 14-8 24-20 30z" fill="#6d9b4c"/><rect x="50" y="12" width="66" height="96" rx="6" fill="#f5a623"/><rect x="50" y="12" width="10" height="96" rx="3" fill="#e08e0b"/><path d="M96 104v16l5-4 5 4v-16z" fill="#d6332a"/><path d="M72 68h26v8H72z" fill="#fff"/><path d="M85 44a9 9 0 00-16 6 7 7 0 004 12h24a7 7 0 004-12 9 9 0 00-16-6z" fill="#fff"/><rect x="26" y="14" width="10" height="84" rx="4" fill="#1f8e8f"/><path d="M26 98h10l-5 14z" fill="#f2c14e"/><rect x="26" y="26" width="10" height="5" fill="#0f6d6e"/></svg>';
 }
+
+/**
+ * Line icons (stroke) used by the 2026 layout.
+ */
+function psl_line_icon( $name, $size = 24, $sw = 1.6 ) {
+	$p = array(
+		'hand'   => '<path d="M12 21c-4-2-7-5-7-9 0-3 2-5 4-5 1.5 0 2.5 1 3 2 .5-1 1.5-2 3-2 2 0 4 2 4 5 0 4-3 7-7 9Z"/><path d="M12 9v8"/>',
+		'apple'  => '<path d="M12 7c-2-1.5-6-1-6.5 3.5C5 15 8 20 10 20c1 0 1.3-.5 2-.5s1 .5 2 .5c2 0 5-5 4.5-9.5C18 6 14 5.5 12 7Z"/><path d="M12 7c0-2 1-3.5 3-4"/>',
+		'heart'  => '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10Z"/>',
+		'sprout' => '<path d="M12 21v-9"/><path d="M12 12C12 8 9 5 4 5c0 4 3 7 8 7Z"/><path d="M12 12c0-3 2.5-6 7-6 0 3.5-2.5 6-7 6Z"/>',
+		'clip'   => '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9z"/><path d="M8.5 11h7M8.5 14h7M8.5 17h4"/>',
+		'arrow'  => '<path d="M5 12h14M13 6l6 6-6 6"/>',
+		'check'  => '<path d="m5 12 4.5 4.5L19 7"/>',
+		'plus'   => '<path d="M12 5v14M5 12h14"/>',
+		'cart'   => '<path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+		'menu'   => '<path d="M4 7h16M4 12h16M4 17h16"/>',
+		'close'  => '<path d="M6 6l12 12M18 6 6 18"/>',
+		'mail'   => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+		'phone'  => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/>',
+		'up'     => '<path d="M12 19V5M6 11l6-6 6 6"/>',
+		'star'   => '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z" fill="currentColor" stroke="none"/>',
+		'x'      => '<path d="M7 7l10 10M17 7 7 17"/>',
+	);
+	if ( ! isset( $p[ $name ] ) ) {
+		return '';
+	}
+	return '<svg class="ico" width="' . (int) $size . '" height="' . (int) $size . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' . esc_attr( $sw ) . '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $p[ $name ] . '</svg>';
+}
+
+/**
+ * Decorative leaf sprig.
+ */
+function psl_leaf_deco( $class = '' ) {
+	$leaves = array( array( 128, 60, '-40-5-60 20-62 45 30 5 55-15 62-45Z' ), array( 140, 40, '30-10 50 5 55 30-30 5-50-10-55-30Z' ), array( 115, 110, '-45 0-62 28-60 52 32 0 55-22 60-52Z' ), array( 126, 100, '32-5 52 15 54 40-32 0-50-18-54-40Z' ), array( 106, 165, '-45 5-58 35-55 58 32-2 52-28 55-58Z' ), array( 110, 160, '30 0 50 22 50 48-30-3-48-24-50-48Z' ) );
+	$out    = '<svg class="leaf-deco ' . esc_attr( $class ) . '" viewBox="0 0 200 260" aria-hidden="true" focusable="false"><path d="M100 255C98 180 105 90 150 10" stroke="#8FA383" stroke-width="3" fill="none"/>';
+	foreach ( $leaves as $l ) {
+		$out .= '<path d="M' . $l[0] . ' ' . $l[1] . 'c' . $l[2] . '" fill="#A9B99C" opacity=".75"/>';
+	}
+	return $out . '</svg>';
+}

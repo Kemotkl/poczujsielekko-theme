@@ -1,33 +1,33 @@
 <?php
 /**
- * Latest posts grid. $args['cards'] = true for white cards with meta.
+ * Siatka wpisów. $args['query'] = WP_Query (domyślnie 3 najnowsze).
  *
  * @package psl
  */
-$cards = ! empty( $args['cards'] );
-$q     = isset( $args['query'] ) ? $args['query'] : new WP_Query( array( 'posts_per_page' => 3, 'ignore_sticky_posts' => true ) );
+$q = isset( $args['query'] ) ? $args['query'] : new WP_Query( array( 'posts_per_page' => 3, 'ignore_sticky_posts' => true ) );
 if ( ! $q->have_posts() ) {
 	return;
 }
 ?>
-<div class="blog-grid<?php echo $cards ? ' blog-grid--cards' : ''; ?>">
+<div class="post-grid">
 	<?php
 	while ( $q->have_posts() ) :
 		$q->the_post();
+		$cats = get_the_category();
 		?>
-		<article class="post-card">
+		<article class="post-card reveal">
 			<a class="post-card__img" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
 				<?php
 				if ( has_post_thumbnail() ) {
-					the_post_thumbnail( 'psl-card', array( 'loading' => 'lazy' ) );
+					the_post_thumbnail( 'psl-card', array( 'loading' => 'lazy', 'alt' => '' ) );
 				}
 				?>
 			</a>
 			<div class="post-card__body">
-				<?php if ( $cards ) { psl_post_meta(); } ?>
+				<span class="post-card__meta"><?php echo esc_html( $cats ? $cats[0]->name : 'Blog' ); ?> · <?php echo esc_html( get_the_date( 'j F Y' ) ); ?></span>
 				<h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
-				<p><?php echo esc_html( wp_trim_words( get_the_excerpt(), 10, '…' ) ); ?></p>
-				<a class="more-link" href="<?php the_permalink(); ?>">Dowiedz się więcej<?php echo $cards ? psl_icon( 'arrow' ) : ''; // phpcs:ignore ?></a>
+				<p><?php echo esc_html( wp_trim_words( get_the_excerpt(), 16, '…' ) ); ?></p>
+				<a class="text-link" href="<?php the_permalink(); ?>">Czytaj dalej <?php echo psl_line_icon( 'arrow', 14, 2 ); // phpcs:ignore ?><span class="screen-reader-text">: <?php the_title(); ?></span></a>
 			</div>
 		</article>
 		<?php

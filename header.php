@@ -9,8 +9,9 @@
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="theme-color" content="#ff7a0f">
+	<meta name="theme-color" content="#2E4A2C">
 	<link rel="icon" href="<?php echo psl_img( 'favicon.png' ); ?>" type="image/png">
+	<script>document.documentElement.className+=' js';</script>
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
@@ -19,38 +20,36 @@
 
 <header class="site-header">
 	<div class="header-inner">
-		<?php $email = psl_opt( 'email' ); ?>
-		<?php if ( $email ) : ?>
-			<a class="header-mail" href="mailto:<?php echo esc_attr( antispambot( $email ) ); ?>"><?php echo psl_icon( 'mail' ); // phpcs:ignore ?><span><?php echo esc_html( antispambot( $email ) ); ?></span></a>
-		<?php else : ?>
-			<a class="header-mail" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Poczuj się lekko – strona główna"><img src="<?php echo psl_img( 'logo.webp' ); ?>" alt="" width="40" height="33" style="width:40px"></a>
-		<?php endif; ?>
+		<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Poczuj się lekko – strona główna">
+			<img src="<?php echo psl_img( 'logo.webp' ); ?>" alt="" width="64" height="51">
+			<span class="brand-text"><b>Poczuj się lekko</b><small>Dietetyka · Aleksandra Łapanowska</small></span>
+		</a>
 
-		<div class="header-right">
-			<?php $social = psl_social_links(); ?>
-			<?php if ( $social ) : ?>
-				<div class="header-social"><?php echo $social; // phpcs:ignore ?></div>
+		<nav id="site-nav" class="main-nav" aria-label="Menu główne">
+			<?php
+			wp_nav_menu( array(
+				'theme_location' => 'primary',
+				'container'      => false,
+				'fallback_cb'    => 'psl_primary_fallback',
+				'depth'          => 1,
+			) );
+			?>
+			<a class="btn btn--sm nav-cta-mobile" href="<?php echo esc_url( psl_page_url( 'wspolpraca' ) ); ?>#oferta">Umów się na konsultację <?php echo psl_line_icon( 'arrow', 16, 2 ); // phpcs:ignore ?></a>
+		</nav>
+
+		<div class="header-actions">
+			<a class="btn btn--sm header-cta" href="<?php echo esc_url( psl_page_url( 'wspolpraca' ) ); ?>#oferta">Umów się na konsultację <?php echo psl_line_icon( 'arrow', 16, 2 ); // phpcs:ignore ?></a>
+			<?php if ( function_exists( 'wc_get_cart_url' ) ) : ?>
+				<?php $count = psl_cart_count(); ?>
+				<a class="icon-btn cart-link" href="<?php echo esc_url( wc_get_cart_url() ); ?>" aria-label="Koszyk">
+					<?php echo psl_line_icon( 'cart', 22, 1.8 ); // phpcs:ignore ?>
+					<span class="cart-count" data-count="<?php echo (int) $count; ?>"><?php echo (int) $count; ?></span>
+				</a>
 			<?php endif; ?>
-			<button class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Otwórz menu">
-				<span class="ico-open"><?php echo psl_icon( 'menu' ); // phpcs:ignore ?></span>
+			<button class="icon-btn nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Otwórz menu">
+				<span class="ico-open"><?php echo psl_line_icon( 'menu', 22, 1.8 ); // phpcs:ignore ?></span>
+				<span class="ico-close"><?php echo psl_line_icon( 'close', 22, 1.8 ); // phpcs:ignore ?></span>
 			</button>
-			<nav id="site-nav" class="main-nav" aria-label="Menu główne">
-				<?php
-				wp_nav_menu( array(
-					'theme_location' => 'primary',
-					'container'      => false,
-					'fallback_cb'    => 'psl_primary_fallback',
-					'depth'          => 1,
-				) );
-				?>
-				<?php if ( function_exists( 'wc_get_cart_url' ) ) : ?>
-					<?php $count = psl_cart_count(); ?>
-					<a class="cart-link" href="<?php echo esc_url( wc_get_cart_url() ); ?>" aria-label="Koszyk">
-						<?php echo psl_icon( 'bag' ); // phpcs:ignore ?>
-						<span class="cart-count" data-count="<?php echo (int) $count; ?>"><?php echo (int) $count; ?></span>
-					</a>
-				<?php endif; ?>
-			</nav>
 		</div>
 	</div>
 </header>

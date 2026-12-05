@@ -1,19 +1,25 @@
 <?php
 /**
- * Testimonials.
+ * Opinie.
  *
  * @package psl
  */
 ?>
-<section class="section" id="opinie" style="padding-top:40px">
+<section class="section" id="opinie">
 	<div class="container">
-		<h2 class="center title-orange" style="max-width:720px;margin-inline:auto">Jakie opinie wyrażają moi podopieczni po zakończeniu współpracy?</h2>
-		<div class="testimonials" style="max-width:940px;margin-inline:auto">
-			<?php foreach ( psl_testimonials() as $t ) : ?>
-				<blockquote class="testimonial" style="margin:0">
-					<div class="stars" aria-label="Ocena 5 na 5">★★★★★</div>
-					<p><?php echo esc_html( $t[0] ); ?></p>
-					<footer><span class="avatar" aria-hidden="true"><?php echo esc_html( mb_substr( $t[1], 0, 1 ) ); ?></span><?php echo esc_html( $t[1] ); ?></footer>
+		<div class="section-head">
+			<span class="eyebrow eyebrow--rule">Opinie</span>
+			<h2>Co mówią moje podopieczne?</h2>
+		</div>
+		<div class="testimonials">
+			<?php
+			foreach ( psl_testimonials() as $t ) :
+				$parts = array_map( 'trim', explode( ',', $t[1], 2 ) );
+				?>
+				<blockquote class="testimonial reveal">
+					<div class="stars" role="img" aria-label="Ocena 5 na 5"><?php echo str_repeat( psl_line_icon( 'star', 16 ), 5 ); // phpcs:ignore ?></div>
+					<p>„<?php echo esc_html( $t[0] ); ?>”</p>
+					<footer><span class="avatar" aria-hidden="true"><?php echo esc_html( mb_substr( $parts[0], 0, 1 ) ); ?></span><span><b><?php echo esc_html( $parts[0] ); ?></b><?php echo isset( $parts[1] ) ? esc_html( $parts[1] ) : ''; ?></span></footer>
 				</blockquote>
 			<?php endforeach; ?>
 		</div>

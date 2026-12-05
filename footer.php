@@ -7,103 +7,63 @@
 
 $email = psl_opt( 'email' );
 $phone = psl_opt( 'phone' );
-
-function psl_footer_menu( $location, $fallback ) {
-	if ( has_nav_menu( $location ) ) {
-		wp_nav_menu( array( 'theme_location' => $location, 'container' => false, 'depth' => 1 ) );
-		return;
-	}
-	echo '<ul>';
-	foreach ( $fallback as $label => $url ) {
-		echo '<li><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></li>';
-	}
-	echo '</ul>';
-}
 ?>
 </main>
 
 <footer class="site-footer">
-	<div class="container footer-grid">
-		<div class="footer-brand">
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo psl_img( 'logo-white.webp' ); ?>" alt="Poczuj się lekko" width="130" height="106" loading="lazy"></a>
-			<strong>Newsletter</strong>
-			<p>Zostań z nami na dłużej<br>obserwuj nas w social mediach!</p>
-			<?php $social = psl_social_links( array( 'facebook', 'instagram', 'youtube', 'tiktok' ) ); ?>
+	<div class="container">
+		<div class="footer-top">
+			<a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="Poczuj się lekko – strona główna">
+				<img src="<?php echo psl_img( 'logo.webp' ); ?>" alt="" width="56" height="45" loading="lazy">
+				<span class="brand-text"><b>Poczuj się lekko</b><small>Dietetyka · Aleksandra Łapanowska</small></span>
+			</a>
+			<nav class="footer-nav" aria-label="Menu w stopce">
+				<?php
+				if ( has_nav_menu( 'footer_menu' ) ) {
+					wp_nav_menu( array( 'theme_location' => 'footer_menu', 'container' => false, 'depth' => 1 ) );
+				} else {
+					psl_primary_fallback();
+				}
+				?>
+			</nav>
+			<?php $social = psl_social_links( array( 'instagram', 'facebook', 'tiktok', 'youtube' ) ); ?>
 			<?php if ( $social ) : ?>
 				<div class="footer-social"><?php echo $social; // phpcs:ignore ?></div>
 			<?php endif; ?>
+			<a class="icon-btn to-top" href="#main" aria-label="Wróć na górę strony"><?php echo psl_line_icon( 'up', 20, 1.8 ); // phpcs:ignore ?></a>
 		</div>
 
-		<div class="footer-contact-col">
-			<h4>Kontakt</h4>
-			<ul class="footer-contact">
-				<li><?php echo psl_icon( 'pin' ); // phpcs:ignore ?>Poczuj się lekko, Aleksandra Łapanowska</li>
+		<div class="footer-mid">
+			<div class="footer-contact">
 				<?php if ( $email ) : ?>
-					<li><?php echo psl_icon( 'mail' ); // phpcs:ignore ?><a href="mailto:<?php echo esc_attr( antispambot( $email ) ); ?>"><?php echo esc_html( antispambot( $email ) ); ?></a></li>
+					<a href="mailto:<?php echo esc_attr( antispambot( $email ) ); ?>"><?php echo psl_line_icon( 'mail', 18 ); // phpcs:ignore ?><?php echo esc_html( antispambot( $email ) ); ?></a>
 				<?php endif; ?>
 				<?php if ( $phone ) : ?>
-					<li><?php echo psl_icon( 'phone' ); // phpcs:ignore ?><a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ); ?>"><?php echo esc_html( $phone ); ?></a></li>
+					<a href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $phone ) ); ?>"><?php echo psl_line_icon( 'phone', 18 ); // phpcs:ignore ?><?php echo esc_html( $phone ); ?></a>
 				<?php endif; ?>
-				<li style="margin-top:8px"><?php echo psl_icon( 'card' ); // phpcs:ignore ?>Metody Płatności</li>
+			</div>
+			<ul class="footer-links">
+				<li><a href="<?php echo esc_url( get_privacy_policy_url() ? get_privacy_policy_url() : psl_page_url( 'polityka-prywatnosci' ) ); ?>">Polityka prywatności i cookies</a></li>
+				<li><a href="<?php echo esc_url( psl_page_url( 'regulamin' ) ); ?>">Regulamin sklepu</a></li>
+				<?php if ( function_exists( 'wc_get_page_permalink' ) ) : ?>
+					<li><a href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>">Moje konto</a></li>
+				<?php endif; ?>
 			</ul>
+		</div>
+
+		<div class="footer-bottom">
+			<span>Poczuj się lekko © <?php echo esc_html( gmdate( 'Y' ) ); ?> · Wszelkie prawa zastrzeżone</span>
 			<div class="pay-logos" aria-label="Akceptowane metody płatności">
 				<span class="p24">Przelewy<b>24</b></span>
-				<span><img src="<?php echo psl_img( 'pay-applepay.webp' ); ?>" alt="Apple Pay" loading="lazy" width="48" height="24"></span>
-				<span class="pl-pill"><img src="<?php echo psl_img( 'pay-gpay.webp' ); ?>" alt="Google Pay" loading="lazy" width="44" height="22"></span>
-				<span><img src="<?php echo psl_img( 'pay-blik.webp' ); ?>" alt="BLIK" loading="lazy" width="48" height="26"></span>
-				<span><img src="<?php echo psl_img( 'pay-visa.webp' ); ?>" alt="Visa" loading="lazy" width="56" height="18"></span>
-				<span><img src="<?php echo psl_img( 'pay-mastercard.webp' ); ?>" alt="Mastercard" loading="lazy" width="40" height="25"></span>
+				<span><img src="<?php echo psl_img( 'pay-applepay.webp' ); ?>" alt="Apple Pay" loading="lazy" width="37" height="24"></span>
+				<span><img src="<?php echo psl_img( 'pay-gpay.webp' ); ?>" alt="Google Pay" loading="lazy" width="45" height="24"></span>
+				<span><img src="<?php echo psl_img( 'pay-blik.webp' ); ?>" alt="BLIK" loading="lazy" width="51" height="24"></span>
+				<span><img src="<?php echo psl_img( 'pay-visa.webp' ); ?>" alt="Visa" loading="lazy" width="61" height="20"></span>
+				<span><img src="<?php echo psl_img( 'pay-mastercard.webp' ); ?>" alt="Mastercard" loading="lazy" width="38" height="24"></span>
 			</div>
-		</div>
-
-		<div>
-			<h4>Menu</h4>
-			<?php
-			psl_footer_menu( 'footer_menu', array(
-				'Strona Główna' => home_url( '/' ),
-				'O mnie'        => psl_page_url( 'o-mnie' ),
-				'Oferta'        => psl_page_url( 'wspolpraca' ) . '#oferta',
-				'Kontakt'       => psl_page_url( 'kontakt' ),
-			) );
-			?>
-		</div>
-
-		<div>
-			<h4>Informacje</h4>
-			<?php
-			$fallback = array(
-				'Polityka prywatności i Cookies' => get_privacy_policy_url() ? get_privacy_policy_url() : psl_page_url( 'polityka-prywatnosci' ),
-				'Regulamin sklepu'               => psl_page_url( 'regulamin' ),
-			);
-			if ( function_exists( 'wc_get_page_permalink' ) ) {
-				$fallback['Moje konto'] = wc_get_page_permalink( 'myaccount' );
-				$fallback['Koszyk']     = wc_get_cart_url();
-				$fallback['Zamówienie'] = wc_get_checkout_url();
-			}
-			$fallback['Kontakt'] = psl_page_url( 'kontakt' );
-			$fallback['Opinie']  = home_url( '/#opinie' );
-			psl_footer_menu( 'footer_info', $fallback );
-			?>
-		</div>
-
-		<div>
-			<h4>Blog</h4>
-			<?php
-			psl_footer_menu( 'footer_blog', array(
-				'Wiedza' => psl_page_url( 'blog' ),
-				'Porady' => psl_page_url( 'blog' ),
-			) );
-			?>
 		</div>
 	</div>
 </footer>
-<div class="footer-bottom">
-	<div class="container">
-		<strong>Poczuj się lekko ©<?php echo esc_html( gmdate( 'Y' ) ); ?></strong>
-		<span class="sep" aria-hidden="true"></span>
-		<span>Wszelkie prawa zastrzeżone</span>
-	</div>
-</div>
 
 <?php wp_footer(); ?>
 </body>

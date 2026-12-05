@@ -179,7 +179,8 @@ function psl_starter_products() {
 		array( 'sku' => 'PSL-COOP-1', 'name' => 'Współpraca 1-miesięczna', 'price' => '299', 'regular' => '340', 'cat' => 'wspolpraca', 'img' => 'ola.webp', 'order' => 1, 'short' => 'Miesięczna współpraca dietetyczna: wywiad żywieniowy, indywidualny 4-tygodniowy jadłospis, stały kontakt, lista zakupów i zamienników, wymiana posiłków co 14 dni, analiza raportów i dostęp do aplikacji.' ),
 		array( 'sku' => 'PSL-COOP-3', 'name' => 'Współpraca 3-miesięczna', 'price' => '687', 'regular' => '810', 'cat' => 'wspolpraca', 'img' => 'ola.webp', 'order' => 2, 'short' => 'Najczęściej wybierana: 3 miesiące współpracy (229 zł/mies). Wszystko z pakietu miesięcznego + autorski e-book i możliwość płatności ratalnej.' ),
 		array( 'sku' => 'PSL-COOP-6', 'name' => 'Współpraca 6-miesięczna', 'price' => '1254', 'regular' => '1554', 'cat' => 'wspolpraca', 'img' => 'ola.webp', 'order' => 3, 'short' => '6 miesięcy współpracy (209 zł/mies). Wszystko z pakietu miesięcznego + autorski e-book i możliwość płatności ratalnej.' ),
-		// E-book.
+		// E-booki.
+		array( 'sku' => 'PSL-EBOOK-TALERZ', 'name' => 'Talerz bez zgadywania – e-book', 'price' => '129', 'regular' => '', 'cat' => 'ebooki-dietetyczne', 'img' => 'ebook-talerz.webp', 'order' => -1, 'short' => 'Prosty poradnik komponowania zbilansowanych posiłków – zwłaszcza dla osób z insulinoopornością. Wiesz, co wybrać. Wiesz, ile nałożyć.' ),
 		array( 'sku' => 'PSL-EBOOK-IO', 'name' => 'Insulinooporność to nie wyrok! – e-book', 'price' => '200', 'regular' => '259', 'cat' => 'ebooki-dietetyczne', 'img' => 'ebook-cover.webp', 'order' => 0, 'short' => 'Praktyczny przewodnik dla osób z insulinoopornością: jak jeść smacznie, zdrowo i bez stresu. Zrozum ją, aby odzyskać lepsze samopoczucie.' ),
 		// Gotowe diety.
 		array( 'sku' => 'PSL-DIETA-LETNIA', 'name' => 'Dieta letnia', 'price' => '89.99', 'regular' => '', 'cat' => 'gotowe-diety', 'img' => 'product-1.webp', 'order' => 1, 'short' => 'Lekki, sezonowy jadłospis pełen warzyw i owoców – idealny na ciepłe dni.' ),
@@ -192,6 +193,39 @@ function psl_starter_products() {
 		array( 'sku' => 'PSL-JADLOSPIS-IG', 'name' => 'Jadłospis z niskim IG (pakiet wszystkich 5 kaloryczności)', 'price' => '49.99', 'regular' => '89.99', 'cat' => 'ebooki-dietetyczne', 'img' => 'product-7.webp', 'order' => 2, 'short' => 'Jadłospis o niskim indeksie glikemicznym – polecany przy insulinooporności.' ),
 		array( 'sku' => 'PSL-JADLOSPIS-ZAB', 'name' => 'Jadłospis dla Zabieganych (pakiet wszystkich 5 kaloryczności)', 'price' => '49.99', 'regular' => '89.99', 'cat' => 'ebooki-dietetyczne', 'img' => 'product-6.webp', 'order' => 3, 'short' => 'Szybkie posiłki dla osób, które mają mało czasu na gotowanie.' ),
 	);
+}
+
+/**
+ * Create a starter product if its SKU does not exist yet.
+ */
+function psl_create_product( $p, $cat_ids ) {
+	if ( wc_get_product_id_by_sku( $p['sku'] ) ) {
+		return 0;
+	}
+	$product = new WC_Product_Simple();
+	$product->set_name( $p['name'] );
+	$product->set_sku( $p['sku'] );
+	$product->set_status( 'publish' );
+	$product->set_catalog_visibility( 'visible' );
+	$product->set_virtual( true );
+	$product->set_sold_individually( 'wspolpraca' === $p['cat'] );
+	if ( $p['regular'] ) {
+		$product->set_regular_price( $p['regular'] );
+		$product->set_sale_price( $p['price'] );
+	} else {
+		$product->set_regular_price( $p['price'] );
+	}
+	$product->set_short_description( $p['short'] );
+	$product->set_description( $p['short'] );
+	if ( ! empty( $cat_ids[ $p['cat'] ] ) ) {
+		$product->set_category_ids( array( $cat_ids[ $p['cat'] ] ) );
+	}
+	$product->set_menu_order( $p['order'] );
+	$img = psl_import_image( $p['img'], $p['name'] );
+	if ( $img ) {
+		$product->set_image_id( $img );
+	}
+	return $product->save();
 }
 
 /**
@@ -393,32 +427,7 @@ function psl_setup_woocommerce( $terms_page ) {
 
 	// Products.
 	foreach ( psl_starter_products() as $p ) {
-		$id = wc_get_product_id_by_sku( $p['sku'] );
-		if ( $id ) {
-			continue;
-		}
-		$product = new WC_Product_Simple();
-		$product->set_name( $p['name'] );
-		$product->set_sku( $p['sku'] );
-		$product->set_status( 'publish' );
-		$product->set_catalog_visibility( 'visible' );
-		$product->set_virtual( true );
-		$product->set_sold_individually( 'wspolpraca' === $p['cat'] );
-		if ( $p['regular'] ) {
-			$product->set_regular_price( $p['regular'] );
-			$product->set_sale_price( $p['price'] );
-		} else {
-			$product->set_regular_price( $p['price'] );
-		}
-		$product->set_short_description( $p['short'] );
-		$product->set_description( $p['short'] );
-		$product->set_category_ids( array( $cat_ids[ $p['cat'] ] ) );
-		$product->set_menu_order( $p['order'] );
-		$img = psl_import_image( $p['img'], $p['name'] );
-		if ( $img ) {
-			$product->set_image_id( $img );
-		}
-		$product->save();
+		psl_create_product( $p, $cat_ids );
 	}
 
 	// Remove default "Uncategorized" from count clutter: nothing to do.
@@ -571,3 +580,20 @@ add_action( 'init', function () {
 		flush_rewrite_rules();
 	}
 }, 99 );
+
+/**
+ * One-time: e-book „Talerz bez zgadywania” (129 zł) on existing installs.
+ */
+add_action( 'admin_init', function () {
+	if ( get_option( 'psl_talerz_v1' ) || ! current_user_can( 'manage_options' ) || ! class_exists( 'WooCommerce' ) ) {
+		return;
+	}
+	$t   = get_term_by( 'slug', 'ebooki-dietetyczne', 'product_cat' );
+	$ids = array( 'ebooki-dietetyczne' => $t ? (int) $t->term_id : 0 );
+	foreach ( psl_starter_products() as $p ) {
+		if ( 'PSL-EBOOK-TALERZ' === $p['sku'] ) {
+			psl_create_product( $p, $ids );
+		}
+	}
+	update_option( 'psl_talerz_v1', 1 );
+} );

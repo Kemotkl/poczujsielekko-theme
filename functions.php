@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PSL_VERSION', '1.0.5' );
+define( 'PSL_VERSION', '2.0.0' );
 define( 'PSL_DIR', get_template_directory() );
 define( 'PSL_URI', get_template_directory_uri() );
 
@@ -59,7 +59,7 @@ function psl_assets() {
 
 	// Preload heading font.
 	add_action( 'wp_head', function () {
-		echo '<link rel="preload" href="' . esc_url( PSL_URI . '/assets/fonts/eb-garamond-latin-700-normal.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+		echo '<link rel="preload" href="' . esc_url( PSL_URI . '/assets/fonts/dm-serif-display-latin-normal.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
 	}, 1 );
 }
 add_action( 'wp_enqueue_scripts', 'psl_assets' );
@@ -100,9 +100,9 @@ function psl_primary_fallback() {
 		home_url( '/' )              => 'Strona Główna',
 		psl_page_url( 'wspolpraca' ) => 'Współpraca',
 		psl_page_url( 'o-mnie' )     => 'O Mnie',
-		psl_page_url( 'kontakt' )    => 'Kontakt',
 		psl_page_url( 'blog' )       => 'Blog',
 		psl_shop_url()               => 'Sklep',
+		psl_page_url( 'kontakt' )    => 'Kontakt',
 	);
 	echo '<ul id="primary-menu" class="menu">';
 	foreach ( $items as $url => $label ) {

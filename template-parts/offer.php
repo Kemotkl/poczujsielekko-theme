@@ -4,55 +4,53 @@
  *
  * @package psl
  */
-$base = array(
+$base  = array(
 	'Wywiad żywieniowy w formie ankiety online',
 	'Indywidualny 4-tygodniowy jadłospis',
 	'Stały kontakt',
 	'Zalecenia żywieniowe i ewentualna suplementacja',
 	'Lista zakupów',
 	'Lista zamienników',
-	'Regularna wymiana posiłków, które Ci się znudziły (co 14 dni)',
-	'Co dwutygodniowa analiza raportów',
+	'Wymiana posiłków, które Ci się znudziły (co 14 dni)',
+	'Analiza raportów co dwa tygodnie',
 	'Dostęp do aplikacji',
 );
-$extra = array( 'Autorski ebook', 'Możliwość płatności ratalnej' );
+$extra = array( 'Autorski e-book', 'Możliwość płatności ratalnej' );
 $packs = array(
-	array( 'sku' => 'PSL-COOP-1', 'title' => 'Współpraca 1 - miesięczna', 'month' => 299, 'old' => 340, 'months' => 1, 'featured' => false, 'items' => $base ),
-	array( 'sku' => 'PSL-COOP-3', 'title' => 'Współpraca 3 - miesięczna', 'month' => 229, 'old' => 270, 'months' => 3, 'featured' => true, 'items' => array_merge( $base, $extra ) ),
-	array( 'sku' => 'PSL-COOP-6', 'title' => 'Współpraca 6 - miesięczna', 'month' => 209, 'old' => 259, 'months' => 6, 'featured' => false, 'items' => array_merge( $base, $extra ) ),
+	array( 'sku' => 'PSL-COOP-1', 'title' => '1 miesiąc', 'month' => 299, 'old' => 340, 'months' => 1, 'featured' => false, 'items' => $base ),
+	array( 'sku' => 'PSL-COOP-3', 'title' => '3 miesiące', 'month' => 229, 'old' => 270, 'months' => 3, 'featured' => true, 'items' => array_merge( $base, $extra ) ),
+	array( 'sku' => 'PSL-COOP-6', 'title' => '6 miesięcy', 'month' => 209, 'old' => 259, 'months' => 6, 'featured' => false, 'items' => array_merge( $base, $extra ) ),
 );
+$show_head = ! isset( $args['head'] ) || $args['head'];
 ?>
-<section class="section" id="oferta">
+<section class="section section--tight-top" id="oferta">
 	<div class="container">
-		<h2 class="center title-orange">Oferta</h2>
+		<?php if ( $show_head ) : ?>
+			<div class="section-head">
+				<span class="eyebrow eyebrow--rule">Pakiety współpracy</span>
+				<h2>Wybierz pakiet dla siebie</h2>
+			</div>
+		<?php endif; ?>
 		<div class="offer-grid">
-			<?php foreach ( $packs as $p ) :
+			<?php
+			foreach ( $packs as $p ) :
 				$product = function_exists( 'psl_product' ) ? psl_product( $p['sku'] ) : null;
 				$total   = $product ? (float) $product->get_price() : $p['month'] * $p['months'];
 				$month   = $p['months'] > 1 ? round( $total / $p['months'] ) : $total;
 				$save    = ( 299 - $month ) * $p['months'];
 				?>
-				<div class="offer-card<?php echo $p['featured'] ? ' offer-card--featured' : ''; ?>">
-					<?php if ( $p['featured'] ) : ?><div class="offer-badge">Najczęściej wybierana</div><?php endif; ?>
-					<h3><?php echo esc_html( $p['title'] ); ?></h3>
-					<div class="price">
-						<span class="amount"><?php echo esc_html( number_format( $month, 0, ',', ' ' ) ); ?></span>
-						<span class="unit"><del><?php echo esc_html( $p['old'] ); ?></del>zł/mies</span>
-					</div>
-					<?php if ( $p['months'] > 1 ) : ?>
-						<p class="price-total"><?php echo esc_html( number_format( $total, 0, ',', ' ' ) ); ?>zł za <?php echo (int) $p['months']; ?> mies</p>
-					<?php endif; ?>
-					<hr>
-					<h4>Współpraca obejmuje:</h4>
-					<ul>
+				<div class="offer-card<?php echo $p['featured'] ? ' offer-card--featured' : ''; ?> reveal">
+					<?php if ( $p['featured'] ) : ?><span class="offer-badge">Najczęściej wybierana</span><?php endif; ?>
+					<h3>Współpraca · <?php echo esc_html( $p['title'] ); ?></h3>
+					<div class="price"><span class="amount"><?php echo esc_html( number_format( $month, 0, ',', ' ' ) ); ?></span><span class="unit">zł / mies.</span></div>
+					<p class="price-note"><del><?php echo esc_html( $p['old'] ); ?> zł</del><?php if ( $p['months'] > 1 ) : ?> · <?php echo esc_html( number_format( $total, 0, ',', ' ' ) ); ?> zł za <?php echo (int) $p['months']; ?> mies.<?php endif; ?></p>
+					<ul class="check-list">
 						<?php foreach ( $p['items'] as $item ) : ?>
-							<li><?php echo esc_html( $item ); ?></li>
+							<li><?php echo psl_line_icon( 'check', 16, 2.2 ); // phpcs:ignore ?><?php echo esc_html( $item ); ?></li>
 						<?php endforeach; ?>
 					</ul>
-					<a class="btn btn--sm" href="<?php echo esc_url( function_exists( 'psl_buy_url' ) ? psl_buy_url( $p['sku'] ) : psl_page_url( 'kontakt' ) ); ?>" rel="nofollow">Wybieram</a>
-					<?php if ( $save > 0 ) : ?>
-						<span class="save">Oszczędzasz <?php echo esc_html( $save ); ?> zł</span>
-					<?php endif; ?>
+					<a class="btn" href="<?php echo esc_url( function_exists( 'psl_buy_url' ) ? psl_buy_url( $p['sku'] ) : psl_page_url( 'kontakt' ) ); ?>" rel="nofollow">Wybieram</a>
+					<span class="save"><?php echo $save > 0 ? esc_html( 'Oszczędzasz ' . $save . ' zł' ) : '&nbsp;'; ?></span>
 				</div>
 			<?php endforeach; ?>
 		</div>

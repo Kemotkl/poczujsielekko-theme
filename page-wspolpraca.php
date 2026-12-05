@@ -6,74 +6,65 @@
  */
 get_header();
 $steps = array(
-	array( 'Uzupełniasz ankietę', 'Po opłaceniu współpracy otrzymujesz dostęp do wywiadu żywieniowego online, dzięki któremu wiem dokładnie, na co chorujesz, jak wygląda Twój tryb życia oraz jakie produkty/posiłki lubisz.' ),
-	array( 'Kontaktujemy się online', 'Podczas rozmowy ustalamy wspólne cele i dokładnie dowiaduję się, co lubisz, a czego absolutnie nie chcesz mieć w jadłospisie. Na koniec rozmowy ustalamy 1-2 małe nawyki, które wprowadzasz od kolejnego dnia, aby nie marnować ani chwili dłużej.' ),
-	array( 'Otrzymujesz jadłospis', 'W ciągu 7 dni wysyłam Ci zalecenia żywieniowe oraz spersonalizowany 14-dniowy jadłospis, gdzie są wygenerowane wszystkie składniki, dokładne przepisy, lista zamienników oraz lista zakupów na cały tydzień.' ),
+	array( 'Uzupełniasz ankietę', 'Po opłaceniu współpracy otrzymujesz dostęp do wywiadu żywieniowego online, dzięki któremu wiem dokładnie, na co chorujesz, jak wygląda Twój tryb życia oraz jakie produkty i posiłki lubisz.' ),
+	array( 'Kontaktujemy się online', 'Podczas rozmowy ustalamy wspólne cele i dokładnie dowiaduję się, co lubisz, a czego absolutnie nie chcesz mieć w jadłospisie. Na koniec ustalamy 1–2 małe nawyki, które wprowadzasz od kolejnego dnia.' ),
+	array( 'Otrzymujesz jadłospis', 'W ciągu 7 dni wysyłam Ci zalecenia żywieniowe oraz spersonalizowany 14-dniowy jadłospis z dokładnymi przepisami, listą zamienników oraz listą zakupów na cały tydzień.' ),
 	array( 'Uzupełniasz raporty', 'Po każdym tygodniu uzupełniasz raport, w którym opisujesz, jak zmieniła się Twoja masa ciała i wymiary. Dzięki temu dokładnie wiemy, czy wszystko idzie zgodnie z planem.' ),
-	array( 'Wymieniasz posiłki', 'Po zakończeniu 14-dniowego jadłospisu wysyłam Ci kolejny jadłospis (biorąc pod uwagę te posiłki, które chcesz zmienić/dodać).' ),
-	array( 'Stały kontakt', 'Przez cały czas oczywiście mamy kontakt na dowolnym komunikatorze, dzięki czemu możesz pytać, o cokolwiek chcesz, i zawsze otrzymasz odpowiedź.' ),
+	array( 'Wymieniasz posiłki', 'Po zakończeniu 14-dniowego jadłospisu wysyłam Ci kolejny – biorąc pod uwagę posiłki, które chcesz zmienić lub dodać.' ),
+	array( 'Stały kontakt', 'Przez cały czas mamy kontakt na dowolnym komunikatorze, dzięki czemu możesz pytać o wszystko i zawsze otrzymasz odpowiedź.' ),
 );
+get_template_part( 'template-parts/page-hero', null, array(
+	'eyebrow' => 'Współpraca',
+	'title'   => 'Świetnie trafiłaś!<br>W tym wszystkim Ci pomogę',
+	'lead'    => 'Wprowadzimy dietę z deficytem kalorycznym, dzięki czemu raz na zawsze zredukujesz swoją masę ciała. W jadłospisie umieszczę szybkie i proste posiłki, które możesz przygotować nawet na kilka dni do przodu. Efektem będzie lepsze samopoczucie i poprawa wyników badań, np. stężenia insuliny.',
+	'image'   => 'plate.webp',
+	'alt'     => 'Talerz pełen zdrowych przekąsek',
+) );
 ?>
-<div class="bg-hero">
-	<section class="coop-hero">
-		<?php get_template_part( 'template-parts/logo' ); ?>
-		<div class="container coop-hero-grid">
-			<div>
-				<h1>Świetnie trafiłaś! O nic się nie martw, w tym wszystkim Ci pomogę!</h1>
-				<p>Wprowadzimy dietę z deficytem kalorycznym, dzięki czemu raz na zawsze zredukujesz swoją masę ciała.</p>
-				<p>W Twoim jadłospisie umieszczę szybkie i proste posiłki, które możesz przygotować nawet na kilka dni do przodu w zależności od Twoich preferencji.</p>
-			</div>
-			<div class="rounded-img">
-				<img src="<?php echo psl_img( 'plate.webp' ); ?>" alt="Talerz pełen zdrowych przekąsek" width="900" height="786" fetchpriority="high">
-			</div>
-		</div>
-		<div class="container" style="margin-top:24px">
-			<p class="wide" style="color:#444">A końcowym efektem będzie poprawa Twojego samopoczucia oraz wyników badań krwi np. stężenia insuliny i powrót do fizjologicznej normy.</p>
-		</div>
-	</section>
 
-	<?php get_template_part( 'template-parts/offer' ); ?>
+<?php get_template_part( 'template-parts/offer' ); ?>
 
-	<section class="section" style="padding-top:30px">
-		<div class="container who-grid">
-			<div class="who-card">
-				<h3>Pomagam osobom z</h3>
-				<ul>
-					<li>Nadwagą / otyłością lub zbędnymi kilogramami</li>
-					<li>Insulinoopornością</li>
-					<li>Niedoczynnością tarczycy / Hashimoto</li>
-					<li>Zespołem policystycznych jajników (PCOS)</li>
-				</ul>
-			</div>
-			<div class="who-card who-card--no">
-				<h3>Nie podejmuję współpracy z</h3>
-				<ul>
-					<li>Osobami z ciężkimi zaburzeniami odżywiania</li>
-					<li>Osobami z dną moczanową</li>
-					<li>Pacjentami onkologicznymi</li>
-				</ul>
-			</div>
+<section class="section section--tight-top">
+	<div class="container who-grid">
+		<div class="who-card reveal">
+			<h3><?php echo psl_line_icon( 'check', 22, 2.2 ); // phpcs:ignore ?>Pomagam osobom z</h3>
+			<ul>
+				<li>nadwagą / otyłością lub zbędnymi kilogramami</li>
+				<li>insulinoopornością</li>
+				<li>niedoczynnością tarczycy / Hashimoto</li>
+				<li>zespołem policystycznych jajników (PCOS)</li>
+			</ul>
 		</div>
-	</section>
-</div>
-
-<div class="bg-green-fade steps-section" style="padding-bottom:40px">
-	<div class="container">
-		<div class="steps-head" style="max-width:900px;margin-inline:auto"><h2>Jak będzie wyglądać<br>nasza współpraca?</h2></div>
-		<div class="steps">
-			<?php foreach ( $steps as $i => $s ) : ?>
-				<div class="step">
-					<div class="num"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></div>
-					<h3><?php echo esc_html( $s[0] ); ?></h3>
-					<p><?php echo esc_html( $s[1] ); ?></p>
-				</div>
-			<?php endforeach; ?>
+		<div class="who-card who-card--no reveal">
+			<h3><?php echo psl_line_icon( 'x', 22, 2.2 ); // phpcs:ignore ?>Nie podejmuję współpracy z</h3>
+			<ul>
+				<li>osobami z ciężkimi zaburzeniami odżywiania</li>
+				<li>osobami z dną moczanową</li>
+				<li>pacjentami onkologicznymi</li>
+			</ul>
 		</div>
 	</div>
-</div>
+</section>
 
-<div class="bg-green">
-	<?php get_template_part( 'template-parts/contact', null, array( 'variant' => 'dark' ) ); ?>
-</div>
+<section class="section section--sand">
+	<div class="container">
+		<div class="section-head">
+			<span class="eyebrow eyebrow--rule">Krok po kroku</span>
+			<h2>Jak będzie wyglądać nasza współpraca?</h2>
+		</div>
+		<ol class="steps">
+			<?php foreach ( $steps as $i => $s ) : ?>
+				<li class="step reveal">
+					<span class="num"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span>
+					<h3><?php echo esc_html( $s[0] ); ?></h3>
+					<p><?php echo esc_html( $s[1] ); ?></p>
+				</li>
+			<?php endforeach; ?>
+		</ol>
+	</div>
+</section>
+
+<?php get_template_part( 'template-parts/faq' ); ?>
+<?php get_template_part( 'template-parts/contact' ); ?>
 <?php
 get_footer();
