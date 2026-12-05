@@ -112,7 +112,7 @@ p{margin:0 0 1em}
 .bg-cream{background:linear-gradient(180deg,#fdf6ee 0%,#f8eadb 45%,#fdf5ec 100%)}
 .bg-hero{background:radial-gradient(1200px 500px at 85% 10%,#f3e2cf 0%,rgba(243,226,207,0) 60%),linear-gradient(180deg,#fcf3ea 0%,#f6e7d6 60%,#fbefe2 100%)}
 .bg-orange{background:linear-gradient(180deg,#fbefe2 0%,#ffb873 9%,#ff8a1f 22%,#ff7a0f 55%,#ff8b26 80%,#fbd8b2 94%,#fdf2e6 100%);color:#fff}
-.bg-green-fade{background:linear-gradient(180deg,#fdf6ee 0%,#ffffff 6%,#9fb39b 28%,#5c7a58 50%,#2d5427 72%,#0d3a0b 100%);color:#fff}
+.bg-green-fade{background:linear-gradient(180deg,#fdf6ee 0,#b7c6ab 45px,#5a7a53 110px,#3d6137 38%,#1f4a1b 70%,#0d3a0b 100%);color:#fff}
 .bg-green{background:var(--green-dark);color:#fff}
 .bg-cream-to-green{background:linear-gradient(180deg,#fdf5ec 0%,#fdf5ec 70%,#6d8a68 88%,#0d3a0b 100%)}
 
