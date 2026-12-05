@@ -470,16 +470,17 @@ function psl_checkout_terms() {
 		esc_url( get_permalink( (int) get_option( 'woocommerce_terms_page_id' ) ) ),
 		esc_url( get_privacy_policy_url() )
 	);
-	$block   = '<!-- wp:woocommerce/checkout-terms-block ' . serialize_block_attributes( array( 'checkbox' => true, 'text' => $text ) ) . ' /-->';
-	$new     = preg_replace( '#<!-- wp:woocommerce/checkout-terms-block(\s+\{.*?\})?\s*/-->#s', $block, $content, 1, $count );
+	$attrs   = serialize_block_attributes( array( 'checkbox' => true, 'text' => $text ) );
+	$block   = '<!-- wp:woocommerce/checkout-terms-block ' . $attrs . ' -->' . "\n" . '<div class="wp-block-woocommerce-checkout-terms-block"></div>' . "\n" . '<!-- /wp:woocommerce/checkout-terms-block -->';
+	$new     = preg_replace( '#<!-- wp:woocommerce/checkout-terms-block(\s+\{.*?\})?\s*(/-->|-->.*?<!-- /wp:woocommerce/checkout-terms-block -->)#s', $block, $content, 1, $count );
 	if ( $count ) {
 		wp_update_post( array( 'ID' => $id, 'post_content' => $new ) );
 	}
 }
 add_action( 'admin_init', function () {
-	if ( get_option( 'psl_setup_done' ) && ! get_option( 'psl_checkout_terms_v1' ) && current_user_can( 'manage_options' ) ) {
+	if ( get_option( 'psl_setup_done' ) && ! get_option( 'psl_checkout_terms_v2' ) && current_user_can( 'manage_options' ) ) {
 		psl_checkout_terms();
-		update_option( 'psl_checkout_terms_v1', 1 );
+		update_option( 'psl_checkout_terms_v2', 1 );
 	}
 } );
 
