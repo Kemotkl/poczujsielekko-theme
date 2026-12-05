@@ -374,6 +374,7 @@ function psl_setup_woocommerce( $terms_page ) {
 		WC_Install::create_pages();
 	}
 	psl_localize_woo_pages();
+	psl_checkout_terms();
 
 	// Categories.
 	$cats = array(
@@ -452,6 +453,36 @@ function psl_localize_woo_pages() {
 	}
 	flush_rewrite_rules();
 }
+/**
+ * Required checkout consent (terms + immediate delivery of digital content, art. 38 pkt 13 u.p.k.).
+ */
+function psl_checkout_terms() {
+	if ( ! function_exists( 'wc_get_page_id' ) ) {
+		return;
+	}
+	$id = wc_get_page_id( 'checkout' );
+	if ( $id <= 0 ) {
+		return;
+	}
+	$content = get_post_field( 'post_content', $id );
+	$text    = sprintf(
+		'Akceptuję <a href="%1$s" target="_blank">Regulamin sklepu</a> i zapoznałam/em się z <a href="%2$s" target="_blank">Polityką prywatności</a>. Wyrażam zgodę na dostarczenie treści cyfrowych przed upływem terminu na odstąpienie od umowy i przyjmuję do wiadomości, że tracę wtedy prawo do odstąpienia.',
+		esc_url( get_permalink( (int) get_option( 'woocommerce_terms_page_id' ) ) ),
+		esc_url( get_privacy_policy_url() )
+	);
+	$block   = '<!-- wp:woocommerce/checkout-terms-block ' . serialize_block_attributes( array( 'checkbox' => true, 'text' => $text ) ) . ' /-->';
+	$new     = preg_replace( '#<!-- wp:woocommerce/checkout-terms-block(\s+\{.*?\})?\s*/-->#s', $block, $content, 1, $count );
+	if ( $count ) {
+		wp_update_post( array( 'ID' => $id, 'post_content' => $new ) );
+	}
+}
+add_action( 'admin_init', function () {
+	if ( get_option( 'psl_setup_done' ) && ! get_option( 'psl_checkout_terms_v1' ) && current_user_can( 'manage_options' ) ) {
+		psl_checkout_terms();
+		update_option( 'psl_checkout_terms_v1', 1 );
+	}
+} );
+
 add_action( 'admin_init', function () {
 	if ( get_option( 'psl_setup_done' ) && ! get_option( 'psl_woo_pages_pl' ) && current_user_can( 'manage_options' ) ) {
 		psl_localize_woo_pages();
