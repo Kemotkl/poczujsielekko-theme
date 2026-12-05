@@ -283,10 +283,10 @@ p{margin:0 0 1em}
 .offer-card--featured{border-color:var(--line);margin-top:-36px;padding-top:64px}
 .offer-badge{position:absolute;left:-2px;right:-2px;top:-2px;background:var(--orange);color:#fff;font-weight:600;font-size:1.15rem;padding:9px 10px;border-radius:14px 14px 0 0}
 .offer-card h3{font-size:1.35rem;color:var(--olive);margin-bottom:14px}
-.price{display:flex;align-items:flex-end;justify-content:center;gap:8px;color:var(--orange);font-weight:700;line-height:.9}
-.price .amount{font-size:3.6rem}
-.price .unit{display:flex;flex-direction:column;align-items:flex-start;font-size:1.4rem}
-.price del{color:#999;font-size:1.1rem;text-decoration-thickness:2px}
+.offer-card .price{display:flex;align-items:flex-end;justify-content:center;gap:8px;color:var(--orange);font-weight:700;line-height:.9}
+.offer-card .price .amount{font-size:3.6rem}
+.offer-card .price .unit{display:flex;flex-direction:column;align-items:flex-start;font-size:1.4rem}
+.offer-card .price del{color:#999;font-size:1.1rem;text-decoration-thickness:2px}
 .price-total{font-weight:600;font-size:.95rem;color:#444;margin:6px 0 0}
 .offer-card hr{border:0;border-top:1.5px solid var(--line);margin:18px -6px}
 .offer-card h4{text-align:left;font-size:1.25rem;color:#444;font-weight:600;margin:0 0 10px}
@@ -447,7 +447,7 @@ p{margin:0 0 1em}
   .steps-section{padding:110px 0 80px}
   .step h3{font-size:1.7rem;margin:14px 0 14px}
   .step{padding-bottom:40px}
-  .price .amount{font-size:3.1rem}
+  .offer-card .price .amount{font-size:3.1rem}
   .footer-bottom .container{flex-wrap:wrap;gap:8px}
   .cats svg{width:120px;height:104px}
   .cat h3{font-size:1.6rem}
@@ -472,3 +472,5 @@ p{margin:0 0 1em}
 @media (max-width:1399px){.about-photo img{margin-left:0}}
 @media (max-width:640px){.meta-photo figcaption{font-size:12px}}
 .pay-logos .p24{font-size:12px}
+/* 1.0.3: product gallery zoom image never widens the page */
+.woocommerce-product-gallery{overflow:hidden;max-width:100%}

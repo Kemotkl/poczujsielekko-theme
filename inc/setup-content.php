@@ -545,3 +545,29 @@ add_action( 'admin_init', function () {
 	}
 	update_option( 'psl_contact_email_v1', 1 );
 } );
+
+/**
+ * One-time: Polish URL bases (/produkt/, /kategoria-produktu/, /kategoria/).
+ */
+add_action( 'admin_init', function () {
+	if ( get_option( 'psl_pl_permalinks_v1' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	$wc                     = (array) get_option( 'woocommerce_permalinks', array() );
+	$wc['product_base']     = '/produkt';
+	$wc['category_base']    = 'kategoria-produktu';
+	$wc['tag_base']         = 'tag-produktu';
+	$wc['attribute_base']   = '';
+	$wc['use_verbose_page_rules'] = false;
+	update_option( 'woocommerce_permalinks', $wc );
+	update_option( 'category_base', 'kategoria' );
+	update_option( 'tag_base', 'tag' );
+	update_option( 'psl_pl_permalinks_v1', 1 );
+	update_option( 'psl_flush_rewrite', 1 );
+} );
+add_action( 'init', function () {
+	if ( get_option( 'psl_flush_rewrite' ) ) {
+		delete_option( 'psl_flush_rewrite' );
+		flush_rewrite_rules();
+	}
+}, 99 );
