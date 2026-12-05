@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PSL_VERSION', '1.0.4' );
+define( 'PSL_VERSION', '1.0.5' );
 define( 'PSL_DIR', get_template_directory() );
 define( 'PSL_URI', get_template_directory_uri() );
 

@@ -475,3 +475,6 @@ p{margin:0 0 1em}
 /* 1.0.3: product gallery zoom image never widens the page */
 .woocommerce-product-gallery{overflow:hidden;max-width:100%}
 @media (max-width:400px){.entry{padding:20px 14px}.wc-block-cart-items{table-layout:fixed;width:100%}.wc-block-cart-items .wc-block-cart-item__image{width:64px}}
+.woocommerce .quantity .qty{width:72px;height:48px;border:1px solid #d9cfc4;border-radius:12px;text-align:center;font-size:1rem;background:#fff}
+.woocommerce div.product form.cart{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media (max-width:600px){.woocommerce ul.products li.product .button{padding:10px 12px;font-size:.85rem;white-space:nowrap}}
