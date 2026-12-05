@@ -1,0 +1,201 @@
+<?php
+/**
+ * Poczuj się lekko – funkcje motywu.
+ *
+ * @package psl
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+define( 'PSL_VERSION', '1.0.0' );
+define( 'PSL_DIR', get_template_directory() );
+define( 'PSL_URI', get_template_directory_uri() );
+
+require PSL_DIR . '/inc/icons.php';
+require PSL_DIR . '/inc/customizer.php';
+require PSL_DIR . '/inc/contact-form.php';
+require PSL_DIR . '/inc/woocommerce.php';
+require PSL_DIR . '/inc/setup-content.php';
+
+/**
+ * Theme supports & menus.
+ */
+function psl_setup() {
+	load_theme_textdomain( 'psl', PSL_DIR . '/languages' );
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'automatic-feed-links' );
+	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
+	add_theme_support( 'responsive-embeds' );
+	add_theme_support( 'custom-logo', array( 'height' => 200, 'width' => 240, 'flex-width' => true, 'flex-height' => true ) );
+	add_theme_support( 'woocommerce', array(
+		'thumbnail_image_width' => 500,
+		'single_image_width'    => 700,
+	) );
+	add_theme_support( 'wc-product-gallery-zoom' );
+	add_theme_support( 'wc-product-gallery-lightbox' );
+	add_theme_support( 'wc-product-gallery-slider' );
+
+	add_image_size( 'psl-card', 640, 640, true );
+
+	register_nav_menus( array(
+		'primary'      => __( 'Menu główne', 'psl' ),
+		'footer_menu'  => __( 'Stopka – Menu', 'psl' ),
+		'footer_info'  => __( 'Stopka – Informacje', 'psl' ),
+		'footer_blog'  => __( 'Stopka – Blog', 'psl' ),
+	) );
+}
+add_action( 'after_setup_theme', 'psl_setup' );
+
+/**
+ * Assets.
+ */
+function psl_assets() {
+	$ver = PSL_VERSION . '.' . filemtime( PSL_DIR . '/style.css' );
+	wp_enqueue_style( 'psl-style', get_stylesheet_uri(), array(), $ver );
+	wp_enqueue_script( 'psl-main', PSL_URI . '/assets/js/main.js', array(), PSL_VERSION . '.' . filemtime( PSL_DIR . '/assets/js/main.js' ), true );
+
+	// Preload heading font.
+	add_action( 'wp_head', function () {
+		echo '<link rel="preload" href="' . esc_url( PSL_URI . '/assets/fonts/eb-garamond-latin-700-normal.woff2' ) . '" as="font" type="font/woff2" crossorigin>' . "\n";
+	}, 1 );
+}
+add_action( 'wp_enqueue_scripts', 'psl_assets' );
+
+/**
+ * URL of a bundled image.
+ */
+function psl_img( $file ) {
+	return esc_url( PSL_URI . '/assets/img/' . $file );
+}
+
+/**
+ * Permalink by page slug (with fallback to home).
+ */
+function psl_page_url( $slug, $fallback = '' ) {
+	$page = get_page_by_path( $slug );
+	if ( $page ) {
+		return get_permalink( $page );
+	}
+	return $fallback ? $fallback : home_url( '/' . $slug . '/' );
+}
+
+/**
+ * Shop URL (WooCommerce shop page or fallback).
+ */
+function psl_shop_url() {
+	if ( function_exists( 'wc_get_page_permalink' ) ) {
+		return wc_get_page_permalink( 'shop' );
+	}
+	return home_url( '/sklep/' );
+}
+
+/**
+ * Fallback for primary menu before a menu is assigned.
+ */
+function psl_primary_fallback() {
+	$items = array(
+		home_url( '/' )              => 'Strona Główna',
+		psl_page_url( 'wspolpraca' ) => 'Współpraca',
+		psl_page_url( 'o-mnie' )     => 'O Mnie',
+		psl_page_url( 'kontakt' )    => 'Kontakt',
+		psl_page_url( 'blog' )       => 'Blog',
+		psl_shop_url()               => 'Sklep',
+	);
+	echo '<ul id="primary-menu" class="menu">';
+	foreach ( $items as $url => $label ) {
+		echo '<li class="menu-item"><a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></li>';
+	}
+	echo '</ul>';
+}
+
+/**
+ * Body classes.
+ */
+function psl_body_class( $classes ) {
+	if ( function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) ) {
+		$classes[] = 'psl-woo';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'psl_body_class' );
+
+/**
+ * Excerpt tweaks.
+ */
+add_filter( 'excerpt_length', function () {
+	return 14;
+} );
+add_filter( 'excerpt_more', function () {
+	return '…';
+} );
+
+/**
+ * Category + date meta for cards.
+ */
+function psl_post_meta() {
+	$cats = get_the_category_list( ', ' );
+	echo '<div class="post-meta">';
+	if ( $cats ) {
+		echo '<span>' . psl_icon( 'edit' ) . wp_kses_post( wp_strip_all_tags( $cats ) ) . '</span>';
+	}
+	echo '<span>' . psl_icon( 'calendar' ) . esc_html( get_the_date( 'j F, Y' ) ) . '</span>';
+	echo '</div>';
+}
+
+/**
+ * Remove emoji scripts (performance).
+ */
+remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+remove_action( 'wp_print_styles', 'print_emoji_styles' );
+
+/**
+ * Data: metamorphoses (used on several pages).
+ */
+function psl_metamorphoses() {
+	return array(
+		array(
+			'name'   => 'Angelika',
+			'handle' => '@AniaJanecka',
+			'tag'    => '#2months',
+			'kg'     => '-15kg',
+			'before' => 'meta-1-before.webp',
+			'after'  => 'meta-1-after.webp',
+			'time'   => '5 miesięcy',
+			'effect' => 'Redukcja masy ciała po ciąży',
+		),
+		array(
+			'name'   => 'Adrianna',
+			'handle' => '@Weronika02pl',
+			'tag'    => '#Lost10KGoals',
+			'kg'     => '-10kg',
+			'before' => 'meta-2-before.webp',
+			'after'  => 'meta-2-after.webp',
+			'time'   => '3 miesiące',
+			'effect' => 'Zmniejszenie obwodów brzucha',
+		),
+		array(
+			'name'   => 'Natalia',
+			'handle' => '@MajaWaw12',
+			'tag'    => '#AnewDayAnewMe',
+			'kg'     => '-16kg',
+			'before' => 'meta-3-before.webp',
+			'after'  => 'meta-3-after.webp',
+			'time'   => '8 miesięcy',
+			'effect' => 'Ubrania kilka rozmiarów mniejsze',
+		),
+	);
+}
+
+/**
+ * Data: testimonials.
+ */
+function psl_testimonials() {
+	return array(
+		array( 'Przez lata zmagałam się z wagą, ale spersonalizowany plan posiłków od Poczuj się lekko zmienił wszystko. Schudłam 9 kilogramów i czuję się bardziej energiczna niż kiedykolwiek. Gorąco polecam!', 'Anna, Menedżer marketingu, 35' ),
+		array( 'Dostarczone materiały edukacyjne są niesamowite. E-booki są łatwe do zrozumienia i pełne praktycznych wskazówek. Dowiedziałam się tak wiele o zdrowym odżywianiu i zaczęłam podejmować lepsze decyzje.', 'Angelika, Policjantka, 29' ),
+		array( 'Jako osoba zmagająca się z insulinoopornością odkryłam, że dostosowane plany posiłków są przełomem. Wsparcie Oli było nieocenione w mojej drodze do lepszego zdrowia.', 'Katarzyna, Nauczycielka, 42' ),
+	);
+}

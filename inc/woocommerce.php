@@ -1,0 +1,145 @@
+<?php
+/**
+ * WooCommerce integration.
+ *
+ * @package psl
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Product by SKU.
+ *
+ * @return WC_Product|null
+ */
+function psl_product( $sku ) {
+	if ( ! function_exists( 'wc_get_product_id_by_sku' ) ) {
+		return null;
+	}
+	$id = wc_get_product_id_by_sku( $sku );
+	return $id ? wc_get_product( $id ) : null;
+}
+
+/**
+ * Add-to-cart URL for a SKU; $checkout = go straight to checkout.
+ */
+function psl_buy_url( $sku, $checkout = false ) {
+	$p = psl_product( $sku );
+	if ( ! $p ) {
+		return psl_page_url( 'kontakt' );
+	}
+	$url = add_query_arg( 'add-to-cart', $p->get_id(), $checkout ? wc_get_checkout_url() : wc_get_cart_url() );
+	return $url;
+}
+
+/**
+ * Format number like the design ("89.99zł").
+ */
+function psl_money( $amount ) {
+	$amount = (float) $amount;
+	$dec    = floor( $amount ) == $amount ? 0 : 2; // phpcs:ignore
+	return number_format( $amount, $dec, ',', ' ' ) . ' zł';
+}
+
+/**
+ * Product tile (used on the shop page).
+ */
+function psl_product_tile( $product, $show_bruto = false ) {
+	if ( ! $product ) {
+		return;
+	}
+	$img = $product->get_image_id() ? wp_get_attachment_image( $product->get_image_id(), 'woocommerce_thumbnail', false, array( 'loading' => 'lazy' ) ) : '';
+	?>
+	<div class="product-tile">
+		<div class="thumb">
+		<a href="<?php echo esc_url( $product->get_permalink() ); ?>" tabindex="-1">
+			<?php echo $img; // phpcs:ignore ?>
+		</a>
+		<?php
+		printf(
+			'<a href="%s" data-quantity="1" class="add-plus add_to_cart_button ajax_add_to_cart" data-product_id="%d" data-product_sku="%s" aria-label="%s" rel="nofollow">+</a>',
+			esc_url( $product->add_to_cart_url() ),
+			(int) $product->get_id(),
+			esc_attr( $product->get_sku() ),
+			esc_attr( sprintf( 'Dodaj „%s” do koszyka', $product->get_name() ) )
+		);
+		?>
+		</div>
+		<h3><a href="<?php echo esc_url( $product->get_permalink() ); ?>"><?php echo esc_html( $product->get_name() ); ?></a></h3>
+		<div class="p">
+			<?php echo esc_html( psl_money( $product->get_price() ) ); ?>
+			<?php if ( $product->is_on_sale() ) : ?>
+				<del><?php echo esc_html( psl_money( $product->get_regular_price() ) ); ?></del>
+			<?php endif; ?>
+			<?php if ( $show_bruto ) : ?><small>brutto</small><?php endif; ?>
+		</div>
+	</div>
+	<?php
+}
+
+/**
+ * Position the "+" button inside the thumb wrapper via CSS: tile is relative.
+ */
+
+/**
+ * Header cart count fragment.
+ */
+function psl_cart_count() {
+	if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
+		return 0;
+	}
+	return (int) WC()->cart->get_cart_contents_count();
+}
+add_filter( 'woocommerce_add_to_cart_fragments', function ( $fragments ) {
+	$c = psl_cart_count();
+	$fragments['span.cart-count'] = '<span class="cart-count" data-count="' . $c . '">' . $c . '</span>';
+	return $fragments;
+} );
+
+/**
+ * "Kup teraz" → straight to checkout.
+ */
+add_filter( 'woocommerce_add_to_cart_redirect', function ( $url ) {
+	if ( ! empty( $_REQUEST['psl_buy_now'] ) ) { // phpcs:ignore
+		return wc_get_checkout_url();
+	}
+	return $url;
+} );
+
+/**
+ * Remove default wrappers & sidebar; use our own.
+ */
+remove_action( 'woocommerce_before_main_content', 'woocommerce_output_content_wrapper', 10 );
+remove_action( 'woocommerce_after_main_content', 'woocommerce_output_content_wrapper_end', 10 );
+remove_action( 'woocommerce_sidebar', 'woocommerce_get_sidebar', 10 );
+add_action( 'woocommerce_before_main_content', function () {
+	echo '<div class="section bg-cream" style="padding-top:20px"><div class="container"><div class="entry">';
+}, 10 );
+add_action( 'woocommerce_after_main_content', function () {
+	echo '</div></div></div>';
+}, 10 );
+
+/**
+ * Related products: 4 in a row.
+ */
+add_filter( 'woocommerce_output_related_products_args', function ( $args ) {
+	$args['posts_per_page'] = 4;
+	$args['columns']        = 4;
+	return $args;
+} );
+
+/**
+ * Virtual-only shop: no shipping address needed, keep checkout short.
+ */
+add_filter( 'woocommerce_checkout_fields', function ( $fields ) {
+	if ( isset( $fields['billing']['billing_company'] ) ) {
+		$fields['billing']['billing_company']['required'] = false;
+	}
+	return $fields;
+} );
+
+/**
+ * Polish price suffix on cooperation packages (per month info is shown in the offer cards).
+ */
