@@ -525,3 +525,23 @@ add_action( 'admin_menu', function () {
 		echo '<p>Dane kontaktowe i linki do social mediów: <a href="' . esc_url( admin_url( 'customize.php?autofocus[section]=psl_contact' ) ) . '">Wygląd → Dostosuj → Dane kontaktowe</a>.</p></div>';
 	} );
 } );
+
+/**
+ * One-time: Ola's contact e-mail for the site, contact form and WooCommerce notifications.
+ */
+add_action( 'admin_init', function () {
+	if ( get_option( 'psl_contact_email_v1' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	$email = 'poczujsielekko@gmail.com';
+	set_theme_mod( 'psl_email', $email );
+	update_option( 'admin_email', $email );
+	update_option( 'woocommerce_email_from_address', $email );
+	update_option( 'woocommerce_email_from_name', 'Poczuj się lekko' );
+	foreach ( array( 'woocommerce_new_order_settings', 'woocommerce_cancelled_order_settings', 'woocommerce_failed_order_settings' ) as $key ) {
+		$s              = (array) get_option( $key, array() );
+		$s['recipient'] = $email;
+		update_option( $key, $s );
+	}
+	update_option( 'psl_contact_email_v1', 1 );
+} );
