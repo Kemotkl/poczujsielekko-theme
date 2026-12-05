@@ -467,8 +467,8 @@ function psl_checkout_terms() {
 	$content = get_post_field( 'post_content', $id );
 	$text    = sprintf(
 		'Akceptuję <a href="%1$s" target="_blank">Regulamin sklepu</a> i zapoznałam/em się z <a href="%2$s" target="_blank">Polityką prywatności</a>. Wyrażam zgodę na dostarczenie treści cyfrowych przed upływem terminu na odstąpienie od umowy i przyjmuję do wiadomości, że tracę wtedy prawo do odstąpienia.',
-		esc_url( get_permalink( (int) get_option( 'woocommerce_terms_page_id' ) ) ),
-		esc_url( get_privacy_policy_url() )
+		esc_url( wp_make_link_relative( get_permalink( (int) get_option( 'woocommerce_terms_page_id' ) ) ) ),
+		esc_url( wp_make_link_relative( get_privacy_policy_url() ) )
 	);
 	$attrs   = serialize_block_attributes( array( 'checkbox' => true, 'text' => $text ) );
 	$block   = '<!-- wp:woocommerce/checkout-terms-block ' . $attrs . ' -->' . "\n" . '<div class="wp-block-woocommerce-checkout-terms-block"></div>' . "\n" . '<!-- /wp:woocommerce/checkout-terms-block -->';
@@ -478,9 +478,9 @@ function psl_checkout_terms() {
 	}
 }
 add_action( 'admin_init', function () {
-	if ( get_option( 'psl_setup_done' ) && ! get_option( 'psl_checkout_terms_v3' ) && current_user_can( 'manage_options' ) ) {
+	if ( get_option( 'psl_setup_done' ) && ! get_option( 'psl_checkout_terms_v4' ) && current_user_can( 'manage_options' ) ) {
 		psl_checkout_terms();
-		update_option( 'psl_checkout_terms_v3', 1 );
+		update_option( 'psl_checkout_terms_v4', 1 );
 	}
 } );
 
