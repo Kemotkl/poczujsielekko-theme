@@ -373,10 +373,7 @@ function psl_setup_woocommerce( $terms_page ) {
 	if ( class_exists( 'WC_Install' ) ) {
 		WC_Install::create_pages();
 	}
-	$shop_id = wc_get_page_id( 'shop' );
-	if ( $shop_id > 0 ) {
-		wp_update_post( array( 'ID' => $shop_id, 'post_title' => 'Sklep', 'post_name' => 'sklep', 'post_status' => 'publish' ) );
-	}
+	psl_localize_woo_pages();
 
 	// Categories.
 	$cats = array(
@@ -426,6 +423,41 @@ function psl_setup_woocommerce( $terms_page ) {
 	// Remove default "Uncategorized" from count clutter: nothing to do.
 	return $shop_id > 0 ? $shop_id : 0;
 }
+
+/**
+ * Polish titles/slugs for WooCommerce pages; trash WooCommerce/WP English sample policy pages.
+ */
+function psl_localize_woo_pages() {
+	if ( ! function_exists( 'wc_get_page_id' ) ) {
+		return;
+	}
+	$map = array(
+		'shop'      => array( 'Sklep', 'sklep' ),
+		'cart'      => array( 'Koszyk', 'koszyk' ),
+		'checkout'  => array( 'Zamówienie', 'zamowienie' ),
+		'myaccount' => array( 'Moje konto', 'moje-konto' ),
+	);
+	foreach ( $map as $key => $v ) {
+		$id = wc_get_page_id( $key );
+		if ( $id > 0 ) {
+			wp_update_post( array( 'ID' => $id, 'post_title' => $v[0], 'post_name' => $v[1], 'post_status' => 'publish' ) );
+		}
+	}
+	$privacy = (int) get_option( 'wp_page_for_privacy_policy' );
+	foreach ( array( 'privacy-policy', 'refund_returns' ) as $slug ) {
+		$page = get_page_by_path( $slug );
+		if ( $page && (int) $page->ID !== $privacy && (int) $page->ID !== (int) get_option( 'woocommerce_terms_page_id' ) ) {
+			wp_trash_post( $page->ID );
+		}
+	}
+	flush_rewrite_rules();
+}
+add_action( 'admin_init', function () {
+	if ( get_option( 'psl_setup_done' ) && ! get_option( 'psl_woo_pages_pl' ) && current_user_can( 'manage_options' ) ) {
+		psl_localize_woo_pages();
+		update_option( 'psl_woo_pages_pl', 1 );
+	}
+} );
 
 /**
  * Run after activation (and once WooCommerce becomes active later).
