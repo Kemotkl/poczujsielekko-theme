@@ -17,7 +17,7 @@ $coop_url = psl_page_url( 'wspolpraca' );
 			<svg class="swash reveal" viewBox="0 0 320 18" aria-hidden="true" focusable="false"><path d="M3 14C80 4 200 2 317 8" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
 			<p class="lead reveal">Pomagam w insulinooporności, Hashimoto i PCOS, wspieram w zmianie nawyków i pokazuję, że zdrowe odżywianie może być proste i przyjemne.</p>
 			<div class="hero-ctas reveal">
-				<a class="btn btn--green" href="<?php echo esc_url( psl_shop_url() ); ?>">Pobierz za darmo <?php echo psl_line_icon( 'arrow', 18, 2 ); // phpcs:ignore ?></a>
+				<a class="btn btn--green" href="<?php echo esc_url( psl_shop_url() ); ?>">E-booki <?php echo psl_line_icon( 'arrow', 18, 2 ); // phpcs:ignore ?></a>
 				<a class="text-link" href="<?php echo esc_url( $coop_url ); ?>#oferta">Zobacz ofertę <?php echo psl_line_icon( 'arrow', 16, 2 ); // phpcs:ignore ?></a>
 			</div>
 		</div>
