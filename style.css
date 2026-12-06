@@ -486,13 +486,14 @@ ul,ol{padding-left:1.2em}
   .nav-toggle{display:inline-grid}
   .brand img{width:48px}
   .brand-text b{font-size:1.55rem}
-  .main-nav{position:fixed;left:0;right:0;top:var(--header-h);bottom:0;background:var(--cream);flex-direction:column;justify-content:flex-start;align-items:stretch;padding:12px 24px 32px;overflow-y:auto;transform:translateY(-10px);opacity:0;visibility:hidden;transition:opacity .25s ease,transform .25s ease,visibility .25s}
-  .admin-bar .main-nav{top:calc(var(--header-h) + 46px)}
+  .site-header{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--cream)}
+  .main-nav{position:fixed;left:0;right:0;top:var(--nav-top,var(--header-h));bottom:0;z-index:99;background:var(--cream);flex-direction:column;justify-content:flex-start;align-items:stretch;padding:12px 24px 32px;overflow-y:auto;transform:translateY(-10px);opacity:0;visibility:hidden;transition:opacity .25s ease,transform .25s ease,visibility .25s}
   .main-nav.open{transform:none;opacity:1;visibility:visible}
   .main-nav ul{flex-direction:column;gap:0;justify-content:flex-start}
   .main-nav a{padding:16px 4px;font-size:1.15rem;border-bottom:1px solid var(--line)}
   .main-nav ul a::after{display:none}
-  .nav-cta-mobile{display:inline-flex!important;margin-top:24px;align-self:flex-start}
+  .main-nav a.nav-cta-mobile{display:inline-flex!important;margin-top:28px;align-self:stretch;justify-content:center;color:#fff;padding:15px 24px;border-bottom:0;font-size:1rem}
+  .main-nav a.nav-cta-mobile:hover{color:#fff}
   body.nav-open{overflow:hidden}
   .header-inner{gap:12px;justify-content:space-between}
   .hero{flex-direction:column;align-items:stretch;min-height:0}
