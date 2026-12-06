@@ -50,7 +50,7 @@ $show_head = ! isset( $args['head'] ) || $args['head'];
 						<?php endforeach; ?>
 					</ul>
 					<a class="btn" href="<?php echo esc_url( function_exists( 'psl_buy_url' ) ? psl_buy_url( $p['sku'] ) : psl_page_url( 'kontakt' ) ); ?>" rel="nofollow">Wybieram</a>
-					<span class="save"><?php echo $save > 0 ? esc_html( 'Oszczędzasz ' . $save . ' zł' ) : '&nbsp;'; ?></span>
+					<span class="save<?php echo $save > 0 ? '' : ' save--none'; ?>"><?php echo $save > 0 ? esc_html( 'Oszczędzasz ' . $save . ' zł' ) : '&nbsp;'; ?></span>
 				</div>
 			<?php endforeach; ?>
 		</div>
