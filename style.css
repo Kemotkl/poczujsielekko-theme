@@ -213,7 +213,8 @@ ul,ol{padding-left:1.2em}
 .ebook-buy{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .ebook-price{font-family:var(--serif);font-size:1.7rem;color:#fff}
 .ebook-price del{font-family:var(--sans);font-size:1rem;opacity:.65}
-.ebook-also{display:inline-flex;align-items:center;gap:6px;margin-top:16px;color:#F5D3B6;font-size:.92rem;font-weight:500;text-decoration:none}
+.ebook-also{display:inline-block;margin-top:16px;color:#F5D3B6;font-size:.92rem;font-weight:500;text-decoration:none}
+.ebook-also .ico{display:inline-block;vertical-align:-2px;margin-left:4px}
 .ebook-also:hover{color:#fff}
 .ebook-script{font-family:var(--script);font-weight:600;font-size:2.3rem;line-height:1.05;color:#fff;transform:rotate(-8deg);text-align:center;margin:0}
 
