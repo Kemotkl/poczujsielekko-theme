@@ -57,6 +57,7 @@ function psl_line_icon( $name, $size = 24, $sw = 1.6 ) {
 		'check'  => '<path d="m5 12 4.5 4.5L19 7"/>',
 		'plus'   => '<path d="M12 5v14M5 12h14"/>',
 		'cart'   => '<path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+		'cart-add' => '<circle cx="9.5" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/><path d="M2.5 3.5h2.2l2.4 11.6a1 1 0 0 0 1 .8h9.1a1 1 0 0 0 1-.8L20 7.5H5.6"/><path d="M12.5 9.2v4.2M10.4 11.3h4.2"/>',
 		'menu'   => '<path d="M4 7h16M4 12h16M4 17h16"/>',
 		'close'  => '<path d="M6 6l12 12M18 6 6 18"/>',
 		'mail'   => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',

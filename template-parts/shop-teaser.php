@@ -18,7 +18,7 @@ if ( ! $items ) {
 			<span class="eyebrow eyebrow--rule">Sklep</span>
 			<h2>E-booki i gotowe jadłospisy</h2>
 		</div>
-		<div class="products-row">
+		<div class="products-row products-row--4">
 			<?php foreach ( $items as $p ) { psl_product_tile( $p ); } ?>
 		</div>
 		<p class="center" style="margin-top:36px"><a class="btn btn--outline" href="<?php echo esc_url( psl_shop_url() ); ?>">Przejdź do sklepu <?php echo psl_line_icon( 'arrow', 14, 2 ); // phpcs:ignore ?></a></p>

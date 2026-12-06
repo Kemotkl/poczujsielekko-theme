@@ -3,7 +3,7 @@ Theme Name: Poczuj się lekko
 Theme URI: https://poczujsięlekko.pl
 Author: Poczuj się lekko
 Description: Motyw strony dietetyczki Aleksandry Łapanowskiej – Poczuj się lekko. Obsługuje WooCommerce.
-Version: 2.0.0
+Version: 2.0.1
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: psl
@@ -190,9 +190,9 @@ ul,ol{padding-left:1.2em}
 .offer-card--featured .btn:hover{background:#fff;border-color:#fff;color:var(--green-dark)}
 .offer-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--orange);color:#fff;font-size:.78rem;font-weight:600;padding:6px 16px;border-radius:999px;letter-spacing:.02em}
 .offer-card h3{font-size:1.5rem;margin-bottom:12px}
-.price{display:flex;align-items:baseline;gap:8px;color:var(--green-dark)}
-.price .amount{font-family:var(--serif);font-size:3.4rem;line-height:1}
-.price .unit{font-size:.95rem}
+.offer-card .price{display:flex;align-items:baseline;gap:8px;color:var(--green-dark)}
+.offer-card .price .amount{font-family:var(--serif);font-size:3.4rem;line-height:1}
+.offer-card .price .unit{font-size:.95rem}
 .price-note{font-size:.9rem;color:var(--muted);margin:8px 0 0}
 .check-list{list-style:none;padding:0;margin:22px 0 26px;display:grid;gap:9px;font-size:.96rem;flex:1}
 .check-list li{display:flex;gap:10px;line-height:1.4}
@@ -430,6 +430,10 @@ ul,ol{padding-left:1.2em}
 .woocommerce .woocommerce-message .button{margin-left:12px}
 .woocommerce span.onsale{background:var(--orange);border-radius:999px;min-height:auto;min-width:auto;line-height:1;padding:8px 12px;font-weight:600}
 .woocommerce ul.products li.product .price,.woocommerce div.product p.price,.woocommerce div.product span.price{color:var(--green-dark);font-weight:600}
+.woocommerce ul.products li.product .price{font-size:1.05rem;display:block}
+.woocommerce ul.products li.product .price del{display:block;font-size:.85rem;color:#857F72;font-weight:400;opacity:1}
+.woocommerce ul.products li.product .price ins{text-decoration:none}
+.woocommerce ul.products li.product .button{font-size:.9rem;padding:10px 16px;line-height:1.2}
 .woocommerce div.product p.price{font-family:var(--serif);font-size:2rem;font-weight:400}
 .woocommerce div.product p.price del{font-family:var(--sans);font-size:1rem;color:#857F72}
 .woocommerce div.product .product_title{font-size:clamp(2rem,3.4vw,2.8rem)}
@@ -462,10 +466,12 @@ ul,ol{padding-left:1.2em}
 /* ---------- Responsive ---------- */
 @media (max-width:1180px){
   .header-cta{display:none}
+  .leaf-deco--right{display:none}
   .main-nav a{padding:8px 9px}
 }
 @media (max-width:1100px){
   .products-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .products-row--4{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px;margin-inline:auto}
   .ebook-banner{grid-template-columns:220px 1fr;padding-right:40px}
   .ebook-script{display:none}
   .duo{grid-template-columns:1fr}

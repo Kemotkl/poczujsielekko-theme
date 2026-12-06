@@ -50,7 +50,7 @@ function psl_product_tile( $product ) {
 	if ( ! $product ) {
 		return;
 	}
-	$img = $product->get_image_id() ? wp_get_attachment_image( $product->get_image_id(), 'woocommerce_thumbnail', false, array( 'loading' => 'lazy', 'alt' => '' ) ) : '';
+	$img = $product->get_image_id() ? wp_get_attachment_image( $product->get_image_id(), 'woocommerce_single', false, array( 'loading' => 'lazy', 'alt' => '', 'sizes' => '(max-width: 640px) 45vw, 300px' ) ) : '';
 	?>
 	<article class="product-tile reveal">
 		<a class="thumb" href="<?php echo esc_url( $product->get_permalink() ); ?>" tabindex="-1" aria-hidden="true"><?php echo $img; // phpcs:ignore ?></a>
@@ -69,7 +69,7 @@ function psl_product_tile( $product ) {
 				(int) $product->get_id(),
 				esc_attr( $product->get_sku() ),
 				esc_attr( sprintf( 'Dodaj „%s” do koszyka', $product->get_name() ) ),
-				psl_line_icon( 'cart', 20, 1.8 ) // phpcs:ignore
+				psl_line_icon( 'cart-add', 20, 1.8 ) // phpcs:ignore
 			);
 			?>
 		</div>
@@ -141,3 +141,8 @@ add_filter( 'woocommerce_checkout_fields', function ( $fields ) {
 /**
  * Polish price suffix on cooperation packages (per month info is shown in the offer cards).
  */
+
+/**
+ * „129 zł” zamiast „129,00 zł” (ceny z groszami bez zmian).
+ */
+add_filter( 'woocommerce_price_trim_zeros', '__return_true' );
