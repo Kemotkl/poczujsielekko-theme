@@ -3,7 +3,7 @@ Theme Name: Poczuj się lekko
 Theme URI: https://poczujsięlekko.pl
 Author: Poczuj się lekko
 Description: Motyw strony dietetyczki Aleksandry Łapanowskiej – Poczuj się lekko. Obsługuje WooCommerce.
-Version: 2.1.1
+Version: 2.1.2
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: psl
@@ -132,8 +132,8 @@ ul,ol{padding-left:1.2em}
 
 /* ---------- Hero (home) ---------- */
 .hero{position:relative;background:var(--cream-2);min-height:clamp(560px,46vw,660px);display:flex;align-items:center;overflow:hidden}
-.hero-photo{position:absolute;inset:0 0 0 38%}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:60% 28%}
+.hero-photo{position:absolute;inset:0 0 0 auto;width:min(62%,880px)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:52% 12%}
 .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--cream-2) 0%,rgba(246,235,221,.85) 18%,rgba(246,235,221,0) 52%)}
 .hero .container{z-index:2}
 .hero-copy{max-width:560px;padding:48px 0 120px}
@@ -498,7 +498,7 @@ ul,ol{padding-left:1.2em}
   body.nav-open{overflow:hidden}
   .header-inner{gap:12px;justify-content:space-between}
   .hero{flex-direction:column;align-items:stretch;min-height:0}
-  .hero-photo{position:relative;inset:auto;order:2;height:clamp(300px,70vw,460px)}
+  .hero-photo{position:relative;inset:auto;width:auto;order:2;height:clamp(300px,70vw,460px)}
   .hero-photo::after{background:linear-gradient(180deg,var(--cream-2) 0%,rgba(246,235,221,0) 35%)}
   .hero-copy{padding:36px 0 20px}
   .benefits{grid-template-columns:1fr 1fr;margin-top:-44px;padding:8px}
