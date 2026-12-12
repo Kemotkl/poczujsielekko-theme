@@ -73,9 +73,9 @@ function psl_story_defaults() {
  */
 function psl_stats_defaults() {
 	return array(
-		1 => array( '4,8/5', '+ 6 000 opinii podopiecznych', true, true ),
-		2 => array( '+ 98 488', 'ludzi osiągnęło wymarzoną sylwetkę', false ),
-		3 => array( '4,9/5', 'średnia ocena + 2 723 przepisów', true ),
+		1 => array( '4,9/5', 'średnia ocena z 12 opinii podopiecznych', true, true ),
+		2 => array( '7', 'osób osiągnęło wymarzoną sylwetkę', false ),
+		3 => array( '600', 'przepisów w jadłospisach', false ),
 	);
 }
 

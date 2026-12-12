@@ -640,3 +640,18 @@ add_action( 'admin_init', function () {
 	}
 	update_option( 'psl_sold_individually_v1', 1 );
 } );
+
+/**
+ * One-time: real numbers for the stats bar from Tomasz (2026-12-12) and switch it on.
+ */
+add_action( 'admin_init', function () {
+	if ( get_option( 'psl_stats_v1' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	foreach ( psl_stats_defaults() as $i => $d ) {
+		set_theme_mod( 'psl_stat' . $i . '_value', $d[0] );
+		set_theme_mod( 'psl_stat' . $i . '_label', $d[1] );
+	}
+	set_theme_mod( 'psl_stats_on', true );
+	update_option( 'psl_stats_v1', 1 );
+} );

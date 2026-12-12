@@ -9,7 +9,10 @@ $coop_url = psl_page_url( 'wspolpraca' );
 ?>
 <section class="hero">
 	<div class="hero-photo">
-		<img src="<?php echo psl_img( 'ola.webp' ); ?>" alt="Aleksandra Łapanowska – dietetyczka" width="900" height="900" fetchpriority="high">
+		<picture>
+			<source media="(min-width: 961px)" srcset="<?php echo psl_img( 'ola-hero.webp' ); ?>">
+			<img src="<?php echo psl_img( 'ola.webp' ); ?>" alt="Aleksandra Łapanowska – dietetyczka" width="900" height="900" fetchpriority="high">
+		</picture>
 	</div>
 	<div class="container">
 		<div class="hero-copy">
