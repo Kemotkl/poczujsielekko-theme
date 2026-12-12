@@ -77,6 +77,7 @@ get_template_part( 'template-parts/page-hero', null, array(
 		<div class="section-head">
 			<span class="eyebrow eyebrow--rule">Ebooki dietetyczne</span>
 			<h2>Jadłospisy w pakietach</h2>
+			<p class="section-lead">E-booki w formie PDF do pobrania po opłaceniu zamówienia.</p>
 		</div>
 		<div class="products-row"><?php foreach ( $ebooks as $p ) { psl_product_tile( $p ); } ?></div>
 	</div>
@@ -87,8 +88,9 @@ get_template_part( 'template-parts/page-hero', null, array(
 <section class="section section--tight-top" id="gotowe-diety">
 	<div class="container">
 		<div class="section-head">
-			<span class="eyebrow eyebrow--rule">Gotowe diety</span>
+			<span class="eyebrow eyebrow--rule">Gotowe diety · e-booki PDF</span>
 			<h2>Gotowe diety na każdą okazję</h2>
+			<p class="section-lead">Wszystkie jadłospisy są w formie e-booka (plik PDF) – po opłaceniu zamówienia pobierasz je i masz zawsze pod ręką w telefonie lub komputerze.</p>
 		</div>
 		<div class="products-row"><?php foreach ( $diets as $p ) { psl_product_tile( $p ); } ?></div>
 	</div>

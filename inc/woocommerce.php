@@ -44,17 +44,39 @@ function psl_money( $amount ) {
 }
 
 /**
+ * Is this a digital e-book / ready diet (not a coaching package)?
+ */
+function psl_is_ebook( $product ) {
+	if ( ! $product ) {
+		return false;
+	}
+	return has_term( array( 'ebooki-dietetyczne', 'gotowe-diety' ), 'product_cat', $product->get_id() );
+}
+
+/**
+ * Single product: say clearly it is a PDF e-book.
+ */
+add_action( 'woocommerce_single_product_summary', function () {
+	global $product;
+	if ( psl_is_ebook( $product ) ) {
+		echo '<p class="ebook-format"><span class="ebook-badge ebook-badge--inline">E-book · PDF</span> Jadłospis w formie e-booka (plik PDF do pobrania) – otrzymasz go po opłaceniu zamówienia. To nie jest książka papierowa.</p>';
+	}
+}, 15 );
+
+/**
  * Product tile (shop, home teaser).
  */
 function psl_product_tile( $product ) {
 	if ( ! $product ) {
 		return;
 	}
-	$img = $product->get_image_id() ? wp_get_attachment_image( $product->get_image_id(), 'woocommerce_single', false, array( 'loading' => 'lazy', 'alt' => '', 'sizes' => '(max-width: 640px) 45vw, 300px' ) ) : '';
+	$is_ebook = psl_is_ebook( $product );
+	$img      = $product->get_image_id() ? wp_get_attachment_image( $product->get_image_id(), 'woocommerce_single', false, array( 'loading' => 'lazy', 'alt' => '', 'sizes' => '(max-width: 640px) 45vw, 300px' ) ) : '';
 	?>
 	<article class="product-tile reveal">
-		<a class="thumb" href="<?php echo esc_url( $product->get_permalink() ); ?>" tabindex="-1" aria-hidden="true"><?php echo $img; // phpcs:ignore ?></a>
+		<a class="thumb" href="<?php echo esc_url( $product->get_permalink() ); ?>" tabindex="-1" aria-hidden="true"><?php echo $img; // phpcs:ignore ?><?php if ( $is_ebook ) : ?><span class="ebook-badge">E-book · PDF</span><?php endif; ?></a>
 		<h3><a href="<?php echo esc_url( $product->get_permalink() ); ?>"><?php echo esc_html( $product->get_name() ); ?></a></h3>
+		<?php if ( $is_ebook ) : ?><p class="tile-format">Jadłospis w formie e-booka do pobrania</p><?php endif; ?>
 		<div class="tile-foot">
 			<div class="p">
 				<?php echo esc_html( psl_money( $product->get_price() ) ); ?>
