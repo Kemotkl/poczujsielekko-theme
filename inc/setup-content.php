@@ -176,9 +176,9 @@ function psl_starter_posts() {
 function psl_starter_products() {
 	return array(
 		// Pakiety współpracy.
-		array( 'sku' => 'PSL-COOP-1', 'name' => 'Współpraca 1-miesięczna', 'price' => '299', 'regular' => '340', 'cat' => 'wspolpraca', 'img' => 'ola-2.webp', 'order' => 1, 'short' => 'Miesięczna współpraca dietetyczna: wywiad żywieniowy, indywidualny 4-tygodniowy jadłospis, stały kontakt, lista zakupów i zamienników, wymiana posiłków co 14 dni, analiza raportów i dostęp do aplikacji.' ),
-		array( 'sku' => 'PSL-COOP-3', 'name' => 'Współpraca 3-miesięczna', 'price' => '687', 'regular' => '810', 'cat' => 'wspolpraca', 'img' => 'ola-2.webp', 'order' => 2, 'short' => 'Najczęściej wybierana: 3 miesiące współpracy (229 zł/mies). Wszystko z pakietu miesięcznego + autorski e-book i możliwość płatności ratalnej.' ),
-		array( 'sku' => 'PSL-COOP-6', 'name' => 'Współpraca 6-miesięczna', 'price' => '1254', 'regular' => '1554', 'cat' => 'wspolpraca', 'img' => 'ola-2.webp', 'order' => 3, 'short' => '6 miesięcy współpracy (209 zł/mies). Wszystko z pakietu miesięcznego + autorski e-book i możliwość płatności ratalnej.' ),
+		array( 'sku' => 'PSL-COOP-1', 'name' => 'Współpraca 1-miesięczna', 'price' => '299', 'regular' => '340', 'cat' => 'wspolpraca', 'img' => 'ola.webp', 'order' => 1, 'short' => 'Miesięczna współpraca dietetyczna: wywiad żywieniowy, indywidualny 4-tygodniowy jadłospis, stały kontakt, lista zakupów i zamienników, wymiana posiłków co 14 dni, analiza raportów i dostęp do aplikacji.' ),
+		array( 'sku' => 'PSL-COOP-3', 'name' => 'Współpraca 3-miesięczna', 'price' => '687', 'regular' => '810', 'cat' => 'wspolpraca', 'img' => 'ola.webp', 'order' => 2, 'short' => 'Najczęściej wybierana: 3 miesiące współpracy (229 zł/mies). Wszystko z pakietu miesięcznego + autorski e-book i możliwość płatności ratalnej.' ),
+		array( 'sku' => 'PSL-COOP-6', 'name' => 'Współpraca 6-miesięczna', 'price' => '1254', 'regular' => '1554', 'cat' => 'wspolpraca', 'img' => 'ola.webp', 'order' => 3, 'short' => '6 miesięcy współpracy (209 zł/mies). Wszystko z pakietu miesięcznego + autorski e-book i możliwość płatności ratalnej.' ),
 		// E-booki.
 		array( 'sku' => 'PSL-EBOOK-TALERZ', 'name' => 'Talerz bez zgadywania – e-book', 'price' => '129', 'regular' => '', 'cat' => 'ebooki-dietetyczne', 'img' => 'ebook-talerz.webp', 'order' => -1, 'short' => 'Prosty poradnik komponowania zbilansowanych posiłków – zwłaszcza dla osób z insulinoopornością. Wiesz, co wybrać. Wiesz, ile nałożyć.' ),
 		array( 'sku' => 'PSL-EBOOK-IO', 'name' => 'Insulinooporność to nie wyrok! – e-book', 'price' => '200', 'regular' => '259', 'cat' => 'ebooki-dietetyczne', 'img' => 'ebook-cover.webp', 'order' => 0, 'short' => 'Praktyczny przewodnik dla osób z insulinoopornością: jak jeść smacznie, zdrowo i bez stresu. Zrozum ją, aby odzyskać lepsze samopoczucie.' ),
@@ -602,11 +602,11 @@ add_action( 'admin_init', function () {
  * One-time: product images as book mockups instead of tablets (feedback 2026-12-12).
  */
 add_action( 'admin_init', function () {
-	if ( get_option( 'psl_book_images_v2' ) || ! function_exists( 'wc_get_product_id_by_sku' ) || ! current_user_can( 'manage_options' ) ) {
+	if ( get_option( 'psl_book_images_v3' ) || ! function_exists( 'wc_get_product_id_by_sku' ) || ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
 	foreach ( psl_starter_products() as $p ) {
-		if ( 0 !== strpos( $p['img'], 'book-' ) && 'ola-2.webp' !== $p['img'] ) {
+		if ( 0 !== strpos( $p['img'], 'book-' ) && 'ola.webp' !== $p['img'] ) {
 			continue;
 		}
 		$id = wc_get_product_id_by_sku( $p['sku'] );
@@ -620,5 +620,5 @@ add_action( 'admin_init', function () {
 			$product->save();
 		}
 	}
-	update_option( 'psl_book_images_v2', 1 );
+	update_option( 'psl_book_images_v3', 1 );
 } );

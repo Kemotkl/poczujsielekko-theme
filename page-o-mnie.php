@@ -13,7 +13,7 @@ $content = trim( get_the_content() );
 	<?php echo psl_leaf_deco( 'leaf-deco--hero' ); // phpcs:ignore ?>
 	<div class="container split">
 		<div class="split-media split-media--portrait reveal">
-			<img src="<?php echo psl_img( 'ola-2.webp' ); ?>" alt="Aleksandra Łapanowska – dietetyczka" width="1080" height="987" fetchpriority="high">
+			<img src="<?php echo psl_img( 'ola.webp' ); ?>" alt="Aleksandra Łapanowska – dietetyczka" width="900" height="900" fetchpriority="high">
 		</div>
 		<div class="split-text">
 			<span class="eyebrow">O mnie</span>
