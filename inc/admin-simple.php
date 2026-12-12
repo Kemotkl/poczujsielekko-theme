@@ -257,7 +257,7 @@ function psl_dashboard_tiles() {
 				<li>W ramce <b>Dane produktu</b> zaznacz <b>Wirtualny</b> i <b>Do pobrania</b>.</li>
 				<li>Wpisz <b>Cenę regularną</b> (opcjonalnie <b>Cenę promocyjną</b>).</li>
 				<li>W polu <b>Pliki do pobrania</b> kliknij „Dodaj plik” → „Wybierz plik” i wgraj PDF.</li>
-				<li>Po prawej wybierz <b>Kategorię produktu</b> (np. „Jadłospisy”) i ustaw <b>Zdjęcie produktu</b>.</li>
+				<li>Po prawej wybierz <b>Kategorię produktu</b>: „Ebooki dietetyczne” albo „Gotowe diety” (produkt bez kategorii pojawi się w sklepie w sekcji „Pozostałe produkty”) i ustaw <b>Zdjęcie produktu</b>.</li>
 				<li>Kliknij niebieski przycisk <b>Opublikuj</b>. Klientka dostanie link do pliku po opłaceniu zamówienia.</li>
 			</ol>
 		</details>

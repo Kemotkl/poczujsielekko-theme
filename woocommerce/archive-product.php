@@ -39,6 +39,11 @@ $exclude = array_map( function ( $f ) {
 }, $featured );
 
 $diets  = wc_get_products( array( 'category' => array( 'gotowe-diety' ), 'limit' => 20, 'status' => 'publish', 'orderby' => 'menu_order', 'order' => 'ASC' ) );
+$known  = array( 'gotowe-diety', 'ebooki-dietetyczne', 'wspolpraca' );
+$others = array_filter( wc_get_products( array( 'limit' => 40, 'status' => 'publish', 'visibility' => 'catalog', 'orderby' => 'date', 'order' => 'DESC' ) ), function ( $p ) use ( $known ) {
+	$slugs = wp_get_post_terms( $p->get_id(), 'product_cat', array( 'fields' => 'slugs' ) );
+	return ! array_intersect( $known, (array) $slugs );
+} );
 $ebooks = wc_get_products( array( 'category' => array( 'ebooki-dietetyczne' ), 'limit' => 20, 'status' => 'publish', 'orderby' => 'menu_order', 'order' => 'ASC', 'exclude' => $exclude ) );
 
 get_template_part( 'template-parts/page-hero', null, array(
@@ -93,6 +98,18 @@ get_template_part( 'template-parts/page-hero', null, array(
 			<p class="section-lead">Wszystkie jadłospisy są w formie e-booka (plik PDF) – po opłaceniu zamówienia pobierasz je i masz zawsze pod ręką w telefonie lub komputerze.</p>
 		</div>
 		<div class="products-row"><?php foreach ( $diets as $p ) { psl_product_tile( $p ); } ?></div>
+	</div>
+</section>
+<?php endif; ?>
+
+<?php if ( $others ) : ?>
+<section class="section section--tight-top" id="inne">
+	<div class="container">
+		<div class="section-head">
+			<span class="eyebrow eyebrow--rule">Więcej w sklepie</span>
+			<h2>Pozostałe produkty</h2>
+		</div>
+		<div class="products-row"><?php foreach ( $others as $p ) { psl_product_tile( $p ); } ?></div>
 	</div>
 </section>
 <?php endif; ?>

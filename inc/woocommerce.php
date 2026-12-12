@@ -71,7 +71,7 @@ function psl_product_tile( $product ) {
 		return;
 	}
 	$is_ebook = psl_is_ebook( $product );
-	$img      = $product->get_image_id() ? wp_get_attachment_image( $product->get_image_id(), 'woocommerce_single', false, array( 'loading' => 'lazy', 'alt' => '', 'sizes' => '(max-width: 640px) 45vw, 300px' ) ) : '';
+	$img      = $product->get_image_id() ? wp_get_attachment_image( $product->get_image_id(), 'woocommerce_single', false, array( 'loading' => 'lazy', 'alt' => '', 'sizes' => '(max-width: 640px) 45vw, 300px' ) ) : wc_placeholder_img( 'woocommerce_single' );
 	?>
 	<article class="product-tile reveal">
 		<a class="thumb" href="<?php echo esc_url( $product->get_permalink() ); ?>" tabindex="-1" aria-hidden="true"><?php echo $img; // phpcs:ignore ?><?php if ( $is_ebook ) : ?><span class="ebook-badge">E-book · PDF</span><?php endif; ?></a>
