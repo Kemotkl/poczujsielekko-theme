@@ -196,3 +196,10 @@ add_filter( 'woocommerce_account_menu_items', function ( $items ) {
 add_action( 'woocommerce_before_customer_login_form', function () {
 	echo '<p class="account-lead">Masz już konto? Zaloguj się, żeby zobaczyć swoje zamówienia i kupione e-booki. Jesteś tu pierwszy raz? Załóż konto w minutę.</p>';
 } );
+
+/**
+ * The shop sells only e-books and online services: every product is virtual
+ * (no shipping step) and can be bought once per order – also products added later.
+ */
+add_filter( 'woocommerce_is_virtual', '__return_true' );
+add_filter( 'woocommerce_is_sold_individually', '__return_true' );

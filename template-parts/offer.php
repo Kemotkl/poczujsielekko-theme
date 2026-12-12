@@ -23,17 +23,22 @@ $show_head = ! isset( $args['head'] ) || $args['head'];
 		<?php endif; ?>
 		<div class="offer-grid">
 			<?php
+			$first      = function_exists( 'psl_product' ) ? psl_product( 'PSL-COOP-1' ) : null;
+			$base_month = $first ? (float) $first->get_price() : 299;
 			foreach ( $packs as $p ) :
 				$product = function_exists( 'psl_product' ) ? psl_product( $p['sku'] ) : null;
 				$total   = $product ? (float) $product->get_price() : $p['month'] * $p['months'];
 				$month   = $p['months'] > 1 ? round( $total / $p['months'] ) : $total;
-				$save    = ( 299 - $month ) * $p['months'];
+				$save    = ( $base_month - $month ) * $p['months'];
+				if ( $product ) {
+					$p['old'] = $product->is_on_sale() ? round( (float) $product->get_regular_price() / $p['months'] ) : 0;
+				}
 				?>
 				<div class="offer-card<?php echo $p['featured'] ? ' offer-card--featured' : ''; ?> reveal">
 					<?php if ( $p['featured'] ) : ?><span class="offer-badge">Najczęściej wybierana</span><?php endif; ?>
 					<h3>Współpraca · <?php echo esc_html( $p['title'] ); ?></h3>
 					<div class="price"><span class="amount"><?php echo esc_html( number_format( $month, 0, ',', ' ' ) ); ?></span><span class="unit">zł / mies.</span></div>
-					<p class="price-note"><del><?php echo esc_html( $p['old'] ); ?> zł</del><?php if ( $p['months'] > 1 ) : ?> · <?php echo esc_html( number_format( $total, 0, ',', ' ' ) ); ?> zł za <?php echo (int) $p['months']; ?> mies.<?php endif; ?></p>
+					<p class="price-note"><?php if ( $p['old'] ) : ?><del><?php echo esc_html( number_format( $p['old'], 0, ',', ' ' ) ); ?> zł</del><?php endif; ?><?php if ( $p['months'] > 1 ) : ?><?php echo $p['old'] ? ' · ' : ''; ?><?php echo esc_html( number_format( $total, 0, ',', ' ' ) ); ?> zł za <?php echo (int) $p['months']; ?> mies.<?php endif; ?><?php if ( ! $p['old'] && 1 === $p['months'] ) : ?>&nbsp;<?php endif; ?></p>
 					<ul class="check-list">
 						<?php foreach ( $p['items'] as $item ) : ?>
 							<li><?php echo psl_line_icon( 'check', 16, 2.2 ); // phpcs:ignore ?><?php echo esc_html( $item ); ?></li>

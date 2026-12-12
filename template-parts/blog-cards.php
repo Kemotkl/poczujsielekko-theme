@@ -20,6 +20,9 @@ if ( ! $q->have_posts() ) {
 				<?php
 				if ( has_post_thumbnail() ) {
 					the_post_thumbnail( 'psl-card', array( 'loading' => 'lazy', 'alt' => '' ) );
+				} else {
+					$fallback = array( 'blog-salad.webp', 'blog-juice.webp', 'blog-toast.webp' );
+					echo '<img src="' . psl_img( $fallback[ get_the_ID() % 3 ] ) . '" alt="" loading="lazy" width="800" height="600">'; // phpcs:ignore
 				}
 				?>
 			</a>

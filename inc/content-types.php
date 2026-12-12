@@ -270,3 +270,21 @@ add_action( 'admin_init', function () {
 		}
 	}
 } );
+
+/**
+ * Warn when a metamorphosis lacks one of the photos (it is then hidden on the site).
+ */
+add_action( 'edit_form_after_title', function ( $post ) {
+	if ( 'psl_meta' !== $post->post_type || 'auto-draft' === $post->post_status ) {
+		return;
+	}
+	if ( ! get_post_meta( $post->ID, '_psl_before', true ) || ! get_post_meta( $post->ID, '_psl_after', true ) ) {
+		echo '<div class="notice notice-warning inline" style="margin:12px 0"><p><b>Ta metamorfoza nie wyświetla się na stronie</b> – dodaj oba zdjęcia: „przed” i „po” (poniżej), a potem kliknij „Zaktualizuj”.</p></div>';
+	}
+} );
+add_filter( 'display_post_states', function ( $states, $post ) {
+	if ( 'psl_meta' === $post->post_type && ( ! get_post_meta( $post->ID, '_psl_before', true ) || ! get_post_meta( $post->ID, '_psl_after', true ) ) ) {
+		$states['psl_noimg'] = 'brak zdjęć – niewidoczna';
+	}
+	return $states;
+}, 10, 2 );
