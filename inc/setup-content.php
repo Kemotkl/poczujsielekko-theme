@@ -730,13 +730,13 @@ add_action( 'admin_init', function () {
  * One-time: Polish privacy notes under the registration and checkout forms.
  */
 add_action( 'admin_init', function () {
-	if ( get_option( 'psl_privacy_texts_v1' ) || ! class_exists( 'WooCommerce' ) || ! current_user_can( 'manage_options' ) ) {
+	if ( get_option( 'psl_privacy_texts_v2' ) || ! class_exists( 'WooCommerce' ) || ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
-	update_option( 'woocommerce_registration_privacy_policy_text', 'Twoje dane osobowe będą używane do obsługi Twojego konta i zamówień oraz w innych celach opisanych w naszej [privacy_policy].' );
+	update_option( 'woocommerce_registration_privacy_policy_text', 'Twoje dane osobowe będą używane do obsługi Twojego konta i zamówień oraz w innych celach opisanych w dokumencie [privacy_policy].' );
 	$checkout = (string) get_option( 'woocommerce_checkout_privacy_policy_text', '' );
-	if ( '' === $checkout || false !== stripos( $checkout, 'Your personal data' ) ) {
-		update_option( 'woocommerce_checkout_privacy_policy_text', 'Twoje dane osobowe będą używane do realizacji zamówienia, obsługi Twojej wizyty na stronie oraz w innych celach opisanych w naszej [privacy_policy].' );
+	if ( '' === $checkout || false !== stripos( $checkout, 'Your personal data' ) || false !== strpos( $checkout, 'w naszej [privacy_policy]' ) ) {
+		update_option( 'woocommerce_checkout_privacy_policy_text', 'Twoje dane osobowe będą używane do realizacji zamówienia, obsługi Twojej wizyty na stronie oraz w innych celach opisanych w dokumencie [privacy_policy].' );
 	}
-	update_option( 'psl_privacy_texts_v1', 1 );
+	update_option( 'psl_privacy_texts_v2', 1 );
 } );
