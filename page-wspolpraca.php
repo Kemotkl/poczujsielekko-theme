@@ -22,7 +22,26 @@ get_template_part( 'template-parts/page-hero', null, array(
 ) );
 ?>
 
-<section class="section section--tight-top">
+
+<section class="section section--sand">
+	<div class="container">
+		<div class="section-head">
+			<span class="eyebrow eyebrow--rule">Krok po kroku</span>
+			<h2>Jak będzie wyglądać nasza współpraca?</h2>
+		</div>
+		<ol class="steps">
+			<?php foreach ( $steps as $i => $s ) : ?>
+				<li class="step reveal">
+					<span class="num"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span>
+					<h3><?php echo esc_html( $s[0] ); ?></h3>
+					<p><?php echo esc_html( $s[1] ); ?></p>
+				</li>
+			<?php endforeach; ?>
+		</ol>
+	</div>
+</section>
+
+<section class="section">
 	<div class="container who-grid">
 		<div class="who-card reveal">
 			<h3><?php echo psl_line_icon( 'check', 22, 2.2 ); // phpcs:ignore ?>Pomagam osobom z</h3>
@@ -44,25 +63,7 @@ get_template_part( 'template-parts/page-hero', null, array(
 	</div>
 </section>
 
-<section class="section section--sand">
-	<div class="container">
-		<div class="section-head">
-			<span class="eyebrow eyebrow--rule">Krok po kroku</span>
-			<h2>Jak będzie wyglądać nasza współpraca?</h2>
-		</div>
-		<ol class="steps">
-			<?php foreach ( $steps as $i => $s ) : ?>
-				<li class="step reveal">
-					<span class="num"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span>
-					<h3><?php echo esc_html( $s[0] ); ?></h3>
-					<p><?php echo esc_html( $s[1] ); ?></p>
-				</li>
-			<?php endforeach; ?>
-		</ol>
-	</div>
-</section>
-
-<?php get_template_part( 'template-parts/offer', null, array( 'tight' => false ) ); ?>
+<?php get_template_part( 'template-parts/offer' ); ?>
 <?php get_template_part( 'template-parts/metamorphoses' ); ?>
 <?php get_template_part( 'template-parts/testimonials' ); ?>
 <?php get_template_part( 'template-parts/faq' ); ?>
