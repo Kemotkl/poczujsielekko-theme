@@ -254,11 +254,11 @@ function psl_dashboard_tiles() {
 			<summary>Jak dodać e-book z plikiem PDF?</summary>
 			<ol>
 				<li>Kliknij <b>Dodaj produkt</b> i wpisz nazwę oraz opis.</li>
-				<li>W ramce <b>Dane produktu</b> zaznacz <b>Wirtualny</b> i <b>Do pobrania</b>.</li>
+				<li>W ramce <b>Dane produktu</b> zaznacz <b>Do pobrania</b> (wszystkie produkty są automatycznie cyfrowe – bez wysyłki).</li>
 				<li>Wpisz <b>Cenę regularną</b> (opcjonalnie <b>Cenę promocyjną</b>).</li>
 				<li>W polu <b>Pliki do pobrania</b> kliknij „Dodaj plik” → „Wybierz plik” i wgraj PDF.</li>
 				<li>Po prawej wybierz <b>Kategorię produktu</b>: „Ebooki dietetyczne” albo „Gotowe diety” (produkt bez kategorii pojawi się w sklepie w sekcji „Pozostałe produkty”) i ustaw <b>Zdjęcie produktu</b>.</li>
-				<li>Kliknij niebieski przycisk <b>Opublikuj</b>. Klientka dostanie link do pliku po opłaceniu zamówienia.</li>
+				<li>Kliknij niebieski przycisk <b>Opublikuj</b>. Gdy klientka zapłaci, zmień status zamówienia na <b>Zrealizowane</b> – wtedy dostanie e-mail z linkiem do pliku, a plik pojawi się też w jej koncie.</li>
 			</ol>
 		</details>
 		<details class="psl-dash__help">
@@ -303,7 +303,7 @@ add_action( 'edit_form_after_title', function ( $post ) {
 	if ( 'product' !== $post->post_type || ! psl_simple_admin() ) {
 		return;
 	}
-	echo '<div class="psl-help"><b>Jak wypełnić produkt:</b> 1) nazwa i opis powyżej, 2) w „Dane produktu” cena – dla e-booka zaznacz „Wirtualny” i „Do pobrania” i dodaj plik PDF, 3) po prawej kategoria i zdjęcie produktu, 4) przycisk „Opublikuj”.</div>';
+	echo '<div class="psl-help"><b>Jak wypełnić produkt:</b> 1) nazwa i opis powyżej, 2) w „Dane produktu” cena – dla e-booka zaznacz „Do pobrania” i dodaj plik PDF, 3) po prawej kategoria i zdjęcie produktu, 4) przycisk „Opublikuj”.</div>';
 } );
 
 add_action( 'admin_enqueue_scripts', function () {
