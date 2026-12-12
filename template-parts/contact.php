@@ -8,7 +8,6 @@ $email = psl_opt( 'email' );
 $phone = psl_opt( 'phone' );
 ?>
 <section class="contact-band" id="kontakt">
-	<?php echo psl_leaf_deco( 'leaf-deco--band' ); // phpcs:ignore ?>
 	<div class="container">
 		<div class="contact-head">
 			<h2>Masz pytania? Skontaktuj się ze mną!</h2>
