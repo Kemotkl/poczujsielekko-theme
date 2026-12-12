@@ -1,0 +1,272 @@
+<?php
+/**
+ * Editable lists for Ola: Opinie, Metamorfozy, FAQ (simple admin screens).
+ *
+ * @package psl
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Register post types.
+ */
+add_action( 'init', function () {
+	$common = array(
+		'public'              => false,
+		'show_ui'             => true,
+		'show_in_menu'        => true,
+		'show_in_rest'        => false,
+		'exclude_from_search' => true,
+		'capability_type'     => 'post',
+		'map_meta_cap'        => true,
+		'hierarchical'        => false,
+	);
+	register_post_type( 'psl_opinion', array_merge( $common, array(
+		'labels'        => array(
+			'name'               => 'Opinie',
+			'singular_name'      => 'Opinia',
+			'menu_name'          => 'Opinie',
+			'add_new'            => 'Dodaj opinię',
+			'add_new_item'       => 'Dodaj opinię',
+			'edit_item'          => 'Edytuj opinię',
+			'new_item'           => 'Nowa opinia',
+			'search_items'       => 'Szukaj opinii',
+			'not_found'          => 'Brak opinii',
+			'not_found_in_trash' => 'Brak opinii w koszu',
+			'all_items'          => 'Wszystkie opinie',
+		),
+		'menu_icon'     => 'dashicons-format-quote',
+		'menu_position' => 26,
+		'supports'      => array( 'title', 'editor', 'page-attributes' ),
+	) ) );
+	register_post_type( 'psl_meta', array_merge( $common, array(
+		'labels'        => array(
+			'name'               => 'Metamorfozy',
+			'singular_name'      => 'Metamorfoza',
+			'menu_name'          => 'Metamorfozy',
+			'add_new'            => 'Dodaj metamorfozę',
+			'add_new_item'       => 'Dodaj metamorfozę',
+			'edit_item'          => 'Edytuj metamorfozę',
+			'new_item'           => 'Nowa metamorfoza',
+			'search_items'       => 'Szukaj metamorfoz',
+			'not_found'          => 'Brak metamorfoz',
+			'not_found_in_trash' => 'Brak metamorfoz w koszu',
+			'all_items'          => 'Wszystkie metamorfozy',
+		),
+		'menu_icon'     => 'dashicons-images-alt2',
+		'menu_position' => 27,
+		'supports'      => array( 'title', 'page-attributes' ),
+	) ) );
+	register_post_type( 'psl_faq', array_merge( $common, array(
+		'labels'        => array(
+			'name'               => 'Pytania (FAQ)',
+			'singular_name'      => 'Pytanie',
+			'menu_name'          => 'Pytania (FAQ)',
+			'add_new'            => 'Dodaj pytanie',
+			'add_new_item'       => 'Dodaj pytanie',
+			'edit_item'          => 'Edytuj pytanie',
+			'new_item'           => 'Nowe pytanie',
+			'search_items'       => 'Szukaj pytań',
+			'not_found'          => 'Brak pytań',
+			'not_found_in_trash' => 'Brak pytań w koszu',
+			'all_items'          => 'Wszystkie pytania',
+		),
+		'menu_icon'     => 'dashicons-editor-help',
+		'menu_position' => 28,
+		'supports'      => array( 'title', 'editor', 'page-attributes' ),
+	) ) );
+} );
+
+/**
+ * Plain editor (no block editor) for these short items.
+ */
+add_filter( 'use_block_editor_for_post_type', function ( $use, $type ) {
+	return in_array( $type, array( 'psl_opinion', 'psl_meta', 'psl_faq' ), true ) ? false : $use;
+}, 10, 2 );
+
+/**
+ * Friendlier title placeholders.
+ */
+add_filter( 'enter_title_here', function ( $text, $post ) {
+	$map = array(
+		'psl_opinion' => 'Imię i opis, np. Anna, Menedżer marketingu, 35',
+		'psl_meta'    => 'Imię, np. Angelika',
+		'psl_faq'     => 'Pytanie, np. Masz ciągłą ochotę na słodycze?',
+	);
+	return isset( $map[ $post->post_type ] ) ? $map[ $post->post_type ] : $text;
+}, 10, 2 );
+
+/**
+ * Hint above the editor.
+ */
+add_action( 'edit_form_after_title', function ( $post ) {
+	$hints = array(
+		'psl_opinion' => 'Wpisz poniżej treść opinii (bez cudzysłowów). Kolejność ustawisz w polu „Kolejność” po prawej (mniejsza liczba = wyżej).',
+		'psl_faq'     => 'Wpisz poniżej odpowiedź na pytanie. Pierwsze pytanie na liście jest od razu rozwinięte.',
+		'psl_meta'    => 'Dodaj zdjęcie „przed” i „po” oraz opis poniżej. Kolejność ustawisz w polu „Kolejność” po prawej.',
+	);
+	if ( isset( $hints[ $post->post_type ] ) ) {
+		echo '<p class="psl-hint">' . esc_html( $hints[ $post->post_type ] ) . '</p>';
+	}
+} );
+
+/**
+ * Metamorphosis fields.
+ */
+function psl_meta_fields() {
+	return array(
+		'effect' => array( 'Opis efektu', 'np. Redukcja masy ciała po ciąży' ),
+		'time'   => array( 'Czas współpracy', 'np. 5 miesięcy' ),
+		'kg'     => array( 'Wynik (kg)', 'np. -15 kg' ),
+	);
+}
+
+add_action( 'add_meta_boxes', function () {
+	add_meta_box( 'psl_meta_box', 'Zdjęcia i opis', 'psl_meta_box_html', 'psl_meta', 'normal', 'high' );
+} );
+
+function psl_meta_box_html( $post ) {
+	wp_nonce_field( 'psl_meta_save', 'psl_meta_nonce' );
+	echo '<div class="psl-meta-images">';
+	foreach ( array( 'before' => 'Zdjęcie „przed”', 'after' => 'Zdjęcie „po”' ) as $k => $label ) {
+		$id  = (int) get_post_meta( $post->ID, '_psl_' . $k, true );
+		$src = $id ? wp_get_attachment_image_url( $id, 'medium' ) : '';
+		echo '<div class="psl-img-field">';
+		echo '<strong>' . esc_html( $label ) . '</strong>';
+		echo '<div class="psl-img-preview">' . ( $src ? '<img src="' . esc_url( $src ) . '" alt="">' : '<span>Brak zdjęcia</span>' ) . '</div>';
+		echo '<input type="hidden" name="psl_' . esc_attr( $k ) . '" value="' . (int) $id . '">';
+		echo '<button type="button" class="button psl-img-pick">Wybierz zdjęcie</button> ';
+		echo '<button type="button" class="button-link psl-img-remove"' . ( $id ? '' : ' hidden' ) . '>Usuń</button>';
+		echo '</div>';
+	}
+	echo '</div><table class="form-table" role="presentation">';
+	foreach ( psl_meta_fields() as $k => $f ) {
+		$v = get_post_meta( $post->ID, '_psl_' . $k, true );
+		echo '<tr><th><label for="psl_' . esc_attr( $k ) . '">' . esc_html( $f[0] ) . '</label></th><td><input class="regular-text" type="text" id="psl_' . esc_attr( $k ) . '" name="psl_' . esc_attr( $k ) . '" value="' . esc_attr( $v ) . '" placeholder="' . esc_attr( $f[1] ) . '"></td></tr>';
+	}
+	echo '</table>';
+}
+
+add_action( 'save_post_psl_meta', function ( $post_id ) {
+	if ( ! isset( $_POST['psl_meta_nonce'] ) || ! wp_verify_nonce( sanitize_key( $_POST['psl_meta_nonce'] ), 'psl_meta_save' ) ) {
+		return;
+	}
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
+	}
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+	foreach ( array( 'before', 'after' ) as $k ) {
+		if ( isset( $_POST[ 'psl_' . $k ] ) ) {
+			update_post_meta( $post_id, '_psl_' . $k, absint( $_POST[ 'psl_' . $k ] ) );
+		}
+	}
+	foreach ( array_keys( psl_meta_fields() ) as $k ) {
+		if ( isset( $_POST[ 'psl_' . $k ] ) ) {
+			update_post_meta( $post_id, '_psl_' . $k, sanitize_text_field( wp_unslash( $_POST[ 'psl_' . $k ] ) ) );
+		}
+	}
+} );
+
+/**
+ * Media picker script for metamorphosis images.
+ */
+add_action( 'admin_enqueue_scripts', function ( $hook ) {
+	$screen = get_current_screen();
+	if ( ! $screen || 'psl_meta' !== $screen->post_type || ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
+		return;
+	}
+	wp_enqueue_media();
+	wp_add_inline_script( 'jquery-core', "jQuery(function($){\$(document).on('click','.psl-img-pick',function(e){e.preventDefault();var box=\$(this).closest('.psl-img-field');var f=wp.media({title:'Wybierz zdjęcie',button:{text:'Użyj tego zdjęcia'},library:{type:'image'},multiple:false});f.on('select',function(){var a=f.state().get('selection').first().toJSON();var u=(a.sizes&&a.sizes.medium?a.sizes.medium.url:a.url);box.find('input').val(a.id);box.find('.psl-img-preview').html('<img src=\"'+u+'\" alt=\"\">');box.find('.psl-img-remove').prop('hidden',false);});f.open();});\$(document).on('click','.psl-img-remove',function(e){e.preventDefault();var box=\$(this).closest('.psl-img-field');box.find('input').val('0');box.find('.psl-img-preview').html('<span>Brak zdjęcia</span>');\$(this).prop('hidden',true);});});" );
+} );
+
+/**
+ * List columns: thumbnail for metamorphoses, excerpt for opinions/FAQ.
+ */
+add_filter( 'manage_psl_meta_posts_columns', function ( $cols ) {
+	return array( 'cb' => $cols['cb'], 'psl_img' => 'Zdjęcia', 'title' => 'Imię', 'psl_effect' => 'Efekt', 'menu_order' => 'Kolejność' );
+} );
+add_action( 'manage_psl_meta_posts_custom_column', function ( $col, $id ) {
+	if ( 'psl_img' === $col ) {
+		foreach ( array( 'before', 'after' ) as $k ) {
+			$a = (int) get_post_meta( $id, '_psl_' . $k, true );
+			if ( $a ) {
+				echo wp_get_attachment_image( $a, array( 48, 48 ), false, array( 'style' => 'width:48px;height:48px;object-fit:cover;border-radius:6px;margin-right:4px' ) );
+			}
+		}
+	} elseif ( 'psl_effect' === $col ) {
+		echo esc_html( trim( get_post_meta( $id, '_psl_effect', true ) . ' · ' . get_post_meta( $id, '_psl_kg', true ), ' ·' ) );
+	} elseif ( 'menu_order' === $col ) {
+		echo (int) get_post_field( 'menu_order', $id );
+	}
+}, 10, 2 );
+foreach ( array( 'psl_opinion', 'psl_faq' ) as $psl_type ) {
+	add_filter( 'manage_' . $psl_type . '_posts_columns', function ( $cols ) use ( $psl_type ) {
+		return array( 'cb' => $cols['cb'], 'title' => 'psl_faq' === $psl_type ? 'Pytanie' : 'Autor', 'psl_text' => 'psl_faq' === $psl_type ? 'Odpowiedź' : 'Treść', 'menu_order' => 'Kolejność' );
+	} );
+	add_action( 'manage_' . $psl_type . '_posts_custom_column', function ( $col, $id ) {
+		if ( 'psl_text' === $col ) {
+			echo esc_html( wp_trim_words( wp_strip_all_tags( get_post_field( 'post_content', $id ) ), 22 ) );
+		} elseif ( 'menu_order' === $col ) {
+			echo (int) get_post_field( 'menu_order', $id );
+		}
+	}, 10, 2 );
+}
+
+/**
+ * Admin lists sorted by order.
+ */
+add_action( 'pre_get_posts', function ( $q ) {
+	if ( is_admin() && $q->is_main_query() && in_array( $q->get( 'post_type' ), array( 'psl_opinion', 'psl_meta', 'psl_faq' ), true ) && ! $q->get( 'orderby' ) ) {
+		$q->set( 'orderby', array( 'menu_order' => 'ASC', 'date' => 'ASC' ) );
+	}
+} );
+
+/**
+ * Fetch items of a type (published, ordered).
+ */
+function psl_items( $type ) {
+	return get_posts( array(
+		'post_type'        => $type,
+		'post_status'      => 'publish',
+		'numberposts'      => 50,
+		'orderby'          => array( 'menu_order' => 'ASC', 'date' => 'ASC' ),
+		'suppress_filters' => false,
+	) );
+}
+
+/**
+ * One-time: move current hard-coded opinions, metamorphoses and FAQ into the editable lists.
+ */
+add_action( 'admin_init', function () {
+	if ( get_option( 'psl_lists_seeded_v1' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	update_option( 'psl_lists_seeded_v1', 1 );
+	if ( ! psl_items( 'psl_opinion' ) ) {
+		foreach ( psl_default_testimonials() as $i => $t ) {
+			wp_insert_post( array( 'post_type' => 'psl_opinion', 'post_status' => 'publish', 'post_title' => $t[1], 'post_content' => $t[0], 'menu_order' => $i + 1 ) );
+		}
+	}
+	if ( ! psl_items( 'psl_faq' ) ) {
+		$i = 0;
+		foreach ( psl_default_faq() as $q => $a ) {
+			wp_insert_post( array( 'post_type' => 'psl_faq', 'post_status' => 'publish', 'post_title' => $q, 'post_content' => $a, 'menu_order' => ++$i ) );
+		}
+	}
+	if ( ! psl_items( 'psl_meta' ) && function_exists( 'psl_import_image' ) ) {
+		foreach ( psl_default_metamorphoses() as $i => $m ) {
+			$id = wp_insert_post( array( 'post_type' => 'psl_meta', 'post_status' => 'publish', 'post_title' => $m['name'], 'menu_order' => $i + 1 ) );
+			if ( $id && ! is_wp_error( $id ) ) {
+				update_post_meta( $id, '_psl_before', psl_import_image( $m['before'], $m['name'] . ' – przed' ) );
+				update_post_meta( $id, '_psl_after', psl_import_image( $m['after'], $m['name'] . ' – po' ) );
+				update_post_meta( $id, '_psl_effect', $m['effect'] );
+				update_post_meta( $id, '_psl_time', $m['time'] );
+				update_post_meta( $id, '_psl_kg', str_replace( 'kg', ' kg', $m['kg'] ) );
+			}
+		}
+	}
+} );

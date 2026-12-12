@@ -39,6 +39,11 @@
 
 		<div class="header-actions">
 			<a class="btn btn--sm header-cta" href="<?php echo esc_url( psl_page_url( 'wspolpraca' ) ); ?>#oferta">Umów się na konsultację <?php echo psl_line_icon( 'arrow', 16, 2 ); // phpcs:ignore ?></a>
+			<?php if ( function_exists( 'wc_get_page_permalink' ) ) : ?>
+				<a class="icon-btn account-link" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>" aria-label="<?php echo is_user_logged_in() ? 'Moje konto' : 'Zaloguj się lub załóż konto'; ?>" title="<?php echo is_user_logged_in() ? 'Moje konto' : 'Zaloguj się / Załóż konto'; ?>">
+					<?php echo psl_line_icon( 'user', 22, 1.8 ); // phpcs:ignore ?>
+				</a>
+			<?php endif; ?>
 			<?php if ( function_exists( 'wc_get_cart_url' ) ) : ?>
 				<?php $count = psl_cart_count(); ?>
 				<a class="icon-btn cart-link" href="<?php echo esc_url( wc_get_cart_url() ); ?>" aria-label="Koszyk">

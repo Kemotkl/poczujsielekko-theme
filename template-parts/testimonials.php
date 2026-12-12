@@ -4,16 +4,20 @@
  *
  * @package psl
  */
+$psl_opinions = psl_testimonials();
+if ( ! $psl_opinions ) {
+	return;
+}
 ?>
 <section class="section" id="opinie">
 	<div class="container">
 		<div class="section-head">
 			<span class="eyebrow eyebrow--rule">Opinie</span>
-			<h2>Co mówią moje podopieczne?</h2>
+			<h2><?php echo psl_t( 'opinions_title' ); ?></h2>
 		</div>
 		<div class="testimonials">
 			<?php
-			foreach ( psl_testimonials() as $t ) :
+			foreach ( $psl_opinions as $t ) :
 				$parts = array_map( 'trim', explode( ',', $t[1], 2 ) );
 				?>
 				<blockquote class="testimonial reveal">

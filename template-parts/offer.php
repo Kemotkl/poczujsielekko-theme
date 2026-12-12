@@ -4,18 +4,8 @@
  *
  * @package psl
  */
-$base  = array(
-	'Wywiad żywieniowy w formie ankiety online',
-	'Indywidualny 4-tygodniowy jadłospis',
-	'Stały kontakt',
-	'Zalecenia żywieniowe',
-	'Lista zakupów',
-	'Lista zamienników',
-	'Wymiana posiłków, które Ci się znudziły (co 14 dni)',
-	'Analiza raportów co dwa tygodnie',
-	'Dostęp do aplikacji',
-);
-$extra = array( 'Autorski e-book', 'Możliwość płatności ratalnej' );
+$base  = psl_t_list( 'coop_pack_base' );
+$extra = psl_t_list( 'coop_pack_extra' );
 $packs = array(
 	array( 'sku' => 'PSL-COOP-1', 'title' => '1 miesiąc', 'month' => 299, 'old' => 340, 'months' => 1, 'featured' => false, 'items' => $base ),
 	array( 'sku' => 'PSL-COOP-3', 'title' => '3 miesiące', 'month' => 229, 'old' => 270, 'months' => 3, 'featured' => true, 'items' => array_merge( $base, $extra ) ),
@@ -28,7 +18,7 @@ $show_head = ! isset( $args['head'] ) || $args['head'];
 		<?php if ( $show_head ) : ?>
 			<div class="section-head">
 				<span class="eyebrow eyebrow--rule">Pakiety współpracy</span>
-				<h2>Wybierz pakiet dla siebie</h2>
+				<h2><?php echo psl_t( 'coop_offer_title' ); ?></h2>
 			</div>
 		<?php endif; ?>
 		<div class="offer-grid">
@@ -71,11 +61,12 @@ $show_head = ! isset( $args['head'] ) || $args['head'];
 		<div class="offer-single reveal" data-offer-options>
 			<div class="offer-single__head">
 				<span class="offer-badge offer-badge--static">Pakiet jednorazowy</span>
-				<h3>Konsultacja wyników badań i dobór suplementacji</h3>
-				<p>Bez długiej współpracy – omówimy Twoje wyniki i dobierzemy to, czego naprawdę potrzebujesz.</p>
+				<h3><?php echo psl_t( 'coop_consult_title' ); ?></h3>
+				<p><?php echo psl_t( 'coop_consult_lead' ); ?></p>
 				<ul class="check-list">
-					<li><?php echo psl_line_icon( 'check', 16, 2.2 ); // phpcs:ignore ?>Konsultacja wyników badań</li>
-					<li><?php echo psl_line_icon( 'check', 16, 2.2 ); // phpcs:ignore ?>Dobór ewentualnej suplementacji</li>
+					<?php foreach ( psl_t_list( 'coop_consult_list' ) as $item ) : ?>
+						<li><?php echo psl_line_icon( 'check', 16, 2.2 ); // phpcs:ignore ?><?php echo esc_html( $item ); ?></li>
+					<?php endforeach; ?>
 				</ul>
 			</div>
 			<fieldset class="offer-options">

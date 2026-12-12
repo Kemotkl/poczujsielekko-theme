@@ -19,7 +19,7 @@ $image   = isset( $args['image'] ) ? $args['image'] : '';
 			<?php if ( $lead ) : ?><p class="lead"><?php echo wp_kses_post( $lead ); ?></p><?php endif; ?>
 		</div>
 		<?php if ( $image ) : ?>
-			<div class="page-hero__img"><img src="<?php echo psl_img( $image ); ?>" alt="<?php echo esc_attr( isset( $args['alt'] ) ? $args['alt'] : '' ); ?>" width="900" height="900" fetchpriority="high"></div>
+			<div class="page-hero__img"><img src="<?php echo ! empty( $args['img_url'] ) ? esc_url( $args['img_url'] ) : psl_img( $image ); ?>" alt="<?php echo esc_attr( isset( $args['alt'] ) ? $args['alt'] : '' ); ?>" width="900" height="900" fetchpriority="high"></div>
 		<?php endif; ?>
 	</div>
 </section>

@@ -3,7 +3,7 @@ Theme Name: Poczuj się lekko
 Theme URI: https://poczujsięlekko.pl
 Author: Poczuj się lekko
 Description: Motyw strony dietetyczki Aleksandry Łapanowskiej – Poczuj się lekko. Obsługuje WooCommerce.
-Version: 2.2.2
+Version: 2.3.0
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: psl
@@ -607,3 +607,38 @@ ul,ol{padding-left:1.2em}
   .footer-nav ul,.footer-links{gap:0 22px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Moje konto: logowanie, rejestracja, panel klientki */
+.account-link{color:var(--green-dark)}
+.account-lead{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 28px}
+.woocommerce-account .u-columns.col2-set{display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%}
+.woocommerce-account .u-columns.col2-set::before,.woocommerce-account .u-columns.col2-set::after{display:none}
+.woocommerce-account .u-columns .u-column1,.woocommerce-account .u-columns .u-column2{float:none;width:auto;max-width:none;background:var(--cream);border:1px solid var(--line-2);border-radius:var(--radius);padding:clamp(20px,3vw,32px)}
+.woocommerce-account .u-columns h2{font-size:1.6rem;margin:0 0 14px}
+.woocommerce form.login,.woocommerce form.register{border:0;padding:0;margin:0;border-radius:0}
+.woocommerce form .form-row label{font-weight:500;color:var(--text);margin-bottom:6px;display:block}
+.woocommerce form .form-row .input-text,.woocommerce form .form-row select,.woocommerce-account .woocommerce-EditAccountForm .input-text{width:100%;min-height:50px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;color:var(--text)}
+.woocommerce form .form-row .input-text:focus{outline:2px solid var(--green);outline-offset:1px;border-color:var(--green)}
+.woocommerce form .form-row .password-input{display:block;width:100%}
+.woocommerce form .show-password-input{top:50%;transform:translateY(-50%);right:14px}
+.woocommerce form.login .form-row:last-of-type,.woocommerce form.register .form-row:last-of-type{margin-bottom:0}
+.woocommerce-form-login__rememberme{display:inline-flex!important;align-items:center;gap:8px;margin-right:16px}
+.woocommerce form.login .button,.woocommerce form.register .button{width:100%;margin-top:10px;min-height:52px}
+.woocommerce-LostPassword{margin:14px 0 0}
+.woocommerce-LostPassword a,.woocommerce-privacy-policy-text a{color:var(--orange-text)}
+.woocommerce-privacy-policy-text{font-size:.9rem;color:var(--muted)}
+.woocommerce-account .woocommerce{display:block}
+.woocommerce-account .woocommerce-MyAccount-navigation{float:left;width:26%}
+.woocommerce-account .woocommerce-MyAccount-content{float:right;width:70%}
+.woocommerce-MyAccount-navigation ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.woocommerce-MyAccount-navigation a{display:block;padding:12px 16px;border-radius:12px;color:var(--text);text-decoration:none;border:1px solid var(--line-2);background:var(--cream);font-weight:500}
+.woocommerce-MyAccount-navigation a:hover{border-color:var(--green)}
+.woocommerce-MyAccount-navigation .is-active a{background:var(--green);border-color:var(--green);color:#fff}
+.woocommerce-MyAccount-content a:not(.button){color:var(--orange-text)}
+.woocommerce-account table.shop_table{border-radius:12px}
+@media (max-width:820px){
+  .woocommerce-account .u-columns.col2-set{grid-template-columns:1fr}
+  .woocommerce-account .woocommerce-MyAccount-navigation,.woocommerce-account .woocommerce-MyAccount-content{float:none;width:100%}
+  .woocommerce-account .woocommerce-MyAccount-navigation{margin-bottom:24px}
+  .woocommerce-MyAccount-navigation ul{grid-template-columns:1fr 1fr}
+}
+@media (max-width:420px){.header-actions{gap:6px}.header-actions .icon-btn{width:42px;height:42px}}

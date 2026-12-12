@@ -7,22 +7,21 @@
  */
 get_header();
 the_post();
-$content = trim( get_the_content() );
 ?>
 <section class="page-hero page-hero--about">
 	<?php echo psl_leaf_deco( 'leaf-deco--hero' ); // phpcs:ignore ?>
 	<div class="container split">
 		<div class="split-media split-media--portrait reveal">
-			<img src="<?php echo psl_img( 'ola.webp' ); ?>" alt="Aleksandra Łapanowska – dietetyczka" width="900" height="900" fetchpriority="high">
+			<img src="<?php echo psl_t_img( 'about_img', 'ola.webp' ); ?>" alt="Aleksandra Łapanowska – dietetyczka" width="900" height="900" fetchpriority="high">
 		</div>
 		<div class="split-text">
 			<span class="eyebrow">O mnie</span>
-			<h1>Aleksandra Łapanowska</h1>
+			<h1><?php echo psl_t( 'about_title' ); ?></h1>
 			<svg class="swash" viewBox="0 0 320 18" aria-hidden="true" focusable="false"><path d="M3 14C80 4 200 2 317 8" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
-			<?php if ( $content ) : ?>
+			<?php if ( '' === trim( (string) get_theme_mod( 'psl_txt_about_text', '' ) ) && '' !== trim( get_the_content() ) ) : ?>
 				<div class="about-content"><?php the_content(); ?></div>
 			<?php else : ?>
-				<p>O zdrowiu myślimy dopiero wtedy, gdy zaczyna go brakować. Nasz ekspert to ktoś, kto naprawdę żyje tym, co mówi – bez ściemy, bez cudownych diet. Pokazuje, jak krok po kroku odzyskać energię, dobre samopoczucie i równowagę. Zaufaj komuś, kto naprawdę rozumie, co znaczy zadbać o siebie – zanim zmusi Cię do tego życie.</p>
+				<div class="about-content"><?php echo psl_t_paras( 'about_text' ); // phpcs:ignore ?></div>
 			<?php endif; ?>
 			<a class="btn" href="<?php echo esc_url( psl_page_url( 'wspolpraca' ) ); ?>#oferta">Zobacz ofertę współpracy <?php echo psl_line_icon( 'arrow', 16, 2 ); // phpcs:ignore ?></a>
 		</div>

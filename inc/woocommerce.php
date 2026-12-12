@@ -168,3 +168,31 @@ add_filter( 'woocommerce_checkout_fields', function ( $fields ) {
  * „129 zł” zamiast „129,00 zł” (ceny z groszami bez zmian).
  */
 add_filter( 'woocommerce_price_trim_zeros', '__return_true' );
+
+/**
+ * Moje konto – friendlier Polish labels for the menu.
+ */
+add_filter( 'woocommerce_account_menu_items', function ( $items ) {
+	$labels = array(
+		'dashboard'       => 'Start',
+		'orders'          => 'Moje zamówienia',
+		'downloads'       => 'Moje e-booki (PDF)',
+		'edit-address'    => 'Dane do faktury',
+		'edit-account'    => 'Dane konta i hasło',
+		'customer-logout' => 'Wyloguj się',
+	);
+	foreach ( $labels as $k => $v ) {
+		if ( isset( $items[ $k ] ) ) {
+			$items[ $k ] = $v;
+		}
+	}
+	unset( $items['payment-methods'] );
+	return $items;
+}, 20 );
+
+/**
+ * Moje konto – heading above the login/registration forms.
+ */
+add_action( 'woocommerce_before_customer_login_form', function () {
+	echo '<p class="account-lead">Masz już konto? Zaloguj się, żeby zobaczyć swoje zamówienia i kupione e-booki. Jesteś tu pierwszy raz? Załóż konto w minutę.</p>';
+} );

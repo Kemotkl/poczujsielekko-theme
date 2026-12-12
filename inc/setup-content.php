@@ -710,3 +710,18 @@ add_action( 'admin_init', function () {
 	}
 	update_option( 'psl_kontynuacja_v2', 1 );
 } );
+
+/**
+ * One-time: customer registration on „Moje konto” and at checkout.
+ */
+add_action( 'admin_init', function () {
+	if ( get_option( 'psl_registration_v1' ) || ! class_exists( 'WooCommerce' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	update_option( 'woocommerce_enable_myaccount_registration', 'yes' );
+	update_option( 'woocommerce_enable_signup_and_login_from_checkout', 'yes' );
+	update_option( 'woocommerce_enable_checkout_login_reminder', 'yes' );
+	update_option( 'woocommerce_registration_generate_username', 'yes' );
+	update_option( 'woocommerce_registration_generate_password', 'no' );
+	update_option( 'psl_registration_v1', 1 );
+} );

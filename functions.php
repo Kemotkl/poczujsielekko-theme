@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PSL_VERSION', '2.2.2' );
+define( 'PSL_VERSION', '2.3.0' );
 define( 'PSL_DIR', get_template_directory() );
 define( 'PSL_URI', get_template_directory_uri() );
 
@@ -18,6 +18,9 @@ require PSL_DIR . '/inc/customizer.php';
 require PSL_DIR . '/inc/contact-form.php';
 require PSL_DIR . '/inc/woocommerce.php';
 require PSL_DIR . '/inc/setup-content.php';
+require PSL_DIR . '/inc/content-types.php';
+require PSL_DIR . '/inc/site-texts.php';
+require PSL_DIR . '/inc/admin-simple.php';
 
 /**
  * Theme supports & menus.
@@ -154,7 +157,7 @@ remove_action( 'wp_print_styles', 'print_emoji_styles' );
 /**
  * Data: metamorphoses (used on several pages).
  */
-function psl_metamorphoses() {
+function psl_default_metamorphoses() {
 	return array(
 		array(
 			'name'   => 'Angelika',
@@ -192,12 +195,76 @@ function psl_metamorphoses() {
 /**
  * Data: testimonials.
  */
-function psl_testimonials() {
+function psl_default_testimonials() {
 	return array(
 		array( 'Przez lata zmagałam się z wagą, ale spersonalizowany plan posiłków od Poczuj się lekko zmienił wszystko. Schudłam 9 kilogramów i czuję się bardziej energiczna niż kiedykolwiek. Gorąco polecam!', 'Anna, Menedżer marketingu, 35' ),
 		array( 'Dostarczone materiały edukacyjne są niesamowite. E-booki są łatwe do zrozumienia i pełne praktycznych wskazówek. Dowiedziałam się tak wiele o zdrowym odżywianiu i zaczęłam podejmować lepsze decyzje.', 'Angelika, Policjantka, 29' ),
 		array( 'Jako osoba zmagająca się z insulinoopornością odkryłam, że dostosowane plany posiłków są przełomem. Wsparcie Oli było nieocenione w mojej drodze do lepszego zdrowia.', 'Katarzyna, Nauczycielka, 42' ),
 	);
+}
+
+/**
+ * Data: FAQ defaults.
+ */
+function psl_default_faq() {
+	return array(
+		'Brakuje Ci czasu na przygotowanie skomplikowanych posiłków?' => 'W jadłospisie umieszczam szybkie i proste posiłki – większość przygotujesz w 15–20 minut, a wiele z nich nawet na kilka dni do przodu. Dostajesz też listę zakupów, więc nie tracisz czasu w sklepie.',
+		'Masz ciągłą ochotę na słodycze?'                              => 'Ciągła ochota na słodkie to bardzo często efekt wahań poziomu glukozy i nieregularnych posiłków. Ułożymy jadłospis, który ustabilizuje cukier we krwi – a słodkie przekąski w zdrowszej wersji też się w nim znajdą.',
+		'Czy masz trudności z redukcją masy ciała?'                    => 'Pracujemy na indywidualnie dobranym deficycie kalorycznym, bez głodówek i cudownych diet. Regularnie analizuję Twoje raporty i na bieżąco modyfikuję plan, żeby efekty były trwałe.',
+		'A może czujesz się ciągle zmęczona i ociężała?'               => 'Zmęczenie i uczucie ciężkości często wynikają ze sposobu odżywiania, insulinooporności lub niedoborów. Przeanalizuję Twoje wyniki badań i nawyki, a zalecenia żywieniowe pomogą Ci odzyskać energię.',
+	);
+}
+
+/**
+ * Lists editable in the admin (after the one-time import); defaults before that.
+ */
+function psl_lists_ready() {
+	return (bool) get_option( 'psl_lists_seeded_v1' );
+}
+
+function psl_metamorphoses() {
+	if ( ! psl_lists_ready() ) {
+		return psl_default_metamorphoses();
+	}
+	$out = array();
+	foreach ( psl_items( 'psl_meta' ) as $p ) {
+		$b = (int) get_post_meta( $p->ID, '_psl_before', true );
+		$a = (int) get_post_meta( $p->ID, '_psl_after', true );
+		if ( ! $b || ! $a ) {
+			continue;
+		}
+		$out[] = array(
+			'name'       => get_the_title( $p ),
+			'effect'     => (string) get_post_meta( $p->ID, '_psl_effect', true ),
+			'time'       => (string) get_post_meta( $p->ID, '_psl_time', true ),
+			'kg'         => (string) get_post_meta( $p->ID, '_psl_kg', true ),
+			'before_url' => wp_get_attachment_image_url( $b, 'medium_large' ),
+			'after_url'  => wp_get_attachment_image_url( $a, 'medium_large' ),
+		);
+	}
+	return $out;
+}
+
+function psl_testimonials() {
+	if ( ! psl_lists_ready() ) {
+		return psl_default_testimonials();
+	}
+	$out = array();
+	foreach ( psl_items( 'psl_opinion' ) as $p ) {
+		$out[] = array( trim( wp_strip_all_tags( $p->post_content ) ), get_the_title( $p ) );
+	}
+	return $out;
+}
+
+function psl_faq_items() {
+	if ( ! psl_lists_ready() ) {
+		return psl_default_faq();
+	}
+	$out = array();
+	foreach ( psl_items( 'psl_faq' ) as $p ) {
+		$out[ get_the_title( $p ) ] = $p->post_content;
+	}
+	return $out;
 }
 
 /**
