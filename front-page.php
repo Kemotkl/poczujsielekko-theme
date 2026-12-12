@@ -29,7 +29,7 @@ $coop_url = psl_page_url( 'wspolpraca' );
 		<li><?php echo psl_art_icon( 'clipboard', 34, 2 ); // phpcs:ignore ?><span>Indywidualny<br>jadłospis</span></li>
 		<li><?php echo psl_line_icon( 'apple', 30, 1.4 ); // phpcs:ignore ?><span>Bez głodówek<br>i diet cud</span></li>
 		<li><?php echo psl_line_icon( 'heart', 30, 1.4 ); // phpcs:ignore ?><span>Stały kontakt<br>i wsparcie</span></li>
-		<li><?php echo psl_art_icon( 'tape', 34, 2 ); // phpcs:ignore ?><span>Analiza raportów<br>co 2 tygodnie</span></li>
+		<li><?php echo psl_art_icon( 'tape', 44, 1.5 ); // phpcs:ignore ?><span>Analiza raportów<br>co 2 tygodnie</span></li>
 	</ul>
 </div>
 
@@ -70,7 +70,7 @@ $coop_url = psl_page_url( 'wspolpraca' );
 				<a class="text-link" href="<?php echo esc_url( $coop_url ); ?>">Dowiedz się więcej <?php echo psl_line_icon( 'arrow', 14, 2 ); // phpcs:ignore ?></a>
 			</div>
 			<div class="help-card reveal">
-				<?php echo psl_art_icon( 'tape', 48, 1.8 ); // phpcs:ignore ?>
+				<?php echo psl_art_icon( 'tape', 64, 1.4 ); // phpcs:ignore ?>
 				<h3>Pakiety współpracy</h3>
 				<p>1, 3 lub 6 miesięcy stałej opieki, konsultacja wyników badań i dobór suplementacji.</p>
 				<a class="text-link" href="<?php echo esc_url( $coop_url ); ?>#oferta">Zobacz ceny <?php echo psl_line_icon( 'arrow', 14, 2 ); // phpcs:ignore ?></a>
