@@ -3,7 +3,7 @@ Theme Name: Poczuj się lekko
 Theme URI: https://poczujsięlekko.pl
 Author: Poczuj się lekko
 Description: Motyw strony dietetyczki Aleksandry Łapanowskiej – Poczuj się lekko. Obsługuje WooCommerce.
-Version: 2.2.0
+Version: 2.2.1
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: psl
@@ -547,7 +547,7 @@ ul,ol{padding-left:1.2em}
   .contact-band{border-radius:0 0 50% 50%/0 0 16px 16px}
 }
 .product-tile .thumb{position:relative}
-.offer-single{margin-top:24px;display:grid;grid-template-columns:1.3fr 1fr auto;gap:28px;align-items:center;background:var(--card);border:1px solid var(--line-2);border-radius:var(--radius);padding:28px 32px;box-shadow:var(--shadow)}
+.offer-single{margin-top:20px;display:grid;grid-template-columns:1.3fr 1fr auto;gap:28px;align-items:center;background:var(--card);border:1px solid var(--line-2);border-radius:var(--radius);padding:28px 32px;box-shadow:var(--shadow)}
 .offer-single h3{margin:10px 0 6px;font-size:1.5rem}
 .offer-single__head p{margin:0;color:var(--muted);font-size:.95rem}
 .offer-single .check-list{margin:0}

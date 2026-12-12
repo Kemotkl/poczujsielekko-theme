@@ -180,6 +180,7 @@ function psl_starter_products() {
 		array( 'sku' => 'PSL-COOP-3', 'name' => 'Współpraca 3-miesięczna', 'price' => '687', 'regular' => '810', 'cat' => 'wspolpraca', 'img' => 'ola.webp', 'order' => 2, 'short' => 'Najczęściej wybierana: 3 miesiące współpracy (229 zł/mies). Wszystko z pakietu miesięcznego + autorski e-book i możliwość płatności ratalnej.' ),
 		array( 'sku' => 'PSL-COOP-6', 'name' => 'Współpraca 6-miesięczna', 'price' => '1254', 'regular' => '1554', 'cat' => 'wspolpraca', 'img' => 'ola.webp', 'order' => 3, 'short' => '6 miesięcy współpracy (209 zł/mies). Wszystko z pakietu miesięcznego + autorski e-book i możliwość płatności ratalnej.' ),
 		array( 'sku' => 'PSL-KONSULTACJA', 'name' => 'Konsultacja wyników badań i dobór suplementacji', 'price' => '149', 'regular' => '', 'cat' => 'wspolpraca', 'img' => 'ola.webp', 'order' => 4, 'short' => 'Jednorazowy pakiet: omówienie Twoich wyników badań i dobór ewentualnej suplementacji.' ),
+		array( 'sku' => 'PSL-KONTYNUACJA', 'name' => 'Kontynuacja współpracy (1 miesiąc)', 'price' => '129', 'regular' => '', 'cat' => 'wspolpraca', 'img' => 'ola.webp', 'order' => 5, 'short' => 'Dla osób po zakończonym pakiecie: kolejny miesiąc współpracy – nowy jadłospis, wymiana posiłków, analiza raportów co dwa tygodnie i stały kontakt.' ),
 		// E-booki.
 		array( 'sku' => 'PSL-EBOOK-TALERZ', 'name' => 'Talerz bez zgadywania – e-book', 'price' => '129', 'regular' => '', 'cat' => 'ebooki-dietetyczne', 'img' => 'ebook-talerz.webp', 'order' => -1, 'short' => 'Prosty poradnik komponowania zbilansowanych posiłków – zwłaszcza dla osób z insulinoopornością. Wiesz, co wybrać. Wiesz, ile nałożyć.' ),
 		array( 'sku' => 'PSL-EBOOK-IO', 'name' => 'Insulinooporność to nie wyrok! – e-book', 'price' => '200', 'regular' => '259', 'cat' => 'ebooki-dietetyczne', 'img' => 'ebook-cover.webp', 'order' => 0, 'short' => 'Praktyczny przewodnik dla osób z insulinoopornością: jak jeść smacznie, zdrowo i bez stresu. Zrozum ją, aby odzyskać lepsze samopoczucie.' ),
@@ -672,4 +673,21 @@ add_action( 'admin_init', function () {
 		}
 	}
 	update_option( 'psl_konsultacja_v1', 1 );
+} );
+
+/**
+ * One-time: continuation package (129 zł) – Tomasz 2026-12-12.
+ */
+add_action( 'admin_init', function () {
+	if ( get_option( 'psl_kontynuacja_v1' ) || ! current_user_can( 'manage_options' ) || ! class_exists( 'WooCommerce' ) ) {
+		return;
+	}
+	$t   = get_term_by( 'slug', 'wspolpraca', 'product_cat' );
+	$ids = array( 'wspolpraca' => $t ? (int) $t->term_id : 0 );
+	foreach ( psl_starter_products() as $p ) {
+		if ( 'PSL-KONTYNUACJA' === $p['sku'] ) {
+			psl_create_product( $p, $ids );
+		}
+	}
+	update_option( 'psl_kontynuacja_v1', 1 );
 } );
