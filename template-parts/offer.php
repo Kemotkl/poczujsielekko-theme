@@ -9,8 +9,6 @@ $base  = array(
 	'Indywidualny 4-tygodniowy jadłospis',
 	'Stały kontakt',
 	'Zalecenia żywieniowe',
-	'Konsultacja wyników badań',
-	'Dobór ewentualnej suplementacji',
 	'Lista zakupów',
 	'Lista zamienników',
 	'Wymiana posiłków, które Ci się znudziły (co 14 dni)',
@@ -55,6 +53,25 @@ $show_head = ! isset( $args['head'] ) || $args['head'];
 					<span class="save<?php echo $save > 0 ? '' : ' save--none'; ?>"><?php echo $save > 0 ? esc_html( 'Oszczędzasz ' . $save . ' zł' ) : '&nbsp;'; ?></span>
 				</div>
 			<?php endforeach; ?>
+		</div>
+		<?php
+		$single  = function_exists( 'psl_product' ) ? psl_product( 'PSL-KONSULTACJA' ) : null;
+		$s_price = $single ? (float) $single->get_price() : 149;
+		?>
+		<div class="offer-single reveal">
+			<div class="offer-single__head">
+				<span class="offer-badge offer-badge--static">Pakiet jednorazowy</span>
+				<h3>Konsultacja wyników badań i dobór suplementacji</h3>
+				<p>Bez długiej współpracy – omówimy Twoje wyniki i dobierzemy to, czego naprawdę potrzebujesz.</p>
+			</div>
+			<ul class="check-list">
+				<li><?php echo psl_line_icon( 'check', 16, 2.2 ); // phpcs:ignore ?>Konsultacja wyników badań</li>
+				<li><?php echo psl_line_icon( 'check', 16, 2.2 ); // phpcs:ignore ?>Dobór ewentualnej suplementacji</li>
+			</ul>
+			<div class="offer-single__buy">
+				<div class="price"><span class="amount"><?php echo esc_html( number_format( $s_price, 0, ',', ' ' ) ); ?></span><span class="unit">zł jednorazowo</span></div>
+				<a class="btn" href="<?php echo esc_url( function_exists( 'psl_buy_url' ) ? psl_buy_url( 'PSL-KONSULTACJA' ) : psl_page_url( 'kontakt' ) ); ?>" rel="nofollow">Wybieram</a>
+			</div>
 		</div>
 	</div>
 </section>

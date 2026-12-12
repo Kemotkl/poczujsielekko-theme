@@ -75,7 +75,7 @@ $coop_url = psl_page_url( 'wspolpraca' );
 			<div class="help-card reveal">
 				<?php echo psl_art_icon( 'tape', 64, 1.4 ); // phpcs:ignore ?>
 				<h3>Pakiety współpracy</h3>
-				<p>1, 3 lub 6 miesięcy stałej opieki, konsultacja wyników badań i dobór suplementacji.</p>
+				<p>1, 3 lub 6 miesięcy stałej opieki albo jednorazowa konsultacja wyników badań.</p>
 				<a class="text-link" href="<?php echo esc_url( $coop_url ); ?>#oferta">Zobacz ceny <?php echo psl_line_icon( 'arrow', 14, 2 ); // phpcs:ignore ?></a>
 			</div>
 		</div>
@@ -88,7 +88,7 @@ $coop_url = psl_page_url( 'wspolpraca' );
 			<div>
 				<span class="eyebrow">Współpraca</span>
 				<h2>Zadbajmy o Ciebie razem</h2>
-				<p>Indywidualny jadłospis, stały kontakt, konsultacja wyników badań i dobór suplementacji – sprawdź, jak wygląda współpraca krok po kroku.</p>
+				<p>Indywidualny jadłospis, stały kontakt i analiza postępów – albo jednorazowa konsultacja wyników badań. Sprawdź, jak wygląda współpraca krok po kroku.</p>
 				<a class="btn btn--outline" href="<?php echo esc_url( $coop_url ); ?>">Zobacz współpracę <?php echo psl_line_icon( 'arrow', 14, 2 ); // phpcs:ignore ?></a>
 			</div>
 			<div class="duo-img"><img src="<?php echo psl_img( 'plate.webp' ); ?>" alt="Talerz pełen zdrowych przekąsek" width="900" height="786" loading="lazy"></div>
