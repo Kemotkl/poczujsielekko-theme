@@ -55,46 +55,43 @@ $show_head = ! isset( $args['head'] ) || $args['head'];
 			<?php endforeach; ?>
 		</div>
 		<?php
-		$singles = array(
-			array(
-				'sku'   => 'PSL-KONSULTACJA',
-				'price' => 149,
-				'unit'  => 'zł jednorazowo',
-				'badge' => 'Pakiet jednorazowy',
-				'title' => 'Konsultacja wyników badań i dobór suplementacji',
-				'lead'  => 'Bez długiej współpracy – omówimy Twoje wyniki i dobierzemy to, czego naprawdę potrzebujesz.',
-				'items' => array( 'Konsultacja wyników badań', 'Dobór ewentualnej suplementacji' ),
-			),
-			array(
-				'sku'   => 'PSL-KONTYNUACJA',
-				'price' => 129,
-				'unit'  => 'zł / miesiąc',
-				'badge' => 'Dla moich podopiecznych',
-				'title' => 'Kontynuacja współpracy',
-				'lead'  => 'Skończyłaś pakiet i chcesz działać dalej? Przedłuż współpracę o kolejny miesiąc w niższej cenie.',
-				'items' => array( 'Nowy jadłospis na kolejny miesiąc', 'Wymiana posiłków, które Ci się znudziły', 'Analiza raportów co dwa tygodnie', 'Stały kontakt' ),
-			),
-		);
-		foreach ( $singles as $o ) :
-			$sp      = function_exists( 'psl_product' ) ? psl_product( $o['sku'] ) : null;
-			$s_price = $sp ? (float) $sp->get_price() : $o['price'];
-			?>
-			<div class="offer-single reveal">
-				<div class="offer-single__head">
-					<span class="offer-badge offer-badge--static"><?php echo esc_html( $o['badge'] ); ?></span>
-					<h3><?php echo esc_html( $o['title'] ); ?></h3>
-					<p><?php echo esc_html( $o['lead'] ); ?></p>
-				</div>
+		$opts = array();
+		foreach ( array(
+			array( 'PSL-KONSULTACJA', 149, 'Pierwsza konsultacja' ),
+			array( 'PSL-KONTYNUACJA', 129, 'Kontynuacja (kolejna konsultacja)' ),
+		) as $o ) {
+			$sp     = function_exists( 'psl_product' ) ? psl_product( $o[0] ) : null;
+			$opts[] = array(
+				'label' => $o[2],
+				'price' => $sp ? (float) $sp->get_price() : $o[1],
+				'url'   => function_exists( 'psl_buy_url' ) ? psl_buy_url( $o[0] ) : psl_page_url( 'kontakt' ),
+			);
+		}
+		?>
+		<div class="offer-single reveal" data-offer-options>
+			<div class="offer-single__head">
+				<span class="offer-badge offer-badge--static">Pakiet jednorazowy</span>
+				<h3>Konsultacja wyników badań i dobór suplementacji</h3>
+				<p>Bez długiej współpracy – omówimy Twoje wyniki i dobierzemy to, czego naprawdę potrzebujesz.</p>
 				<ul class="check-list">
-					<?php foreach ( $o['items'] as $item ) : ?>
-						<li><?php echo psl_line_icon( 'check', 16, 2.2 ); // phpcs:ignore ?><?php echo esc_html( $item ); ?></li>
-					<?php endforeach; ?>
+					<li><?php echo psl_line_icon( 'check', 16, 2.2 ); // phpcs:ignore ?>Konsultacja wyników badań</li>
+					<li><?php echo psl_line_icon( 'check', 16, 2.2 ); // phpcs:ignore ?>Dobór ewentualnej suplementacji</li>
 				</ul>
-				<div class="offer-single__buy">
-					<div class="price"><span class="amount"><?php echo esc_html( number_format( $s_price, 0, ',', ' ' ) ); ?></span><span class="unit"><?php echo esc_html( $o['unit'] ); ?></span></div>
-					<a class="btn" href="<?php echo esc_url( function_exists( 'psl_buy_url' ) ? psl_buy_url( $o['sku'] ) : psl_page_url( 'kontakt' ) ); ?>" rel="nofollow">Wybieram</a>
-				</div>
 			</div>
-		<?php endforeach; ?>
+			<fieldset class="offer-options">
+				<legend>Wybierz opcję</legend>
+				<?php foreach ( $opts as $i => $o ) : ?>
+					<label class="offer-option">
+						<input type="radio" name="psl_consult_option" value="<?php echo (int) $i; ?>" data-price="<?php echo esc_attr( number_format( $o['price'], 0, ',', ' ' ) ); ?>" data-url="<?php echo esc_url( $o['url'] ); ?>"<?php checked( 0, $i ); ?>>
+						<span><?php echo esc_html( $o['label'] ); ?></span>
+						<b><?php echo esc_html( number_format( $o['price'], 0, ',', ' ' ) ); ?> zł</b>
+					</label>
+				<?php endforeach; ?>
+			</fieldset>
+			<div class="offer-single__buy">
+				<div class="price"><span class="amount" data-offer-price aria-live="polite"><?php echo esc_html( number_format( $opts[0]['price'], 0, ',', ' ' ) ); ?></span><span class="unit">zł</span></div>
+				<a class="btn" data-offer-buy href="<?php echo esc_url( $opts[0]['url'] ); ?>" rel="nofollow">Wybieram</a>
+			</div>
+		</div>
 	</div>
 </section>

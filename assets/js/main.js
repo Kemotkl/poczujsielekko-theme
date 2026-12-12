@@ -147,4 +147,17 @@
 			}
 		});
 	});
+
+	// Offer tile with options: update price and buy link.
+	document.querySelectorAll('[data-offer-options]').forEach(function (card) {
+		var price = card.querySelector('[data-offer-price]');
+		var buy = card.querySelector('[data-offer-buy]');
+		card.addEventListener('change', function (e) {
+			var r = e.target;
+			if (r && r.type === 'radio' && r.checked) {
+				if (price) { price.textContent = r.getAttribute('data-price'); }
+				if (buy) { buy.setAttribute('href', r.getAttribute('data-url')); }
+			}
+		});
+	});
 })();

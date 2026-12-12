@@ -3,7 +3,7 @@ Theme Name: Poczuj się lekko
 Theme URI: https://poczujsięlekko.pl
 Author: Poczuj się lekko
 Description: Motyw strony dietetyczki Aleksandry Łapanowskiej – Poczuj się lekko. Obsługuje WooCommerce.
-Version: 2.2.1
+Version: 2.2.2
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: psl
@@ -555,6 +555,15 @@ ul,ol{padding-left:1.2em}
 .offer-single .price{display:flex;align-items:baseline;gap:6px}
 .offer-single .price .amount{font-family:var(--serif);font-size:2.8rem;line-height:1;color:var(--green-dark)}
 .offer-single .price .unit{font-size:.9rem;color:var(--muted)}
+.offer-options{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.offer-options legend{font-weight:600;font-size:.95rem;margin-bottom:8px;padding:0}
+.offer-option{display:flex;align-items:center;gap:10px;border:1px solid var(--line-2);border-radius:12px;padding:12px 14px;cursor:pointer;transition:border-color .2s,background .2s;font-size:.95rem}
+.offer-option:hover{border-color:var(--green)}
+.offer-option input{accent-color:var(--green);width:18px;height:18px;margin:0;flex:none}
+.offer-option span{flex:1}
+.offer-option b{white-space:nowrap;color:var(--green-dark)}
+.offer-option:has(input:checked){border-color:var(--green);background:var(--green-soft)}
+.offer-single__head .check-list{margin-top:14px}
 .offer-badge--static{position:static;transform:none;display:inline-block}
 @media (max-width:960px){.offer-single{grid-template-columns:1fr;gap:18px;padding:26px 22px}.offer-single__buy{align-items:stretch}.offer-single .price{justify-content:center}}
 .ebook-badge{position:absolute;top:10px;left:10px;background:var(--green);color:#fff;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:5px 10px;border-radius:999px;line-height:1.2}
