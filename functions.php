@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PSL_VERSION', '2.1.3' );
+define( 'PSL_VERSION', '2.1.4' );
 define( 'PSL_DIR', get_template_directory() );
 define( 'PSL_URI', get_template_directory_uri() );
 
@@ -199,3 +199,54 @@ function psl_testimonials() {
 		array( 'Jako osoba zmagająca się z insulinoopornością odkryłam, że dostosowane plany posiłków są przełomem. Wsparcie Oli było nieocenione w mojej drodze do lepszego zdrowia.', 'Katarzyna, Nauczycielka, 42' ),
 	);
 }
+
+/**
+ * Meta description + Open Graph (no SEO plugin installed).
+ */
+function psl_meta_description() {
+	$desc = '';
+	if ( is_front_page() ) {
+		$desc = 'Dietetyk Aleksandra Łapanowska – indywidualne jadłospisy, pomoc w insulinooporności, Hashimoto i PCOS, e-booki i gotowe diety. Bez głodówek i diet cud.';
+	} elseif ( function_exists( 'is_product' ) && is_product() ) {
+		$p    = wc_get_product( get_queried_object_id() );
+		$desc = $p ? $p->get_short_description() : '';
+	} elseif ( function_exists( 'is_shop' ) && is_shop() ) {
+		$desc = 'E-booki i gotowe jadłospisy dietetyczki Aleksandry Łapanowskiej – pliki od razu po opłaceniu zamówienia.';
+	} elseif ( ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() ) || is_category() || is_tag() ) {
+		$desc = term_description();
+	} elseif ( is_singular() ) {
+		$map  = array(
+			'wspolpraca' => 'Współpraca z dietetykiem online: indywidualny jadłospis, stały kontakt, konsultacja wyników badań i dobór suplementacji. Pakiety 1, 3 lub 6 miesięcy.',
+			'o-mnie'     => 'Poznaj Aleksandrę Łapanowską – dietetyczkę, która pomaga zmienić nawyki bez głodówek i diet cud.',
+			'kontakt'    => 'Masz pytania o współpracę lub e-booki? Napisz – chętnie pomogę.',
+			'blog'       => 'Blog dietetyczny: proste przepisy, praktyczne porady i inspiracje do zdrowego życia.',
+		);
+		$slug = get_post_field( 'post_name', get_queried_object_id() );
+		$desc = isset( $map[ $slug ] ) ? $map[ $slug ] : get_the_excerpt( get_queried_object_id() );
+	} elseif ( is_home() ) {
+		$desc = 'Blog dietetyczny: proste przepisy, praktyczne porady i inspiracje do zdrowego życia.';
+	}
+	$desc = trim( preg_replace( '/\s+/', ' ', wp_strip_all_tags( (string) $desc ) ) );
+	if ( '' === $desc ) {
+		$desc = get_bloginfo( 'description' );
+	}
+	return mb_strlen( $desc ) > 160 ? rtrim( mb_substr( $desc, 0, 157 ) ) . '…' : $desc;
+}
+add_action( 'wp_head', function () {
+	if ( is_404() || is_search() ) {
+		return;
+	}
+	$desc  = psl_meta_description();
+	$img   = has_post_thumbnail( get_queried_object_id() ) && is_singular() ? get_the_post_thumbnail_url( get_queried_object_id(), 'large' ) : psl_img( 'ola.webp' );
+	$title = wp_get_document_title();
+	$url   = is_singular() ? get_permalink( get_queried_object_id() ) : home_url( add_query_arg( array() ) );
+	echo '<meta name="description" content="' . esc_attr( $desc ) . '">' . "\n";
+	echo '<meta property="og:type" content="' . ( is_singular( array( 'post', 'product' ) ) ? 'article' : 'website' ) . '">' . "\n";
+	echo '<meta property="og:locale" content="pl_PL">' . "\n";
+	echo '<meta property="og:site_name" content="' . esc_attr( get_bloginfo( 'name' ) ) . '">' . "\n";
+	echo '<meta property="og:title" content="' . esc_attr( $title ) . '">' . "\n";
+	echo '<meta property="og:description" content="' . esc_attr( $desc ) . '">' . "\n";
+	echo '<meta property="og:url" content="' . esc_url( $url ) . '">' . "\n";
+	echo '<meta property="og:image" content="' . esc_url( $img ) . '">' . "\n";
+	echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
+}, 1 );

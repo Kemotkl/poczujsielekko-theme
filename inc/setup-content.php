@@ -622,3 +622,21 @@ add_action( 'admin_init', function () {
 	}
 	update_option( 'psl_book_images_v3', 1 );
 } );
+
+/**
+ * One-time: digital products and coaching packages can be bought once per order.
+ */
+add_action( 'admin_init', function () {
+	if ( get_option( 'psl_sold_individually_v1' ) || ! function_exists( 'wc_get_product_id_by_sku' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	foreach ( psl_starter_products() as $p ) {
+		$id = wc_get_product_id_by_sku( $p['sku'] );
+		if ( $id ) {
+			$product = wc_get_product( $id );
+			$product->set_sold_individually( true );
+			$product->save();
+		}
+	}
+	update_option( 'psl_sold_individually_v1', 1 );
+} );
