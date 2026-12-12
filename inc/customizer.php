@@ -27,8 +27,57 @@ function psl_customize_register( $wp_customize ) {
 		$wp_customize->add_setting( $id, array( 'default' => '', 'sanitize_callback' => $f[1] ) );
 		$wp_customize->add_control( $id, array( 'label' => $f[0], 'section' => 'psl_contact', 'type' => 'text' ) );
 	}
+	// Strona główna – pasek z liczbami (domyślnie wyłączony).
+	$wp_customize->add_section( 'psl_stats', array(
+		'title'       => __( 'Strona główna – pasek z liczbami', 'psl' ),
+		'description' => __( 'Pasek pod sekcją „O mnie”. Wpisuj tylko prawdziwe, możliwe do udokumentowania dane. Puste pole liczby ukrywa daną pozycję.', 'psl' ),
+		'priority'    => 31,
+	) );
+	$wp_customize->add_setting( 'psl_stats_on', array( 'default' => false, 'sanitize_callback' => 'wp_validate_boolean' ) );
+	$wp_customize->add_control( 'psl_stats_on', array( 'label' => __( 'Pokaż pasek z liczbami', 'psl' ), 'section' => 'psl_stats', 'type' => 'checkbox' ) );
+	foreach ( psl_stats_defaults() as $i => $d ) {
+		$wp_customize->add_setting( 'psl_stat' . $i . '_value', array( 'default' => $d[0], 'sanitize_callback' => 'sanitize_text_field' ) );
+		$wp_customize->add_control( 'psl_stat' . $i . '_value', array( 'label' => sprintf( __( 'Pozycja %d – liczba', 'psl' ), $i ), 'section' => 'psl_stats', 'type' => 'text' ) );
+		$wp_customize->add_setting( 'psl_stat' . $i . '_label', array( 'default' => $d[1], 'sanitize_callback' => 'sanitize_text_field' ) );
+		$wp_customize->add_control( 'psl_stat' . $i . '_label', array( 'label' => sprintf( __( 'Pozycja %d – opis', 'psl' ), $i ), 'section' => 'psl_stats', 'type' => 'text' ) );
+	}
+	// O mnie – sekcja „Moja przemiana”.
+	$wp_customize->add_section( 'psl_story', array(
+		'title'       => __( 'O mnie – Moja przemiana', 'psl' ),
+		'description' => __( 'Tekst i zdjęcia „przed” i „po” w sekcji „Moja przemiana” na stronie O mnie. Bez zdjęć pokazuje się grafika z miską warzyw.', 'psl' ),
+		'priority'    => 32,
+	) );
+	$wp_customize->add_setting( 'psl_story_title', array( 'default' => psl_story_defaults()['title'], 'sanitize_callback' => 'sanitize_text_field' ) );
+	$wp_customize->add_control( 'psl_story_title', array( 'label' => __( 'Nagłówek', 'psl' ), 'section' => 'psl_story', 'type' => 'text' ) );
+	$wp_customize->add_setting( 'psl_story_text', array( 'default' => psl_story_defaults()['text'], 'sanitize_callback' => 'sanitize_textarea_field' ) );
+	$wp_customize->add_control( 'psl_story_text', array( 'label' => __( 'Tekst (nowa linia = nowy akapit)', 'psl' ), 'section' => 'psl_story', 'type' => 'textarea' ) );
+	foreach ( array( 'before' => 'Zdjęcie „przed”', 'after' => 'Zdjęcie „po”' ) as $k => $label ) {
+		$wp_customize->add_setting( 'psl_story_' . $k, array( 'default' => '', 'sanitize_callback' => 'absint' ) );
+		$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'psl_story_' . $k, array( 'label' => $label, 'section' => 'psl_story', 'mime_type' => 'image' ) ) );
+	}
 }
 add_action( 'customize_register', 'psl_customize_register' );
+
+/**
+ * Domyślna treść sekcji „Moja przemiana”.
+ */
+function psl_story_defaults() {
+	return array(
+		'title' => 'Moja przemiana',
+		'text'  => "Wiem, jak trudno jest zacząć – sama przeszłam tę drogę. Były diety cud, zmęczenie i poczucie, że nic nie działa.\nDopiero spokojna zmiana nawyków, bez głodówek i wyrzeczeń, dała mi lekkość i energię, które mam do dziś. Dlatego dziś pomagam innym przejść tę drogę łagodniej i szybciej.",
+	);
+}
+
+/**
+ * Domyślne pozycje paska z liczbami: [liczba, opis, gwiazdki].
+ */
+function psl_stats_defaults() {
+	return array(
+		1 => array( '4,8/5', '+6 000 opinii podopiecznych', true ),
+		2 => array( '+98 488', 'ludzi osiągnęło wymarzoną sylwetkę', false ),
+		3 => array( '4,9/5', 'średnia ocena · +2 723 przepisów', true ),
+	);
+}
 
 function psl_opt( $key ) {
 	return trim( (string) get_theme_mod( 'psl_' . $key, '' ) );

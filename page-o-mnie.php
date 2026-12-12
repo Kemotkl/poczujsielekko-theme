@@ -40,7 +40,7 @@ $content = trim( get_the_content() );
 	</div>
 </section>
 
-<?php get_template_part( 'template-parts/metamorphoses' ); ?>
+<?php get_template_part( 'template-parts/my-story' ); ?>
 <?php get_template_part( 'template-parts/testimonials' ); ?>
 <?php get_template_part( 'template-parts/contact' ); ?>
 <?php

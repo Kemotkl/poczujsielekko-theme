@@ -26,10 +26,10 @@ $coop_url = psl_page_url( 'wspolpraca' );
 
 <div class="container">
 	<ul class="benefits reveal">
-		<li><?php echo psl_line_icon( 'hand', 30, 1.4 ); // phpcs:ignore ?><span>Indywidualny<br>jadłospis</span></li>
+		<li><?php echo psl_art_icon( 'clipboard', 34, 2 ); // phpcs:ignore ?><span>Indywidualny<br>jadłospis</span></li>
 		<li><?php echo psl_line_icon( 'apple', 30, 1.4 ); // phpcs:ignore ?><span>Bez głodówek<br>i diet cud</span></li>
 		<li><?php echo psl_line_icon( 'heart', 30, 1.4 ); // phpcs:ignore ?><span>Stały kontakt<br>i wsparcie</span></li>
-		<li><?php echo psl_line_icon( 'sprout', 30, 1.4 ); // phpcs:ignore ?><span>Analiza raportów<br>co 2 tygodnie</span></li>
+		<li><?php echo psl_art_icon( 'tape', 34, 2 ); // phpcs:ignore ?><span>Analiza raportów<br>co 2 tygodnie</span></li>
 	</ul>
 </div>
 
@@ -48,6 +48,8 @@ $coop_url = psl_page_url( 'wspolpraca' );
 	</div>
 </section>
 
+<?php get_template_part( 'template-parts/stats' ); ?>
+
 <section class="section section--tight-top" id="pomoc">
 	<div class="container">
 		<div class="section-head">
@@ -56,32 +58,24 @@ $coop_url = psl_page_url( 'wspolpraca' );
 		</div>
 		<div class="help-grid">
 			<div class="help-card reveal">
-				<?php echo psl_line_icon( 'clip', 34, 1.4 ); // phpcs:ignore ?>
+				<?php echo psl_art_icon( 'clipboard', 48, 1.8 ); // phpcs:ignore ?>
 				<h3>Indywidualny jadłospis</h3>
 				<p>4-tygodniowy plan z listą zakupów i zamienników.</p>
 				<a class="text-link" href="<?php echo esc_url( $coop_url ); ?>">Dowiedz się więcej <?php echo psl_line_icon( 'arrow', 14, 2 ); // phpcs:ignore ?></a>
 			</div>
 			<div class="help-card reveal">
-				<?php echo psl_line_icon( 'heart', 34, 1.4 ); // phpcs:ignore ?>
+				<?php echo psl_art_icon( 'medical', 48, 1.8 ); // phpcs:ignore ?>
 				<h3>Insulinooporność, Hashimoto, PCOS</h3>
 				<p>Dieta dopasowana do wyników badań i samopoczucia.</p>
 				<a class="text-link" href="<?php echo esc_url( $coop_url ); ?>">Dowiedz się więcej <?php echo psl_line_icon( 'arrow', 14, 2 ); // phpcs:ignore ?></a>
 			</div>
 			<div class="help-card reveal">
-				<?php echo psl_line_icon( 'sprout', 34, 1.4 ); // phpcs:ignore ?>
+				<?php echo psl_art_icon( 'tape', 48, 1.8 ); // phpcs:ignore ?>
 				<h3>Pakiety współpracy</h3>
-				<p>1, 3 lub 6 miesięcy stałej opieki i wymiany posiłków.</p>
-				<a class="text-link" href="#oferta">Zobacz ceny <?php echo psl_line_icon( 'arrow', 14, 2 ); // phpcs:ignore ?></a>
+				<p>1, 3 lub 6 miesięcy stałej opieki, konsultacja wyników badań i dobór suplementacji.</p>
+				<a class="text-link" href="<?php echo esc_url( $coop_url ); ?>#oferta">Zobacz ceny <?php echo psl_line_icon( 'arrow', 14, 2 ); // phpcs:ignore ?></a>
 			</div>
 		</div>
-	</div>
-</section>
-
-<?php get_template_part( 'template-parts/offer' ); ?>
-
-<section class="section section--tight-top">
-	<div class="container">
-		<?php get_template_part( 'template-parts/ebook-banner' ); ?>
 	</div>
 </section>
 
@@ -89,10 +83,19 @@ $coop_url = psl_page_url( 'wspolpraca' );
 	<div class="container duo">
 		<div class="duo-item reveal">
 			<div>
+				<span class="eyebrow">Współpraca</span>
+				<h2>Zadbajmy o Ciebie razem</h2>
+				<p>Indywidualny jadłospis, stały kontakt, konsultacja wyników badań i dobór suplementacji – sprawdź, jak wygląda współpraca krok po kroku.</p>
+				<a class="btn btn--outline" href="<?php echo esc_url( $coop_url ); ?>">Zobacz współpracę <?php echo psl_line_icon( 'arrow', 14, 2 ); // phpcs:ignore ?></a>
+			</div>
+			<div class="duo-img"><img src="<?php echo psl_img( 'plate.webp' ); ?>" alt="Talerz pełen zdrowych przekąsek" width="900" height="786" loading="lazy"></div>
+		</div>
+		<div class="duo-item reveal">
+			<div>
 				<span class="eyebrow">Metamorfozy</span>
 				<h2>Prawdziwe historie, realne efekty</h2>
 				<p>Zobacz, jak zmiana nawyków wpłynęła na życie moich podopiecznych.</p>
-				<a class="btn btn--outline" href="#metamorfozy">Zobacz metamorfozy <?php echo psl_line_icon( 'arrow', 14, 2 ); // phpcs:ignore ?></a>
+				<a class="btn btn--outline" href="<?php echo esc_url( $coop_url ); ?>#metamorfozy">Zobacz metamorfozy <?php echo psl_line_icon( 'arrow', 14, 2 ); // phpcs:ignore ?></a>
 			</div>
 			<div class="ba-pair">
 				<img src="<?php echo psl_img( 'meta-2-before.webp' ); ?>" alt="Adrianna – przed" width="640" height="562" loading="lazy">
@@ -100,20 +103,14 @@ $coop_url = psl_page_url( 'wspolpraca' );
 				<span class="ba-arrow" aria-hidden="true"><?php echo psl_line_icon( 'arrow', 16, 2 ); // phpcs:ignore ?></span>
 			</div>
 		</div>
-		<div class="duo-item reveal">
-			<div>
-				<span class="eyebrow">Blog</span>
-				<h2>Wiedza, która wspiera na co dzień</h2>
-				<p>Praktyczne porady, proste przepisy i inspiracje do zdrowego życia.</p>
-				<a class="btn btn--outline" href="<?php echo esc_url( psl_page_url( 'blog' ) ); ?>">Przejdź do bloga <?php echo psl_line_icon( 'arrow', 14, 2 ); // phpcs:ignore ?></a>
-			</div>
-			<div class="duo-img"><img src="<?php echo psl_img( 'blog-toast.webp' ); ?>" alt="Grzanka z awokado" width="800" height="800" loading="lazy"></div>
-		</div>
 	</div>
 </section>
 
-<?php get_template_part( 'template-parts/metamorphoses' ); ?>
-<?php get_template_part( 'template-parts/testimonials' ); ?>
+<section class="section section--tight-top">
+	<div class="container">
+		<?php get_template_part( 'template-parts/ebook-banner' ); ?>
+	</div>
+</section>
 
 <section class="section section--tight-top" id="blog">
 	<div class="container">
@@ -122,11 +119,10 @@ $coop_url = psl_page_url( 'wspolpraca' );
 			<h2>Wiedza i proste przepisy</h2>
 		</div>
 		<?php get_template_part( 'template-parts/blog-cards' ); ?>
+		<p class="center blog-more"><a class="btn btn--outline" href="<?php echo esc_url( psl_page_url( 'blog' ) ); ?>">Przejdź do bloga <?php echo psl_line_icon( 'arrow', 14, 2 ); // phpcs:ignore ?></a></p>
 	</div>
 </section>
 
-<?php get_template_part( 'template-parts/faq' ); ?>
-<?php get_template_part( 'template-parts/shop-teaser' ); ?>
 <?php get_template_part( 'template-parts/contact' ); ?>
 <?php
 get_footer();

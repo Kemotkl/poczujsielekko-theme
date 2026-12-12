@@ -73,13 +73,27 @@ function psl_line_icon( $name, $size = 24, $sw = 1.6 ) {
 }
 
 /**
- * Decorative leaf sprig.
+ * Decorative sage branch (soft, rounded leaves like the e-book graphics).
  */
 function psl_leaf_deco( $class = '' ) {
-	$leaves = array( array( 128, 60, '-40-5-60 20-62 45 30 5 55-15 62-45Z' ), array( 140, 40, '30-10 50 5 55 30-30 5-50-10-55-30Z' ), array( 115, 110, '-45 0-62 28-60 52 32 0 55-22 60-52Z' ), array( 126, 100, '32-5 52 15 54 40-32 0-50-18-54-40Z' ), array( 106, 165, '-45 5-58 35-55 58 32-2 52-28 55-58Z' ), array( 110, 160, '30 0 50 22 50 48-30-3-48-24-50-48Z' ) );
-	$out    = '<svg class="leaf-deco ' . esc_attr( $class ) . '" viewBox="0 0 200 260" aria-hidden="true" focusable="false"><path d="M100 255C98 180 105 90 150 10" stroke="#8FA383" stroke-width="3" fill="none"/>';
-	foreach ( $leaves as $l ) {
-		$out .= '<path d="M' . $l[0] . ' ' . $l[1] . 'c' . $l[2] . '" fill="#A9B99C" opacity=".75"/>';
+	static $n = 0;
+	$n++;
+	$svg = '<svg class="leaf-deco %CLASS%" viewBox="0 0 200 260" aria-hidden="true" focusable="false"><defs><linearGradient id="pslLeafA%ID%" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7E9A6F"/><stop offset="1" stop-color="#B5C7A5"/></linearGradient><linearGradient id="pslLeafB%ID%" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#93AE82"/><stop offset="1" stop-color="#C9D6BC"/></linearGradient></defs><path d="M100 255Q92 130 150 12" stroke="#7D9470" stroke-width="2.6" fill="none" stroke-linecap="round"/><g transform="translate(99.3 210.2) rotate(-136.2)"><path d="M0 0C11.5 -19.3 36.8 -17.4 46.0 0C36.8 17.4 11.5 19.3 0 0Z" fill="url(#pslLeafB%ID%)"/><path d="M2 0Q23.0 1.5 40.5 0" stroke="#EEF2E6" stroke-width="1" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(100.3 190.5) rotate(-37.7)"><path d="M0 0C11.0 -18.5 35.2 -16.6 44.0 0C35.2 16.6 11.0 18.5 0 0Z" fill="url(#pslLeafA%ID%)"/><path d="M2 0Q22.0 -1.5 38.7 0" stroke="#EEF2E6" stroke-width="1" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(103.5 161.0) rotate(-130.1)"><path d="M0 0C10.5 -17.6 33.6 -15.9 42.0 0C33.6 15.9 10.5 17.6 0 0Z" fill="url(#pslLeafB%ID%)"/><path d="M2 0Q21.0 1.5 37.0 0" stroke="#EEF2E6" stroke-width="1" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(107.1 139.0) rotate(-31.3)"><path d="M0 0C10.0 -16.8 32.0 -15.1 40.0 0C32.0 15.1 10.0 16.8 0 0Z" fill="url(#pslLeafA%ID%)"/><path d="M2 0Q20.0 -1.5 35.2 0" stroke="#EEF2E6" stroke-width="1" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(112.9 112.4) rotate(-123.9)"><path d="M0 0C9.2 -15.5 29.6 -14.0 37.0 0C29.6 14.0 9.2 15.5 0 0Z" fill="url(#pslLeafB%ID%)"/><path d="M2 0Q18.5 1.5 32.6 0" stroke="#EEF2E6" stroke-width="1" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(118.2 93.0) rotate(-25.5)"><path d="M0 0C8.8 -14.7 28.0 -13.2 35.0 0C28.0 13.2 8.8 14.7 0 0Z" fill="url(#pslLeafA%ID%)"/><path d="M2 0Q17.5 -1.5 30.8 0" stroke="#EEF2E6" stroke-width="1" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(126.0 69.0) rotate(-118.6)"><path d="M0 0C7.5 -12.6 24.0 -11.3 30.0 0C24.0 11.3 7.5 12.6 0 0Z" fill="url(#pslLeafB%ID%)"/><path d="M2 0Q15.0 1.5 26.4 0" stroke="#EEF2E6" stroke-width="1" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(132.2 52.3) rotate(-20.6)"><path d="M0 0C6.8 -11.3 21.6 -10.2 27.0 0C21.6 10.2 6.8 11.3 0 0Z" fill="url(#pslLeafA%ID%)"/><path d="M2 0Q13.5 -1.5 23.8 0" stroke="#EEF2E6" stroke-width="1" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(140.1 33.3) rotate(-114.3)"><path d="M0 0C5.5 -9.2 17.6 -8.3 22.0 0C17.6 8.3 5.5 9.2 0 0Z" fill="url(#pslLeafB%ID%)"/><path d="M2 0Q11.0 1.5 19.4 0" stroke="#EEF2E6" stroke-width="1" fill="none" opacity=".7" stroke-linecap="round"/></g><g transform="translate(150.0 12.0) rotate(-63.8)"><path d="M0 0C5 -8 16 -6.4 20 0C16 6.4 5 8 0 0Z" fill="url(#pslLeafB%ID%)"/></g></svg>';
+	return str_replace( array( '%CLASS%', '%ID%' ), array( esc_attr( $class ), (string) $n ), $svg );
+}
+
+/**
+ * Larger line-art icons (48×48) for benefits and help cards.
+ */
+function psl_art_icon( $name, $size = 40, $sw = 1.8 ) {
+	$p = array(
+		'clipboard'  => '<path d="M17 8h-5a3 3 0 0 0-3 3v30a3 3 0 0 0 3 3h24a3 3 0 0 0 3-3V11a3 3 0 0 0-3-3h-5"/><rect x="17" y="4.5" width="14" height="7" rx="2"/><path d="m15 20 2 2 3.5-3.5M24 20.5h9M15 29l2 2 3.5-3.5M24 29.5h9M15.5 38h.01M24 38h6"/>',
+		'tape'       => '<path d="M12 7H8.5A2.5 2.5 0 0 0 6 9.5v21A2.5 2.5 0 0 0 8.5 33H25"/><path d="M24 7h3.5A2.5 2.5 0 0 1 30 9.5V14"/><rect x="12" y="4" width="12" height="6" rx="1.8"/><path d="m10.5 16 1.6 1.6 3-3M18 16h7M10.5 23.5l1.6 1.6 3-3M18 23.5h5"/><path d="M42.5 9.5 39 6 29 16l-1 4.5 4.5-1Z"/><path d="m36.5 8.5 3.5 3.5"/><circle cx="35" cy="35" r="8"/><circle cx="35" cy="35" r="2.5"/><path d="M35 43H6v-5h21.5"/><path d="M10 43v-2M14 43v-2.6M18 43v-2M22 43v-2.6M26 43v-2"/>',
+		'medical'    => '<path d="M10 8H7.5A2.5 2.5 0 0 0 5 10.5v29A2.5 2.5 0 0 0 7.5 42h17a2.5 2.5 0 0 0 2.5-2.5V30"/><path d="M22 8h2.5A2.5 2.5 0 0 1 27 10.5V13"/><rect x="10" y="5" width="12" height="6" rx="1.8"/><path d="M16 17v8M12 21h8M10 31h10M10 36h7"/><path d="M31 5h-1.5a1.5 1.5 0 0 0-1.5 1.5V14a6 6 0 0 0 12 0V6.5A1.5 1.5 0 0 0 38.5 5H37"/><path d="M34 20v10a7 7 0 0 0 7 7"/><circle cx="41" cy="33" r="4"/><circle cx="41" cy="33" r="1.2"/>',
+		'glucometer' => '<rect x="8" y="10" width="22" height="32" rx="5"/><rect x="12" y="14" width="14" height="10" rx="1.5"/><path d="M15 21l2-3 2 2 3-4"/><circle cx="15" cy="31" r="1.8"/><circle cx="23" cy="31" r="1.8"/><path d="M16 37h6"/><path d="M16 10V5h6v5"/><path d="M38 16c-3 4-5 6.5-5 9a5 5 0 0 0 10 0c0-2.5-2-5-5-9Z"/>',
+	);
+	if ( ! isset( $p[ $name ] ) ) {
+		return '';
 	}
-	return $out . '</svg>';
+	return '<svg class="ico ico--art" width="' . (int) $size . '" height="' . (int) $size . '" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="' . esc_attr( $sw ) . '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $p[ $name ] . '</svg>';
 }

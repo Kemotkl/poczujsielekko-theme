@@ -8,7 +8,9 @@ $base  = array(
 	'Wywiad żywieniowy w formie ankiety online',
 	'Indywidualny 4-tygodniowy jadłospis',
 	'Stały kontakt',
-	'Zalecenia żywieniowe i ewentualna suplementacja',
+	'Zalecenia żywieniowe',
+	'Konsultacja wyników badań',
+	'Dobór ewentualnej suplementacji',
 	'Lista zakupów',
 	'Lista zamienników',
 	'Wymiana posiłków, które Ci się znudziły (co 14 dni)',
@@ -23,7 +25,7 @@ $packs = array(
 );
 $show_head = ! isset( $args['head'] ) || $args['head'];
 ?>
-<section class="section section--tight-top" id="oferta">
+<section class="section<?php echo isset( $args['tight'] ) && ! $args['tight'] ? '' : ' section--tight-top'; ?>" id="oferta">
 	<div class="container">
 		<?php if ( $show_head ) : ?>
 			<div class="section-head">

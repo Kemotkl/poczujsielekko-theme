@@ -3,7 +3,7 @@ Theme Name: Poczuj się lekko
 Theme URI: https://poczujsięlekko.pl
 Author: Poczuj się lekko
 Description: Motyw strony dietetyczki Aleksandry Łapanowskiej – Poczuj się lekko. Obsługuje WooCommerce.
-Version: 2.0.1
+Version: 2.1.0
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: psl
@@ -545,5 +545,30 @@ ul,ol{padding-left:1.2em}
   .faq summary{font-size:1.12rem}
   .offer-card{padding:30px 22px 20px}
   .contact-band{border-radius:0 0 50% 50%/0 0 16px 16px}
+}
+/* 2.1 – Ola's feedback: art icons, stats bar, my story, livelier leaves */
+.ico--art{flex:none}
+.benefits .ico--art{width:38px;height:38px}
+.help-card>.ico--art{width:56px;height:56px;margin-bottom:14px}
+.leaf-deco{opacity:1;filter:drop-shadow(0 4px 6px rgba(60,80,40,.08))}
+.leaf-deco--hero{opacity:.9}
+.leaf-deco--band{opacity:.5}
+.stats-bar{background:var(--green);color:#fff;padding:34px 0;margin:8px 0 clamp(40px,6vw,72px)}
+.stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.stat{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:6px 20px}
+.stat+.stat{border-left:1px solid rgba(255,255,255,.22)}
+.stat-value{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.05;display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.stat-stars{display:inline-flex;gap:2px;color:var(--orange-light)}
+.stat-label{font-size:.95rem;opacity:.9}
+.blog-more{margin:32px 0 0}
+.my-story .split-media{aspect-ratio:auto;box-shadow:none;overflow:visible;border-radius:0}
+.my-story .split-media:hover img{transform:none}
+.my-story-photo{display:block;width:min(100%,440px);height:auto!important;margin:0 auto}
+.ba-pair--story img{aspect-ratio:3/4;height:auto}
+@media (max-width:640px){
+  .stats{grid-template-columns:1fr}
+  .stat{padding:14px 8px}
+  .stat+.stat{border-left:0;border-top:1px solid rgba(255,255,255,.22)}
+  .benefits .ico--art{width:32px;height:32px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

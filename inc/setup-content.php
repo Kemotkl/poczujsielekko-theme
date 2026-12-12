@@ -183,15 +183,15 @@ function psl_starter_products() {
 		array( 'sku' => 'PSL-EBOOK-TALERZ', 'name' => 'Talerz bez zgadywania – e-book', 'price' => '129', 'regular' => '', 'cat' => 'ebooki-dietetyczne', 'img' => 'ebook-talerz.webp', 'order' => -1, 'short' => 'Prosty poradnik komponowania zbilansowanych posiłków – zwłaszcza dla osób z insulinoopornością. Wiesz, co wybrać. Wiesz, ile nałożyć.' ),
 		array( 'sku' => 'PSL-EBOOK-IO', 'name' => 'Insulinooporność to nie wyrok! – e-book', 'price' => '200', 'regular' => '259', 'cat' => 'ebooki-dietetyczne', 'img' => 'ebook-cover.webp', 'order' => 0, 'short' => 'Praktyczny przewodnik dla osób z insulinoopornością: jak jeść smacznie, zdrowo i bez stresu. Zrozum ją, aby odzyskać lepsze samopoczucie.' ),
 		// Gotowe diety.
-		array( 'sku' => 'PSL-DIETA-LETNIA', 'name' => 'Dieta letnia', 'price' => '89.99', 'regular' => '', 'cat' => 'gotowe-diety', 'img' => 'product-1.webp', 'order' => 1, 'short' => 'Lekki, sezonowy jadłospis pełen warzyw i owoców – idealny na ciepłe dni.' ),
-		array( 'sku' => 'PSL-DIETA-LIDL', 'name' => 'Dieta Lidl', 'price' => '89.99', 'regular' => '', 'cat' => 'gotowe-diety', 'img' => 'product-2.webp', 'order' => 2, 'short' => 'Jadłospis oparty na produktach dostępnych w Lidlu – z gotową listą zakupów.' ),
-		array( 'sku' => 'PSL-DIETA-START', 'name' => 'Dieta na start', 'price' => '89.99', 'regular' => '', 'cat' => 'gotowe-diety', 'img' => 'product-3.webp', 'order' => 3, 'short' => 'Proste przepisy na początek zmiany nawyków żywieniowych.' ),
-		array( 'sku' => 'PSL-DIETA-BIEDRONKA', 'name' => 'Dieta Biedronka', 'price' => '89.99', 'regular' => '', 'cat' => 'gotowe-diety', 'img' => 'product-4.webp', 'order' => 4, 'short' => 'Jadłospis oparty na produktach dostępnych w Biedronce – z gotową listą zakupów.' ),
-		array( 'sku' => 'PSL-DIETA-SPORT', 'name' => 'Dieta sportowa', 'price' => '89.99', 'regular' => '', 'cat' => 'gotowe-diety', 'img' => 'product-5.webp', 'order' => 5, 'short' => 'Jadłospis dla osób aktywnych fizycznie, z większą podażą białka.' ),
+		array( 'sku' => 'PSL-DIETA-LETNIA', 'name' => 'Dieta letnia', 'price' => '89.99', 'regular' => '', 'cat' => 'gotowe-diety', 'img' => 'book-1.webp', 'order' => 1, 'short' => 'Lekki, sezonowy jadłospis pełen warzyw i owoców – idealny na ciepłe dni.' ),
+		array( 'sku' => 'PSL-DIETA-LIDL', 'name' => 'Dieta Lidl', 'price' => '89.99', 'regular' => '', 'cat' => 'gotowe-diety', 'img' => 'book-2.webp', 'order' => 2, 'short' => 'Jadłospis oparty na produktach dostępnych w Lidlu – z gotową listą zakupów.' ),
+		array( 'sku' => 'PSL-DIETA-START', 'name' => 'Dieta na start', 'price' => '89.99', 'regular' => '', 'cat' => 'gotowe-diety', 'img' => 'book-3.webp', 'order' => 3, 'short' => 'Proste przepisy na początek zmiany nawyków żywieniowych.' ),
+		array( 'sku' => 'PSL-DIETA-BIEDRONKA', 'name' => 'Dieta Biedronka', 'price' => '89.99', 'regular' => '', 'cat' => 'gotowe-diety', 'img' => 'book-4.webp', 'order' => 4, 'short' => 'Jadłospis oparty na produktach dostępnych w Biedronce – z gotową listą zakupów.' ),
+		array( 'sku' => 'PSL-DIETA-SPORT', 'name' => 'Dieta sportowa', 'price' => '89.99', 'regular' => '', 'cat' => 'gotowe-diety', 'img' => 'book-5.webp', 'order' => 5, 'short' => 'Jadłospis dla osób aktywnych fizycznie, z większą podażą białka.' ),
 		// Ebooki dietetyczne.
-		array( 'sku' => 'PSL-PAKIET-5', 'name' => 'Pakiet 5 jadłospisów (aż 25 e-booków!)', 'price' => '149.99', 'regular' => '249.99', 'cat' => 'ebooki-dietetyczne', 'img' => 'product-pack.webp', 'order' => 1, 'short' => 'Pięć gotowych jadłospisów w pięciu kalorycznościach – razem 25 e-booków.' ),
-		array( 'sku' => 'PSL-JADLOSPIS-IG', 'name' => 'Jadłospis z niskim IG (pakiet wszystkich 5 kaloryczności)', 'price' => '49.99', 'regular' => '89.99', 'cat' => 'ebooki-dietetyczne', 'img' => 'product-7.webp', 'order' => 2, 'short' => 'Jadłospis o niskim indeksie glikemicznym – polecany przy insulinooporności.' ),
-		array( 'sku' => 'PSL-JADLOSPIS-ZAB', 'name' => 'Jadłospis dla Zabieganych (pakiet wszystkich 5 kaloryczności)', 'price' => '49.99', 'regular' => '89.99', 'cat' => 'ebooki-dietetyczne', 'img' => 'product-6.webp', 'order' => 3, 'short' => 'Szybkie posiłki dla osób, które mają mało czasu na gotowanie.' ),
+		array( 'sku' => 'PSL-PAKIET-5', 'name' => 'Pakiet 5 jadłospisów (aż 25 e-booków!)', 'price' => '149.99', 'regular' => '249.99', 'cat' => 'ebooki-dietetyczne', 'img' => 'book-pack.webp', 'order' => 1, 'short' => 'Pięć gotowych jadłospisów w pięciu kalorycznościach – razem 25 e-booków.' ),
+		array( 'sku' => 'PSL-JADLOSPIS-IG', 'name' => 'Jadłospis z niskim IG (pakiet wszystkich 5 kaloryczności)', 'price' => '49.99', 'regular' => '89.99', 'cat' => 'ebooki-dietetyczne', 'img' => 'book-7.webp', 'order' => 2, 'short' => 'Jadłospis o niskim indeksie glikemicznym – polecany przy insulinooporności.' ),
+		array( 'sku' => 'PSL-JADLOSPIS-ZAB', 'name' => 'Jadłospis dla Zabieganych (pakiet wszystkich 5 kaloryczności)', 'price' => '49.99', 'regular' => '89.99', 'cat' => 'ebooki-dietetyczne', 'img' => 'book-6.webp', 'order' => 3, 'short' => 'Szybkie posiłki dla osób, które mają mało czasu na gotowanie.' ),
 	);
 }
 
@@ -596,4 +596,29 @@ add_action( 'admin_init', function () {
 		}
 	}
 	update_option( 'psl_talerz_v1', 1 );
+} );
+
+/**
+ * One-time: product images as book mockups instead of tablets (feedback 2026-12-12).
+ */
+add_action( 'admin_init', function () {
+	if ( get_option( 'psl_book_images_v1' ) || ! function_exists( 'wc_get_product_id_by_sku' ) || ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	foreach ( psl_starter_products() as $p ) {
+		if ( 0 !== strpos( $p['img'], 'book-' ) ) {
+			continue;
+		}
+		$id = wc_get_product_id_by_sku( $p['sku'] );
+		if ( ! $id ) {
+			continue;
+		}
+		$img = psl_import_image( $p['img'], $p['name'] );
+		if ( $img ) {
+			$product = wc_get_product( $id );
+			$product->set_image_id( $img );
+			$product->save();
+		}
+	}
+	update_option( 'psl_book_images_v1', 1 );
 } );

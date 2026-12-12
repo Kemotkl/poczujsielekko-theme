@@ -22,8 +22,6 @@ get_template_part( 'template-parts/page-hero', null, array(
 ) );
 ?>
 
-<?php get_template_part( 'template-parts/offer' ); ?>
-
 <section class="section section--tight-top">
 	<div class="container who-grid">
 		<div class="who-card reveal">
@@ -64,6 +62,9 @@ get_template_part( 'template-parts/page-hero', null, array(
 	</div>
 </section>
 
+<?php get_template_part( 'template-parts/offer', null, array( 'tight' => false ) ); ?>
+<?php get_template_part( 'template-parts/metamorphoses' ); ?>
+<?php get_template_part( 'template-parts/testimonials' ); ?>
 <?php get_template_part( 'template-parts/faq' ); ?>
 <?php get_template_part( 'template-parts/contact' ); ?>
 <?php
