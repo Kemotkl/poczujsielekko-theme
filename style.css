@@ -3,7 +3,7 @@ Theme Name: Poczuj się lekko
 Theme URI: https://poczujsięlekko.pl
 Author: Poczuj się lekko
 Description: Motyw strony dietetyczki Aleksandry Łapanowskiej – Poczuj się lekko. Obsługuje WooCommerce.
-Version: 2.1.4
+Version: 2.1.5
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: psl
@@ -556,13 +556,18 @@ ul,ol{padding-left:1.2em}
 .leaf-deco{opacity:1;filter:drop-shadow(0 4px 6px rgba(60,80,40,.08))}
 .leaf-deco--hero{opacity:.9}
 .leaf-deco--band{opacity:.5}
-.stats-bar{background:var(--green);color:#fff;padding:34px 0;margin:8px 0 clamp(40px,6vw,72px)}
+.stats-bar{background:var(--cream);padding:36px 0;margin:8px 0 clamp(40px,6vw,72px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.stat{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:6px 20px}
-.stat+.stat{border-left:1px solid rgba(255,255,255,.22)}
-.stat-value{font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.4rem);line-height:1.05;display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
-.stat-stars{display:inline-flex;gap:2px;color:var(--orange-light)}
-.stat-label{font-size:.95rem;opacity:.9}
+.stat{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;gap:10px;padding:4px 20px}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat-stars{position:relative;display:inline-flex;gap:2px;color:#E3DCCD;line-height:0}
+.stat-stars__fill{position:absolute;left:0;top:0;display:inline-flex;gap:2px;overflow:hidden;white-space:nowrap;color:#F2B01E}
+.stat-stars .ico{flex:none}
+.stat-burst{width:66px;height:24px;color:var(--green)}
+.stat-value{font-family:var(--serif);font-size:clamp(2.4rem,4.2vw,3.4rem);line-height:1;color:var(--text,#1f1f1f);letter-spacing:-.01em}
+.stat-label{font-size:.95rem;color:var(--text);display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.stat-social{display:inline-flex;gap:6px}
+.stat-social svg{width:15px;height:15px;fill:var(--muted)}
 .blog-more{margin:32px 0 0}
 .my-story .split-media{aspect-ratio:auto;box-shadow:none;overflow:visible;border-radius:0}
 .my-story .split-media:hover img{transform:none}
@@ -571,7 +576,7 @@ ul,ol{padding-left:1.2em}
 @media (max-width:640px){
   .stats{grid-template-columns:1fr}
   .stat{padding:14px 8px}
-  .stat+.stat{border-left:0;border-top:1px solid rgba(255,255,255,.22)}
+  .stat+.stat{border-left:0;border-top:1px solid var(--line)}
   .benefits .ico--art{width:32px;height:32px}
   .footer-nav a,.footer-links a{display:inline-block;padding:11px 0}
   .footer-nav ul,.footer-links{gap:0 22px}

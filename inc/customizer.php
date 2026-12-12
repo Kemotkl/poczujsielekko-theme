@@ -69,13 +69,13 @@ function psl_story_defaults() {
 }
 
 /**
- * Domyślne pozycje paska z liczbami: [liczba, opis, gwiazdki].
+ * Domyślne pozycje paska z liczbami: [liczba, opis, gwiazdki, ikonki Google/Instagram/Facebook].
  */
 function psl_stats_defaults() {
 	return array(
-		1 => array( '4,8/5', '+6 000 opinii podopiecznych', true ),
-		2 => array( '+98 488', 'ludzi osiągnęło wymarzoną sylwetkę', false ),
-		3 => array( '4,9/5', 'średnia ocena · +2 723 przepisów', true ),
+		1 => array( '4,8/5', '+ 6 000 opinii podopiecznych', true, true ),
+		2 => array( '+ 98 488', 'ludzi osiągnęło wymarzoną sylwetkę', false ),
+		3 => array( '4,9/5', 'średnia ocena + 2 723 przepisów', true ),
 	);
 }
 
