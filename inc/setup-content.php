@@ -177,8 +177,8 @@ function psl_starter_products() {
 	return array(
 		// Pakiety współpracy.
 		array( 'sku' => 'PSL-COOP-1', 'name' => 'Współpraca 1-miesięczna', 'price' => '299', 'regular' => '340', 'cat' => 'wspolpraca', 'img' => 'ola.webp', 'order' => 1, 'short' => 'Miesięczna współpraca dietetyczna: wywiad żywieniowy, indywidualny 4-tygodniowy jadłospis, stały kontakt, lista zakupów i zamienników, wymiana posiłków co 14 dni, analiza raportów i dostęp do aplikacji.' ),
-		array( 'sku' => 'PSL-COOP-3', 'name' => 'Współpraca 3-miesięczna', 'price' => '687', 'regular' => '810', 'cat' => 'wspolpraca', 'img' => 'ola.webp', 'order' => 2, 'short' => 'Najczęściej wybierana: 3 miesiące współpracy (229 zł/mies). Wszystko z pakietu miesięcznego + autorski e-book i możliwość płatności ratalnej.' ),
-		array( 'sku' => 'PSL-COOP-6', 'name' => 'Współpraca 6-miesięczna', 'price' => '1254', 'regular' => '1554', 'cat' => 'wspolpraca', 'img' => 'ola.webp', 'order' => 3, 'short' => '6 miesięcy współpracy (209 zł/mies). Wszystko z pakietu miesięcznego + autorski e-book i możliwość płatności ratalnej.' ),
+		array( 'sku' => 'PSL-COOP-3', 'name' => 'Współpraca 3-miesięczna', 'price' => '687', 'regular' => '810', 'cat' => 'wspolpraca', 'img' => 'ola.webp', 'order' => 2, 'short' => 'Najczęściej wybierana: 3 miesiące współpracy (229 zł/mies). Wszystko z pakietu miesięcznego + autorski e-book.' ),
+		array( 'sku' => 'PSL-COOP-6', 'name' => 'Współpraca 6-miesięczna', 'price' => '1254', 'regular' => '1554', 'cat' => 'wspolpraca', 'img' => 'ola.webp', 'order' => 3, 'short' => '6 miesięcy współpracy (209 zł/mies). Wszystko z pakietu miesięcznego + autorski e-book.' ),
 		array( 'sku' => 'PSL-KONSULTACJA', 'name' => 'Konsultacja wyników badań i dobór suplementacji', 'price' => '149', 'regular' => '', 'cat' => 'wspolpraca', 'img' => 'ola.webp', 'order' => 4, 'short' => 'Jednorazowy pakiet: omówienie Twoich wyników badań i dobór ewentualnej suplementacji.' ),
 		array( 'sku' => 'PSL-KONTYNUACJA', 'name' => 'Konsultacja wyników badań i dobór suplementacji – kontynuacja', 'price' => '129', 'regular' => '', 'cat' => 'wspolpraca', 'img' => 'ola.webp', 'order' => 5, 'short' => 'Kolejna konsultacja wyników badań i dobór ewentualnej suplementacji – dla osób po pierwszej konsultacji.' ),
 		// E-booki.
@@ -477,7 +477,7 @@ function psl_checkout_terms() {
 	}
 	$content = get_post_field( 'post_content', $id );
 	$text    = sprintf(
-		'Akceptuję <a href="%1$s" target="_blank">Regulamin sklepu</a> i zapoznałam/em się z <a href="%2$s" target="_blank">Polityką prywatności</a>. Wyrażam zgodę na dostarczenie treści cyfrowych przed upływem terminu na odstąpienie od umowy i przyjmuję do wiadomości, że tracę wtedy prawo do odstąpienia.',
+		'Akceptuję <a href="%1$s" target="_blank">Regulamin sklepu</a> i zapoznałam/em się z <a href="%2$s" target="_blank">Polityką prywatności</a>.',
 		esc_url( wp_make_link_relative( get_permalink( (int) get_option( 'woocommerce_terms_page_id' ) ) ) ),
 		esc_url( wp_make_link_relative( get_privacy_policy_url() ) )
 	);
@@ -489,9 +489,9 @@ function psl_checkout_terms() {
 	}
 }
 add_action( 'admin_init', function () {
-	if ( get_option( 'psl_setup_done' ) && ! get_option( 'psl_checkout_terms_v4' ) && current_user_can( 'manage_options' ) ) {
+	if ( get_option( 'psl_setup_done' ) && ! get_option( 'psl_checkout_terms_v5' ) && current_user_can( 'manage_options' ) ) {
 		psl_checkout_terms();
-		update_option( 'psl_checkout_terms_v4', 1 );
+		update_option( 'psl_checkout_terms_v5', 1 );
 	}
 } );
 

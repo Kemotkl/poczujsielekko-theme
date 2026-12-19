@@ -95,7 +95,7 @@ $coop_url = psl_page_url( 'wspolpraca' );
 				<p><?php echo psl_t( 'home_duo1_text' ); ?></p>
 				<a class="btn btn--outline" href="<?php echo esc_url( $coop_url ); ?>">Zobacz współpracę <?php echo psl_line_icon( 'arrow', 14, 2 ); // phpcs:ignore ?></a>
 			</div>
-			<div class="duo-img"><img src="<?php echo psl_img( 'plate.webp' ); ?>" alt="Talerz pełen zdrowych przekąsek" width="900" height="786" loading="lazy"></div>
+			<div class="duo-img"><img src="<?php echo psl_img( 'plate.webp' ); ?>" srcset="<?php echo psl_img( 'plate-640.webp' ); ?> 640w, <?php echo psl_img( 'plate.webp' ); ?> 900w" sizes="(max-width: 960px) 92vw, 460px" alt="Talerz pełen zdrowych przekąsek" width="900" height="786" loading="lazy"></div>
 		</div>
 		<div class="duo-item reveal">
 			<div>

@@ -3,7 +3,7 @@ Theme Name: Poczuj się lekko
 Theme URI: https://poczujsięlekko.pl
 Author: Poczuj się lekko
 Description: Motyw strony dietetyczki Aleksandry Łapanowskiej – Poczuj się lekko. Obsługuje WooCommerce.
-Version: 2.3.8
+Version: 2.4.0
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: psl
@@ -35,7 +35,7 @@ License: GPL-2.0-or-later
   --green:#2E4A2C;
   --green-dark:#24331F;
   --green-soft:#E4EAD9;
-  --orange:#C4560C;
+  --orange:#BD530B;
   --orange-hover:#A94A0A;
   --orange-deco:#D9661A;
   --orange-text:#A84808;
@@ -395,6 +395,7 @@ ul,ol{padding-left:1.2em}
 .footer-links a{text-decoration:none;color:var(--muted)}
 .footer-links a:hover{color:var(--orange-text)}
 .footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:18px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.pay-info{font-size:.85rem}
 .pay-logos{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .pay-logos span{background:#fff;border:1px solid var(--line-2);border-radius:8px;height:34px;padding:0 10px;display:flex;align-items:center}
 .pay-logos img{height:18px;width:auto}
@@ -653,3 +654,15 @@ ul,ol{padding-left:1.2em}
 .contact-social a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.35);color:#fff;transition:background .2s,color .2s}
 .contact-social a:hover{background:#fff;color:var(--green-dark)}
 .contact-social svg,.footer-social svg{width:20px;height:20px;fill:currentColor}
+
+/* v2.4.0 – poprawki po audycie */
+.section-note{max-width:640px;margin:10px auto 0;font-size:.85rem;color:var(--muted)}
+@media (max-width:359px){
+  .header-inner{width:calc(100% - 24px);gap:6px}
+  .brand{gap:6px}
+  .brand img{width:40px}
+  .brand-text b{font-size:1.2rem}
+  .header-actions{gap:4px}
+  .header-actions .icon-btn{width:38px;height:38px}
+  .header-actions .account-link{display:none}
+}

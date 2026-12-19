@@ -9,7 +9,7 @@ $io     = function_exists( 'psl_product' ) ? psl_product( 'PSL-EBOOK-IO' ) : nul
 $url    = $talerz ? $talerz->get_permalink() : psl_shop_url();
 ?>
 <div class="ebook-banner reveal">
-	<a class="ebook-cover" href="<?php echo esc_url( $url ); ?>" tabindex="-1" aria-hidden="true"><img src="<?php echo psl_img( 'ebook-talerz.webp' ); ?>" alt="" width="640" height="897" loading="lazy"></a>
+	<a class="ebook-cover" href="<?php echo esc_url( $url ); ?>" tabindex="-1" aria-hidden="true"><img src="<?php echo psl_img( 'ebook-talerz.webp' ); ?>" alt="Okładka e-booka „Talerz bez zgadywania”" width="640" height="897" loading="lazy"></a>
 	<div class="ebook-text">
 		<span class="eyebrow">Nowy e-book</span>
 		<h2>Talerz bez zgadywania</h2>

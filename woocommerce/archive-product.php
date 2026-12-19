@@ -49,7 +49,7 @@ $ebooks = wc_get_products( array( 'category' => array( 'ebooki-dietetyczne' ), '
 get_template_part( 'template-parts/page-hero', null, array(
 	'eyebrow' => 'Sklep',
 	'title'   => 'E-booki i gotowe jadłospisy',
-	'lead'    => 'Sprawdzone materiały, które pomogą Ci jeść zdrowo, smacznie i bez zgadywania. Pliki otrzymasz od razu po opłaceniu zamówienia.',
+	'lead'    => 'Sprawdzone materiały, które pomogą Ci jeść zdrowo, smacznie i bez zgadywania. Pliki PDF dostaniesz w e-mailu i w Moim koncie po zaksięgowaniu wpłaty.',
 ) );
 ?>
 <div class="container"><?php woocommerce_output_all_notices(); ?></div>
