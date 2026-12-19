@@ -18,6 +18,8 @@ function psl_customize_register( $wp_customize ) {
 	$fields = array(
 		'psl_email'     => array( 'E-mail kontaktowy (nagłówek, stopka, formularz)', 'sanitize_email' ),
 		'psl_phone'     => array( 'Telefon', 'sanitize_text_field' ),
+		'psl_address'   => array( 'Adres do korespondencji (regulamin, polityka prywatności, stopka)', 'sanitize_text_field' ),
+		'psl_nip'       => array( 'NIP (jeśli jest działalność gospodarcza)', 'sanitize_text_field' ),
 		'psl_facebook'  => array( 'Facebook – adres URL', 'esc_url_raw' ),
 		'psl_instagram' => array( 'Instagram – adres URL', 'esc_url_raw' ),
 		'psl_tiktok'    => array( 'TikTok – adres URL', 'esc_url_raw' ),

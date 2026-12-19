@@ -87,7 +87,7 @@ function psl_contact_form( $variant = 'dark' ) {
 
 		<label class="psl-consent">
 			<input type="checkbox" name="psl_consent" value="1" required>
-			<span>Wyrażam zgodę na przetwarzanie moich danych osobowych podanych w formularzu przez podmiot gospodarczy w celu przesyłania wiadomości i otrzymywania odpowiedzi na wiadomości.<?php if ( $privacy ) : ?> Szczegóły w <a href="<?php echo esc_url( $privacy ); ?>">polityce prywatności</a>.<?php endif; ?></span>
+			<span>Wyrażam zgodę na przetwarzanie moich danych podanych w formularzu przez Aleksandrę Łapanowską (Poczuj się lekko) w celu odpowiedzi na moją wiadomość.<?php if ( $privacy ) : ?> Szczegóły w <a href="<?php echo esc_url( $privacy ); ?>">polityce prywatności</a>.<?php endif; ?></span>
 		</label>
 
 		<button type="submit" class="btn btn-submit">Wyślij zapytanie</button>
@@ -123,7 +123,7 @@ function psl_handle_contact() {
 	}
 	// Honeypot + minimum fill time (3 s).
 	$ts = isset( $_POST['psl_ts'] ) ? (int) $_POST['psl_ts'] : 0;
-	if ( ! empty( $_POST['psl_website'] ) || ( $ts && time() - $ts < 3 ) ) {
+	if ( ! empty( $_POST['psl_website'] ) || ! $ts || time() - $ts < 3 ) {
 		$go( 'ok' ); // pretend success for bots.
 	}
 

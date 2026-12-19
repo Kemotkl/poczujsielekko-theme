@@ -14,6 +14,9 @@ if ( ! $psl_opinions ) {
 		<div class="section-head">
 			<span class="eyebrow eyebrow--rule">Opinie</span>
 			<h2><?php echo psl_t( 'opinions_title' ); ?></h2>
+			<?php if ( '' !== trim( psl_t_raw( 'opinions_note' ) ) ) : ?>
+				<p class="section-note"><?php echo psl_t( 'opinions_note' ); ?></p>
+			<?php endif; ?>
 		</div>
 		<div class="testimonials">
 			<?php

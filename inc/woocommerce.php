@@ -59,7 +59,8 @@ function psl_is_ebook( $product ) {
 add_action( 'woocommerce_single_product_summary', function () {
 	global $product;
 	if ( psl_is_ebook( $product ) ) {
-		echo '<p class="ebook-format"><span class="ebook-badge ebook-badge--inline">E-book · PDF</span> Jadłospis w formie e-booka (plik PDF do pobrania) – otrzymasz go po opłaceniu zamówienia. To nie jest książka papierowa.</p>';
+		$what = has_term( 'gotowe-diety', 'product_cat', $product->get_id() ) ? 'Jadłospis w formie e-booka' : 'E-book';
+		echo '<p class="ebook-format"><span class="ebook-badge ebook-badge--inline">E-book · PDF</span> ' . esc_html( $what ) . ' (plik PDF do pobrania) – dostaniesz go po zaksięgowaniu wpłaty. To nie jest książka papierowa.</p>';
 	}
 }, 15 );
 
@@ -76,7 +77,7 @@ function psl_product_tile( $product ) {
 	<article class="product-tile reveal">
 		<a class="thumb" href="<?php echo esc_url( $product->get_permalink() ); ?>" tabindex="-1" aria-hidden="true"><?php echo $img; // phpcs:ignore ?><?php if ( $is_ebook ) : ?><span class="ebook-badge">E-book · PDF</span><?php endif; ?></a>
 		<h3><a href="<?php echo esc_url( $product->get_permalink() ); ?>"><?php echo esc_html( $product->get_name() ); ?></a></h3>
-		<?php if ( $is_ebook ) : ?><p class="tile-format">Jadłospis w formie e-booka do pobrania</p><?php endif; ?>
+		<?php if ( $is_ebook ) : ?><p class="tile-format"><?php echo has_term( 'gotowe-diety', 'product_cat', $product->get_id() ) ? 'Jadłospis w formie e-booka do pobrania' : 'E-book PDF do pobrania'; ?></p><?php endif; ?>
 		<div class="tile-foot">
 			<div class="p">
 				<?php echo esc_html( psl_money( $product->get_price() ) ); ?>

@@ -53,14 +53,7 @@ $phone = psl_opt( 'phone' );
 
 		<div class="footer-bottom">
 			<span>Poczuj się lekko © <?php echo esc_html( gmdate( 'Y' ) ); ?> · Wszelkie prawa zastrzeżone</span>
-			<div class="pay-logos" aria-label="Akceptowane metody płatności">
-				<span class="p24">Przelewy<b>24</b></span>
-				<span><img src="<?php echo psl_img( 'pay-applepay.webp' ); ?>" alt="Apple Pay" loading="lazy" width="37" height="24"></span>
-				<span><img src="<?php echo psl_img( 'pay-gpay.webp' ); ?>" alt="Google Pay" loading="lazy" width="45" height="24"></span>
-				<span><img src="<?php echo psl_img( 'pay-blik.webp' ); ?>" alt="BLIK" loading="lazy" width="51" height="24"></span>
-				<span><img src="<?php echo psl_img( 'pay-visa.webp' ); ?>" alt="Visa" loading="lazy" width="61" height="20"></span>
-				<span><img src="<?php echo psl_img( 'pay-mastercard.webp' ); ?>" alt="Mastercard" loading="lazy" width="38" height="24"></span>
-			</div>
+			<span class="pay-info">Płatność: przelew tradycyjny</span>
 		</div>
 	</div>
 </footer>

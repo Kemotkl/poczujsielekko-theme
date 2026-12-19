@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PSL_VERSION', '2.3.8' );
+define( 'PSL_VERSION', '2.4.0' );
 define( 'PSL_DIR', get_template_directory() );
 define( 'PSL_URI', get_template_directory_uri() );
 
@@ -21,6 +21,7 @@ require PSL_DIR . '/inc/setup-content.php';
 require PSL_DIR . '/inc/content-types.php';
 require PSL_DIR . '/inc/site-texts.php';
 require PSL_DIR . '/inc/admin-simple.php';
+require PSL_DIR . '/inc/audit-fixes.php';
 
 /**
  * Theme supports & menus.
@@ -281,6 +282,9 @@ function psl_meta_description() {
 		$desc = 'E-booki i gotowe jadłospisy dietetyczki Aleksandry Łapanowskiej – pliki od razu po opłaceniu zamówienia.';
 	} elseif ( ( function_exists( 'is_product_taxonomy' ) && is_product_taxonomy() ) || is_category() || is_tag() ) {
 		$desc = term_description();
+		if ( '' === trim( wp_strip_all_tags( (string) $desc ) ) ) {
+			$desc = psl_term_meta_description();
+		}
 	} elseif ( is_singular() ) {
 		$map  = array(
 			'wspolpraca' => 'Współpraca z dietetykiem online: pakiety na 1, 3 lub 6 miesięcy albo jednorazowa konsultacja wyników badań i dobór suplementacji za 149 zł.',
@@ -304,7 +308,8 @@ add_action( 'wp_head', function () {
 		return;
 	}
 	$desc  = psl_meta_description();
-	$img   = has_post_thumbnail( get_queried_object_id() ) && is_singular() ? get_the_post_thumbnail_url( get_queried_object_id(), 'large' ) : psl_img( 'ola.webp' );
+	$thumb = has_post_thumbnail( get_queried_object_id() ) && is_singular();
+	$img   = $thumb ? get_the_post_thumbnail_url( get_queried_object_id(), 'large' ) : psl_img( 'og-default.jpg' );
 	$title = wp_get_document_title();
 	$url   = is_singular() ? get_permalink( get_queried_object_id() ) : home_url( add_query_arg( array() ) );
 	echo '<meta name="description" content="' . esc_attr( $desc ) . '">' . "\n";
@@ -315,5 +320,9 @@ add_action( 'wp_head', function () {
 	echo '<meta property="og:description" content="' . esc_attr( $desc ) . '">' . "\n";
 	echo '<meta property="og:url" content="' . esc_url( $url ) . '">' . "\n";
 	echo '<meta property="og:image" content="' . esc_url( $img ) . '">' . "\n";
+	if ( ! $thumb ) {
+		echo '<meta property="og:image:width" content="1200">' . "\n" . '<meta property="og:image:height" content="630">' . "\n";
+		echo '<meta property="og:image:alt" content="Aleksandra Łapanowska – dietetyk, Poczuj się lekko">' . "\n";
+	}
 	echo '<meta name="twitter:card" content="summary_large_image">' . "\n";
 }, 1 );

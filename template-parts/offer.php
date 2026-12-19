@@ -7,9 +7,9 @@
 $base  = psl_t_list( 'coop_pack_base' );
 $extra = psl_t_list( 'coop_pack_extra' );
 $packs = array(
-	array( 'sku' => 'PSL-COOP-1', 'title' => '1 miesiąc', 'month' => 299, 'old' => 340, 'months' => 1, 'featured' => false, 'items' => $base ),
-	array( 'sku' => 'PSL-COOP-3', 'title' => '3 miesiące', 'month' => 229, 'old' => 270, 'months' => 3, 'featured' => true, 'items' => array_merge( $base, $extra ) ),
-	array( 'sku' => 'PSL-COOP-6', 'title' => '6 miesięcy', 'month' => 209, 'old' => 259, 'months' => 6, 'featured' => false, 'items' => array_merge( $base, $extra ) ),
+	array( 'sku' => 'PSL-COOP-1', 'title' => '1 miesiąc', 'month' => 299, 'old' => 0, 'months' => 1, 'featured' => false, 'items' => $base ),
+	array( 'sku' => 'PSL-COOP-3', 'title' => '3 miesiące', 'month' => 229, 'old' => 0, 'months' => 3, 'featured' => true, 'items' => array_merge( $base, $extra ) ),
+	array( 'sku' => 'PSL-COOP-6', 'title' => '6 miesięcy', 'month' => 209, 'old' => 0, 'months' => 6, 'featured' => false, 'items' => array_merge( $base, $extra ) ),
 );
 $show_head = ! isset( $args['head'] ) || $args['head'];
 ?>
