@@ -59,11 +59,12 @@ get_template_part( 'template-parts/page-hero', null, array(
 	<div class="container featured-ebooks">
 		<?php foreach ( $featured as $f ) : list( $p, $img, $badge, $desc ) = $f; ?>
 			<article class="feat-ebook reveal">
-				<a class="feat-ebook__cover" href="<?php echo esc_url( $p->get_permalink() ); ?>" tabindex="-1" aria-hidden="true"><img src="<?php echo psl_img( $img ); ?>" alt="" loading="lazy" width="584" height="838"></a>
+				<?php list( $cover, $cw, $ch ) = psl_product_cover( $p, $img ); ?>
+				<a class="feat-ebook__cover" href="<?php echo esc_url( $p->get_permalink() ); ?>" tabindex="-1" aria-hidden="true"><img src="<?php echo esc_url( $cover ); ?>" alt="" loading="lazy" width="<?php echo (int) $cw; ?>" height="<?php echo (int) $ch; ?>"></a>
 				<div class="feat-ebook__body">
 					<span class="badge"><?php echo esc_html( $badge ); ?></span>
 					<h2><a href="<?php echo esc_url( $p->get_permalink() ); ?>"><?php echo esc_html( preg_replace( '/\s+–\s+e-book$/u', '', $p->get_name() ) ); ?></a></h2>
-					<p><?php echo esc_html( $desc ); ?></p>
+					<p><?php echo esc_html( psl_product_blurb( $p, $desc ) ); ?></p>
 					<div class="big-price"><?php echo esc_html( psl_money( $p->get_price() ) ); ?><?php if ( $p->is_on_sale() ) : ?> <del><?php echo esc_html( psl_money( $p->get_regular_price() ) ); ?></del><?php endif; ?></div>
 					<div class="feat-ebook__actions">
 						<a class="btn add_to_cart_button ajax_add_to_cart" href="<?php echo esc_url( $p->add_to_cart_url() ); ?>" data-quantity="1" data-product_id="<?php echo (int) $p->get_id(); ?>" data-product_sku="<?php echo esc_attr( $p->get_sku() ); ?>" rel="nofollow">Dodaj do koszyka</a>
