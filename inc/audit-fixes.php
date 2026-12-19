@@ -306,6 +306,30 @@ add_action( 'admin_init', function () {
 } );
 
 /**
+ * Opisy pakietów współpracy: bez obietnicy płatności ratalnej (sklep jej nie oferuje).
+ */
+add_action( 'admin_init', function () {
+	if ( get_option( 'psl_audit_fixes_v2' ) || ! current_user_can( 'manage_options' ) || ! function_exists( 'wc_get_products' ) ) {
+		return;
+	}
+	foreach ( wc_get_products( array( 'limit' => -1, 'status' => array( 'publish', 'private', 'draft' ) ) ) as $p ) {
+		$changed = false;
+		foreach ( array( 'description', 'short_description' ) as $f ) {
+			$old = (string) $p->{"get_$f"}( 'edit' );
+			$new = preg_replace( '/\s+i możliwość płatności ratalnej/u', '', $old );
+			if ( is_string( $new ) && $new !== $old ) {
+				$p->{"set_$f"}( $new );
+				$changed = true;
+			}
+		}
+		if ( $changed ) {
+			$p->save();
+		}
+	}
+	update_option( 'psl_audit_fixes_v2', 1 );
+} );
+
+/**
  * Regulamin i polityka prywatności: pełniejsze treści. Nadpisuje strony tylko wtedy,
  * gdy wciąż zawierają szablon z placeholderami (czyli nikt ich jeszcze nie uzupełnił).
  */

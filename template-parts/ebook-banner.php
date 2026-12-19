@@ -9,11 +9,11 @@ $io     = function_exists( 'psl_product' ) ? psl_product( 'PSL-EBOOK-IO' ) : nul
 $url    = $talerz ? $talerz->get_permalink() : psl_shop_url();
 ?>
 <div class="ebook-banner reveal">
-	<a class="ebook-cover" href="<?php echo esc_url( $url ); ?>" tabindex="-1" aria-hidden="true"><img src="<?php echo psl_img( 'ebook-talerz.webp' ); ?>" alt="Okładka e-booka „Talerz bez zgadywania”" width="640" height="897" loading="lazy"></a>
+	<a class="ebook-cover" href="<?php echo esc_url( $url ); ?>" tabindex="-1" aria-hidden="true"><?php list( $cover, $cw, $ch ) = function_exists( 'psl_product_cover' ) ? psl_product_cover( $talerz, 'ebook-talerz.webp', 640, 897 ) : array( PSL_URI . '/assets/img/ebook-talerz.webp', 640, 897 ); ?><img src="<?php echo esc_url( $cover ); ?>" alt="Okładka e-booka „Talerz bez zgadywania”" width="<?php echo (int) $cw; ?>" height="<?php echo (int) $ch; ?>" loading="lazy"></a>
 	<div class="ebook-text">
 		<span class="eyebrow">Nowy e-book</span>
 		<h2>Talerz bez zgadywania</h2>
-		<p>Prosty poradnik komponowania zbilansowanych posiłków – zwłaszcza dla osób z insulinoopornością. Wiesz, co wybrać. Wiesz, ile nałożyć.</p>
+		<p><?php echo esc_html( function_exists( 'psl_product_blurb' ) ? psl_product_blurb( $talerz, 'Prosty poradnik komponowania zbilansowanych posiłków – zwłaszcza dla osób z insulinoopornością. Wiesz, co wybrać. Wiesz, ile nałożyć.' ) : 'Prosty poradnik komponowania zbilansowanych posiłków – zwłaszcza dla osób z insulinoopornością. Wiesz, co wybrać. Wiesz, ile nałożyć.' ); ?></p>
 		<div class="ebook-buy">
 			<a class="btn" href="<?php echo esc_url( $url ); ?>">Sprawdź <?php echo psl_line_icon( 'arrow', 16, 2 ); // phpcs:ignore ?></a>
 			<?php if ( $talerz ) : ?>

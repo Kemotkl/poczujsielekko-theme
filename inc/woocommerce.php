@@ -23,6 +23,28 @@ function psl_product( $sku ) {
 }
 
 /**
+ * Okładka produktu: zdjęcie ustawione w panelu (Produkty → Zdjęcie produktu),
+ * a gdy go brak – plik z motywu. Zwraca [url, szerokość, wysokość].
+ */
+function psl_product_cover( $p, $fallback, $w = 584, $h = 838 ) {
+	if ( $p && $p->get_image_id() ) {
+		$src = wp_get_attachment_image_src( $p->get_image_id(), 'large' );
+		if ( $src ) {
+			return array( $src[0], (int) $src[1], (int) $src[2] );
+		}
+	}
+	return array( PSL_URI . '/assets/img/' . $fallback, $w, $h );
+}
+
+/**
+ * Krótki opis produktu z panelu (bez HTML), a gdy pusty – tekst zapasowy.
+ */
+function psl_product_blurb( $p, $fallback ) {
+	$t = $p ? trim( wp_strip_all_tags( $p->get_short_description() ) ) : '';
+	return '' !== $t ? $t : $fallback;
+}
+
+/**
  * Add-to-cart URL for a SKU; $checkout = go straight to checkout.
  */
 function psl_buy_url( $sku, $checkout = false ) {
