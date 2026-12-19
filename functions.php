@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PSL_VERSION', '2.4.0' );
+define( 'PSL_VERSION', '2.4.1' );
 define( 'PSL_DIR', get_template_directory() );
 define( 'PSL_URI', get_template_directory_uri() );
 
@@ -291,6 +291,8 @@ function psl_meta_description() {
 			'o-mnie'     => 'Poznaj Aleksandrę Łapanowską – dietetyczkę, która pomaga zmienić nawyki bez głodówek i diet cud.',
 			'kontakt'    => 'Masz pytania o współpracę lub e-booki? Napisz – chętnie pomogę.',
 			'blog'       => 'Blog dietetyczny: proste przepisy, praktyczne porady i inspiracje do zdrowego życia.',
+			'polityka-prywatnosci' => 'Polityka prywatności Poczuj się lekko: kto przetwarza Twoje dane, w jakim celu, jak długo i jakie masz prawa.',
+			'regulamin'  => 'Regulamin sklepu Poczuj się lekko: zamówienia e-booków i współpracy dietetycznej online, płatności, odstąpienie od umowy i reklamacje.',
 		);
 		$slug = get_post_field( 'post_name', get_queried_object_id() );
 		$desc = isset( $map[ $slug ] ) ? $map[ $slug ] : get_the_excerpt( get_queried_object_id() );
