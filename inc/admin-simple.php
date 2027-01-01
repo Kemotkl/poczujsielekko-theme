@@ -122,8 +122,10 @@ add_action( 'admin_menu', function () {
 	}
 	if ( isset( $submenu['woocommerce'] ) ) {
 		$orders_slug = 'admin.php?page=wc-orders' === str_replace( admin_url(), '', psl_orders_url() ) ? 'wc-orders' : 'edit.php?post_type=shop_order';
+		// Otwarta właśnie strona musi zostać w menu, inaczej WordPress zwraca 404 (np. ustawienia płatności, powrót ze Stripe).
+		$current = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
 		foreach ( $submenu['woocommerce'] as $k => $sub ) {
-			if ( ! in_array( $sub[2], array( 'wc-orders', 'edit.php?post_type=shop_order', $orders_slug ), true ) ) {
+			if ( ! in_array( $sub[2], array( 'wc-orders', 'edit.php?post_type=shop_order', $orders_slug, $current ), true ) ) {
 				unset( $submenu['woocommerce'][ $k ] );
 			}
 		}
@@ -205,6 +207,10 @@ function psl_dashboard_todo() {
 		$bacs = get_option( 'woocommerce_bacs_settings' );
 		if ( isset( $bacs['enabled'] ) && 'yes' === $bacs['enabled'] && ! array_filter( (array) get_option( 'woocommerce_bacs_accounts' ) ) ) {
 			$out[] = array( 'Brak numeru konta: klientka po zamówieniu nie wie, gdzie zrobić przelew.', admin_url( 'admin.php?page=wc-settings&tab=checkout&section=bacs' ), 'Wpisz numer konta' );
+		}
+		$stripe = (array) get_option( 'woocommerce_stripe_settings', array() );
+		if ( class_exists( 'WC_Stripe' ) && empty( $stripe['secret_key'] ) ) {
+			$out[] = array( 'BLIK i karty jeszcze nie działają: konto Stripe nie jest połączone ze sklepem.', admin_url( 'admin.php?page=wc-settings&tab=checkout&section=stripe' ), 'Połącz Stripe' );
 		}
 		foreach ( wc_get_products( array( 'limit' => 40, 'status' => 'publish', 'category' => array( 'ebooki-dietetyczne', 'gotowe-diety' ) ) ) as $p ) {
 			if ( ! psl_has_file( $p ) ) {
