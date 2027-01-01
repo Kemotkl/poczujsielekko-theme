@@ -60,7 +60,7 @@ get_template_part( 'template-parts/page-hero', null, array(
 		<?php foreach ( $featured as $f ) : list( $p, $img, $badge, $desc ) = $f; ?>
 			<article class="feat-ebook reveal">
 				<?php list( $cover, $cw, $ch ) = psl_product_cover( $p, $img ); ?>
-				<a class="feat-ebook__cover" href="<?php echo esc_url( $p->get_permalink() ); ?>" tabindex="-1" aria-hidden="true"><img src="<?php echo esc_url( $cover ); ?>" alt="" loading="lazy" width="<?php echo (int) $cw; ?>" height="<?php echo (int) $ch; ?>"></a>
+				<a class="feat-ebook__cover<?php echo psl_cover_is_mockup( $cw, $ch ) ? ' feat-ebook__cover--mockup' : ''; ?>" href="<?php echo esc_url( $p->get_permalink() ); ?>" tabindex="-1" aria-hidden="true"><img src="<?php echo esc_url( $cover ); ?>" alt="" loading="lazy" width="<?php echo (int) $cw; ?>" height="<?php echo (int) $ch; ?>"></a>
 				<div class="feat-ebook__body">
 					<span class="badge"><?php echo esc_html( $badge ); ?></span>
 					<h2><a href="<?php echo esc_url( $p->get_permalink() ); ?>"><?php echo esc_html( psl_product_short_name( $p ) ); ?></a></h2>
