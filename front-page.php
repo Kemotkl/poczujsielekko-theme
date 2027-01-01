@@ -87,39 +87,28 @@ $coop_url = psl_page_url( 'wspolpraca' );
 </section>
 
 <section class="section section--tight-top">
-	<div class="container duo">
-		<div class="duo-item reveal">
-			<div>
-				<span class="eyebrow">Współpraca</span>
-				<h2><?php echo psl_t( 'home_duo1_title' ); ?></h2>
-				<p><?php echo psl_t( 'home_duo1_text' ); ?></p>
-				<a class="btn btn--outline" href="<?php echo esc_url( $coop_url ); ?>">Zobacz współpracę <?php echo psl_line_icon( 'arrow', 14, 2 ); // phpcs:ignore ?></a>
-			</div>
-			<div class="duo-img"><img src="<?php echo psl_img( 'plate.webp' ); ?>" srcset="<?php echo psl_img( 'plate-640.webp' ); ?> 640w, <?php echo psl_img( 'plate.webp' ); ?> 900w" sizes="(max-width: 960px) 92vw, 460px" alt="Talerz pełen zdrowych przekąsek" width="900" height="786" loading="lazy"></div>
+	<div class="container split split--plan">
+		<div class="split-text reveal">
+			<span class="eyebrow">Współpraca</span>
+			<h2><?php echo psl_t( 'home_duo1_title' ); ?></h2>
+			<p><?php echo psl_t( 'home_duo1_text' ); ?></p>
+			<a class="btn btn--outline" href="<?php echo esc_url( $coop_url ); ?>">Zobacz współpracę <?php echo psl_line_icon( 'arrow', 14, 2 ); // phpcs:ignore ?></a>
 		</div>
-		<div class="duo-item reveal">
-			<div>
-				<span class="eyebrow">Metamorfozy</span>
-				<h2><?php echo psl_t( 'home_duo2_title' ); ?></h2>
-				<p><?php echo psl_t( 'home_duo2_text' ); ?></p>
-				<a class="btn btn--outline" href="<?php echo esc_url( $coop_url ); ?>#metamorfozy">Zobacz metamorfozy <?php echo psl_line_icon( 'arrow', 14, 2 ); // phpcs:ignore ?></a>
-			</div>
-			<?php
-			$psl_m  = psl_metamorphoses();
-			$psl_m  = $psl_m ? $psl_m[ min( 1, count( $psl_m ) - 1 ) ] : array( 'name' => 'Adrianna', 'before' => 'meta-2-before.webp', 'after' => 'meta-2-after.webp' );
-			$psl_mb = isset( $psl_m['before_url'] ) ? $psl_m['before_url'] : psl_img( $psl_m['before'] );
-			$psl_ma = isset( $psl_m['after_url'] ) ? $psl_m['after_url'] : psl_img( $psl_m['after'] );
-			?>
-			<div class="ba-pair">
-				<img src="<?php echo esc_url( $psl_mb ); ?>" alt="<?php echo esc_attr( $psl_m['name'] ); ?> – przed" width="640" height="562" loading="lazy">
-				<img src="<?php echo esc_url( $psl_ma ); ?>" alt="<?php echo esc_attr( $psl_m['name'] ); ?> – po" width="640" height="562" loading="lazy">
-				<span class="ba-arrow" aria-hidden="true"><?php echo psl_line_icon( 'arrow', 16, 2 ); // phpcs:ignore ?></span>
-			</div>
+		<div class="split-media reveal">
+			<img src="<?php echo psl_t_img( 'home_duo1_img', 'wspolpraca-plan.webp' ); ?>" alt="Współpraca w telefonie: jadłospis na dziś, rozmowa z dietetyczką, lista zakupów i wykres postępów" width="1200" height="900" loading="lazy">
 		</div>
 	</div>
 </section>
 
-<section class="section section--tight-top">
+<?php
+get_template_part( 'template-parts/metamorphoses', null, array(
+	'limit' => 3,
+	'title' => psl_t( 'home_duo2_title' ),
+	'lead'  => psl_t( 'home_duo2_text' ),
+) );
+?>
+
+<section class="section">
 	<div class="container">
 		<?php get_template_part( 'template-parts/ebook-banner' ); ?>
 	</div>

@@ -83,7 +83,7 @@ add_action( 'init', function () {
  * Plain editor (no block editor) for these short items.
  */
 add_filter( 'use_block_editor_for_post_type', function ( $use, $type ) {
-	return in_array( $type, array( 'psl_opinion', 'psl_meta', 'psl_faq' ), true ) ? false : $use;
+	return in_array( $type, array( 'psl_opinion', 'psl_meta', 'psl_faq', 'psl_cert' ), true ) ? false : $use;
 }, 10, 2 );
 
 /**
@@ -93,6 +93,7 @@ add_filter( 'enter_title_here', function ( $text, $post ) {
 	$map = array(
 		'psl_opinion' => 'Imię i opis, np. Anna, Menedżer marketingu, 35',
 		'psl_meta'    => 'Imię, np. Angelika',
+		'psl_cert'    => 'Nazwa certyfikatu, np. Dietetyka kliniczna – kurs',
 		'psl_faq'     => 'Pytanie, np. Masz ciągłą ochotę na słodycze?',
 	);
 	return isset( $map[ $post->post_type ] ) ? $map[ $post->post_type ] : $text;
@@ -117,15 +118,27 @@ add_action( 'edit_form_after_title', function ( $post ) {
  */
 function psl_meta_fields() {
 	return array(
-		'effect' => array( 'Opis efektu', 'np. Redukcja masy ciała po ciąży' ),
-		'time'   => array( 'Czas współpracy', 'np. 5 miesięcy' ),
-		'kg'     => array( 'Wynik (kg)', 'np. -15 kg' ),
+		'kg'   => array( 'Wynik w kg (zielone kółko)', 'np. -15 kg' ),
+		'cm'   => array( 'Wynik w cm (pomarańczowe kółko)', 'np. -75 cm – puste = strzałka' ),
+		'time' => array( 'Czas metamorfozy', 'np. 8 mies.' ),
+		'gen'  => array( 'Imię w nagłówku historii (kogo?)', 'np. Weroniki → „Poznaj historię Weroniki”' ),
 	);
 }
 
 add_action( 'add_meta_boxes', function () {
 	add_meta_box( 'psl_meta_box', 'Zdjęcia i opis', 'psl_meta_box_html', 'psl_meta', 'normal', 'high' );
 } );
+
+/**
+ * Dłuższe teksty: krótki opis na karcie i historia na podstronie Metamorfozy.
+ */
+function psl_meta_textareas() {
+	return array(
+		'effect' => array( 'Krótki opis na karcie', 'np. Po ciąży znów jest wysportowana i lżejsza o 15 kg.', 3 ),
+		'story1' => array( 'Historia – obok zdjęcia „przed”', 'Skąd startowała ta osoba? Z czym przyszła? Nowa linia = nowy akapit.', 7 ),
+		'story2' => array( 'Historia – obok zdjęcia „po”', 'Jak przebiegała współpraca i co udało się osiągnąć?', 7 ),
+	);
+}
 
 function psl_meta_box_html( $post ) {
 	wp_nonce_field( 'psl_meta_save', 'psl_meta_nonce' );
@@ -146,7 +159,16 @@ function psl_meta_box_html( $post ) {
 		$v = get_post_meta( $post->ID, '_psl_' . $k, true );
 		echo '<tr><th><label for="psl_' . esc_attr( $k ) . '">' . esc_html( $f[0] ) . '</label></th><td><input class="regular-text" type="text" id="psl_' . esc_attr( $k ) . '" name="psl_' . esc_attr( $k ) . '" value="' . esc_attr( $v ) . '" placeholder="' . esc_attr( $f[1] ) . '"></td></tr>';
 	}
-	echo '</table>';
+	foreach ( array(
+		'time_on' => array( 'Pokaż czas metamorfozy na stronie', '0' !== get_post_meta( $post->ID, '_psl_time_on', true ) ),
+		'ongoing' => array( 'Współpraca nadal trwa (zamiast „Po” pokaże się „W trakcie współpracy”)', '1' === get_post_meta( $post->ID, '_psl_ongoing', true ) ),
+	) as $k => $f ) {
+		echo '<tr><th></th><td><label><input type="checkbox" name="psl_' . esc_attr( $k ) . '" value="1"' . checked( true, $f[1], false ) . '> ' . esc_html( $f[0] ) . '</label></td></tr>';
+	}
+	foreach ( psl_meta_textareas() as $k => $f ) {
+		echo '<tr><th><label for="psl_' . esc_attr( $k ) . '">' . esc_html( $f[0] ) . '</label></th><td><textarea class="large-text" rows="' . (int) $f[2] . '" id="psl_' . esc_attr( $k ) . '" name="psl_' . esc_attr( $k ) . '" placeholder="' . esc_attr( $f[1] ) . '">' . esc_textarea( get_post_meta( $post->ID, '_psl_' . $k, true ) ) . '</textarea></td></tr>';
+	}
+	echo '</table><p class="description">Link „Poznaj moją historię” pojawi się na karcie, gdy wpiszesz historię.</p>';
 }
 
 add_action( 'save_post_psl_meta', function ( $post_id ) {
@@ -168,6 +190,14 @@ add_action( 'save_post_psl_meta', function ( $post_id ) {
 		if ( isset( $_POST[ 'psl_' . $k ] ) ) {
 			update_post_meta( $post_id, '_psl_' . $k, sanitize_text_field( wp_unslash( $_POST[ 'psl_' . $k ] ) ) );
 		}
+	}
+	foreach ( array_keys( psl_meta_textareas() ) as $k ) {
+		if ( isset( $_POST[ 'psl_' . $k ] ) ) {
+			update_post_meta( $post_id, '_psl_' . $k, sanitize_textarea_field( wp_unslash( $_POST[ 'psl_' . $k ] ) ) );
+		}
+	}
+	foreach ( array( 'time_on', 'ongoing' ) as $k ) {
+		update_post_meta( $post_id, '_psl_' . $k, empty( $_POST[ 'psl_' . $k ] ) ? '0' : '1' );
 	}
 } );
 
@@ -220,7 +250,7 @@ foreach ( array( 'psl_opinion', 'psl_faq' ) as $psl_type ) {
  * Admin lists sorted by order.
  */
 add_action( 'pre_get_posts', function ( $q ) {
-	if ( is_admin() && $q->is_main_query() && in_array( $q->get( 'post_type' ), array( 'psl_opinion', 'psl_meta', 'psl_faq' ), true ) && ! $q->get( 'orderby' ) ) {
+	if ( is_admin() && $q->is_main_query() && in_array( $q->get( 'post_type' ), array( 'psl_opinion', 'psl_meta', 'psl_faq', 'psl_cert' ), true ) && ! $q->get( 'orderby' ) ) {
 		$q->set( 'orderby', array( 'menu_order' => 'ASC', 'date' => 'ASC' ) );
 	}
 } );

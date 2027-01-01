@@ -3,7 +3,7 @@ Theme Name: Poczuj się lekko
 Theme URI: https://poczujsięlekko.pl
 Author: Poczuj się lekko
 Description: Motyw strony dietetyczki Aleksandry Łapanowskiej – Poczuj się lekko. Obsługuje WooCommerce.
-Version: 2.4.2
+Version: 2.5.0
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: psl
@@ -666,3 +666,81 @@ ul,ol{padding-left:1.2em}
   .header-actions .icon-btn{width:38px;height:38px}
   .header-actions .account-link{display:none}
 }
+
+/* 2.5 – uwagi Oli z 30.12.2026 */
+.ebook-banner{min-height:330px}
+.ebook-cover{align-self:center;height:292px}
+.ebook-cover img,.ebook-banner:hover .ebook-cover img{left:50%;top:0;bottom:auto;width:auto;height:100%;max-width:none;border-radius:0;box-shadow:none;filter:drop-shadow(0 14px 18px rgba(0,0,0,.35));transform:translateX(-50%)}
+.ebook-banner:hover .ebook-cover img{transform:translateX(-50%) translateY(-5px)}
+.split--plan .split-media{aspect-ratio:4/3}
+.split--plan{grid-template-columns:1fr 1.15fr}
+
+.meta-card{display:flex;flex-direction:column}
+.meta-card .ba-pair img{border-radius:16px}
+.ba-label--ongoing{right:10px;text-align:center;line-height:1.25;padding:5px 8px;border-radius:12px;background:var(--orange);color:#fff;letter-spacing:.05em}
+.ba-cm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:#F59A1B;color:#241A08;display:grid;place-items:center;text-align:center;font-weight:600;font-size:1.02rem;line-height:1.05;white-space:nowrap;box-shadow:0 6px 16px rgba(60,40,10,.22)}
+.meta-body{display:flex;flex-direction:column;flex:1;padding:18px 6px 6px}
+.meta-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.meta-head h3{font-size:1.6rem;margin:0 0 4px}
+.meta-time{margin:0;color:var(--muted);font-size:.95rem}
+.meta-time b{font-weight:600}
+.meta-kg{flex:none;width:72px;height:72px;margin-top:-4px;border-radius:50%;background:var(--green-dark);color:#fff;display:grid;place-items:center;font-weight:600;font-size:1.05rem;white-space:nowrap}
+.meta-desc{margin:14px 0 0;line-height:1.55}
+.meta-more{margin-top:auto;padding-top:16px;align-self:flex-end}
+.meta-grid--1{grid-template-columns:minmax(0,420px);justify-content:center}
+.meta-grid--2{grid-template-columns:repeat(2,minmax(0,420px));justify-content:center}
+
+.stories{display:grid;gap:clamp(64px,8vw,104px);max-width:1040px}
+.story-wrap{scroll-margin-top:calc(var(--header-h) + 24px)}
+.story{max-width:1040px;margin:0 auto}
+.story-title{font-family:var(--script);font-weight:600;font-size:clamp(2.3rem,5vw,3.4rem);line-height:1.1;text-align:center;width:fit-content;max-width:100%;margin:0 auto 36px;padding:0 22px 8px;border-bottom:2px solid var(--green)}
+.story-row{display:grid;grid-template-columns:260px 1fr;gap:clamp(24px,4vw,48px);align-items:center}
+.story-row+.story-row{margin-top:36px}
+.story-row--rev{grid-template-columns:1fr 260px}
+.story-row--rev .story-photo{order:2}
+.story-row--single{grid-template-columns:minmax(0,1fr);justify-items:center}
+.story-row--single .story-photo{width:260px}
+.story-photo{position:relative;margin:0}
+.story-photo img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center 20%;border-radius:22px;border:4px solid var(--green);box-shadow:var(--shadow-lg)}
+.story--orange .story-title{border-color:var(--orange-deco)}
+.story--orange .story-photo img{border-color:#F59A1B}
+.story-photo .ba-label{left:16px;top:16px;max-width:calc(100% - 32px);line-height:1.3}
+.story-text{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,3.2vw,38px);box-shadow:var(--shadow);overflow-wrap:anywhere}
+.story-text p:last-child{margin-bottom:0}
+.story-facts{list-style:none;padding:0;margin:30px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.story-facts li{background:var(--green-soft);color:var(--green-dark);font-weight:600;font-size:.95rem;padding:7px 18px;border-radius:999px}
+.story-cta{margin:40px 0 0}
+
+.certs{align-items:flex-start}
+.cert--doc{width:190px;height:auto;flex-direction:column;gap:10px;padding:14px;text-decoration:none;text-align:center;transition:transform .3s ease,box-shadow .3s ease}
+.cert--doc:hover{box-shadow:var(--shadow-lg)}
+.cert-img{display:grid;place-items:center;height:190px;width:100%}
+.cert--doc img{max-height:190px;max-width:100%;border-radius:8px}
+.cert-name{font-size:.92rem;font-weight:500;line-height:1.3;color:var(--green-dark)}
+
+.offer-badge--green{background:var(--green)}
+.offer-option small{display:block;font-size:.85rem;color:var(--muted);line-height:1.35}
+@media (max-width:1100px){.meta-grid--3{grid-template-columns:repeat(2,minmax(0,1fr))}.split--plan{grid-template-columns:1fr 1fr}}
+@media (max-width:960px){.split--plan{grid-template-columns:1fr}.offer-grid{row-gap:34px}}
+@media (max-width:640px){
+  .ebook-banner{margin-top:0;padding-top:30px}
+  .ebook-cover{height:250px;width:100%}
+  .meta-grid{grid-template-columns:minmax(0,1fr)}
+  .story-row,.story-row--rev{grid-template-columns:minmax(0,1fr);justify-items:center;gap:20px}
+  .story-row--rev .story-photo{order:0}
+  .story-photo{width:min(260px,80%)}
+  .story-text{width:100%}
+}
+/* Menu z 7 pozycjami w jednej linii */
+.main-nav a{white-space:nowrap}
+@media (min-width:961px){
+  .header-inner{gap:16px}
+  .main-nav ul{flex-wrap:nowrap;gap:0}
+  .main-nav a{padding:8px 8px;font-size:.92rem}
+  .main-nav ul a::after{left:8px;right:8px}
+  .header-cta .ico{display:none}
+  .header-cta{padding-inline:18px;white-space:nowrap}
+  .header-actions{flex:none}
+}
+@media (min-width:961px) and (max-width:1320px){.brand-text small{letter-spacing:.08em}}
+@media (min-width:961px) and (max-width:1060px){.brand-text small{display:none}}

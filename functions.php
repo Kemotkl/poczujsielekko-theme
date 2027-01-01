@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PSL_VERSION', '2.4.2' );
+define( 'PSL_VERSION', '2.5.0' );
 define( 'PSL_DIR', get_template_directory() );
 define( 'PSL_URI', get_template_directory_uri() );
 
@@ -22,6 +22,7 @@ require PSL_DIR . '/inc/content-types.php';
 require PSL_DIR . '/inc/site-texts.php';
 require PSL_DIR . '/inc/admin-simple.php';
 require PSL_DIR . '/inc/audit-fixes.php';
+require PSL_DIR . '/inc/feedback-2026-12.php';
 
 /**
  * Theme supports & menus.
@@ -103,6 +104,7 @@ function psl_primary_fallback() {
 	$items = array(
 		home_url( '/' )              => 'Strona Główna',
 		psl_page_url( 'wspolpraca' ) => 'Współpraca',
+		psl_page_url( 'metamorfozy' ) => 'Metamorfozy',
 		psl_page_url( 'o-mnie' )     => 'O Mnie',
 		psl_page_url( 'blog' )       => 'Blog',
 		psl_shop_url()               => 'Sklep',
@@ -225,7 +227,23 @@ function psl_lists_ready() {
 
 function psl_metamorphoses() {
 	if ( ! psl_lists_ready() ) {
-		return psl_default_metamorphoses();
+		return array_map( function ( $m ) {
+			return array(
+				'name'       => $m['name'],
+				'gen'        => '',
+				'anchor'     => 'historia-' . sanitize_title( $m['name'] ),
+				'effect'     => $m['effect'],
+				'time'       => $m['time'],
+				'time_on'    => true,
+				'kg'         => $m['kg'],
+				'cm'         => '',
+				'ongoing'    => false,
+				'story1'     => '',
+				'story2'     => '',
+				'before_url' => psl_img( $m['before'] ),
+				'after_url'  => psl_img( $m['after'] ),
+			);
+		}, psl_default_metamorphoses() );
 	}
 	$out = array();
 	foreach ( psl_items( 'psl_meta' ) as $p ) {
@@ -236,7 +254,14 @@ function psl_metamorphoses() {
 		}
 		$out[] = array(
 			'name'       => get_the_title( $p ),
+			'gen'        => trim( (string) get_post_meta( $p->ID, '_psl_gen', true ) ),
+			'anchor'     => 'historia-' . $p->ID,
 			'effect'     => (string) get_post_meta( $p->ID, '_psl_effect', true ),
+			'time_on'    => '0' !== get_post_meta( $p->ID, '_psl_time_on', true ),
+			'cm'         => (string) get_post_meta( $p->ID, '_psl_cm', true ),
+			'ongoing'    => '1' === get_post_meta( $p->ID, '_psl_ongoing', true ),
+			'story1'     => trim( (string) get_post_meta( $p->ID, '_psl_story1', true ) ),
+			'story2'     => trim( (string) get_post_meta( $p->ID, '_psl_story2', true ) ),
 			'time'       => (string) get_post_meta( $p->ID, '_psl_time', true ),
 			'kg'         => (string) get_post_meta( $p->ID, '_psl_kg', true ),
 			'before_url' => wp_get_attachment_image_url( $b, 'medium_large' ),
@@ -289,6 +314,7 @@ function psl_meta_description() {
 		$map  = array(
 			'wspolpraca' => 'Współpraca z dietetykiem online: pakiety na 1, 3 lub 6 miesięcy albo jednorazowa konsultacja wyników badań i dobór suplementacji za 149 zł.',
 			'o-mnie'     => 'Poznaj Aleksandrę Łapanowską – dietetyczkę, która pomaga zmienić nawyki bez głodówek i diet cud.',
+			'metamorfozy' => 'Metamorfozy podopiecznych dietetyczki Aleksandry Łapanowskiej: prawdziwe historie, droga do zmiany i efekty współpracy.',
 			'kontakt'    => 'Masz pytania o współpracę lub e-booki? Napisz – chętnie pomogę.',
 			'blog'       => 'Blog dietetyczny: proste przepisy, praktyczne porady i inspiracje do zdrowego życia.',
 			'polityka-prywatnosci' => 'Polityka prywatności Poczuj się lekko: kto przetwarza Twoje dane, w jakim celu, jak długo i jakie masz prawa.',

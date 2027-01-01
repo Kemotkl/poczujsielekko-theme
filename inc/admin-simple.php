@@ -66,7 +66,7 @@ add_action( 'admin_bar_menu', function ( $bar ) {
 		'meta'   => array( 'class' => 'psl-mode-toggle' ),
 	) );
 	if ( $simple ) {
-		foreach ( array( 'wp-logo', 'comments', 'updates', 'customize', 'search', 'hostinger_admin_bar', 'hostinger-admin-bar', 'litespeed-menu', 'new-psl_meta', 'new-psl_opinion', 'new-psl_faq', 'new-user', 'new-media' ) as $id ) {
+		foreach ( array( 'wp-logo', 'comments', 'updates', 'customize', 'search', 'hostinger_admin_bar', 'hostinger-admin-bar', 'litespeed-menu', 'new-psl_meta', 'new-psl_opinion', 'new-psl_faq', 'new-psl_cert', 'new-user', 'new-media' ) as $id ) {
 			$bar->remove_node( $id );
 		}
 		if ( ! is_admin() ) {
@@ -100,6 +100,7 @@ add_action( 'admin_menu', function () {
 		'edit.php?post_type=psl_opinion',
 		'edit.php?post_type=psl_meta',
 		'edit.php?post_type=psl_faq',
+		'edit.php?post_type=psl_cert',
 		'edit.php?post_type=psl_message',
 		'upload.php',
 	);
@@ -162,6 +163,7 @@ add_filter( 'menu_order', function ( $order ) {
 		'edit.php?post_type=psl_opinion',
 		'edit.php?post_type=psl_meta',
 		'edit.php?post_type=psl_faq',
+		'edit.php?post_type=psl_cert',
 		'edit.php?post_type=psl_message',
 		'edit.php?post_type=page',
 		'upload.php',
@@ -224,13 +226,15 @@ function psl_dashboard_tiles() {
 		'Teksty i zdjęcia na stronach' => array(
 			array( 'admin-home', 'Strona główna', 'Nagłówki, teksty, zdjęcia', psl_customize_link( 'section', 'psl_txt_home', $home ) ),
 			array( 'groups', 'Współpraca', 'Kroki, pakiety, listy', psl_customize_link( 'section', 'psl_txt_coop', $coop ) ),
-			array( 'admin-users', 'O mnie', 'Twoja historia i zdjęcie', psl_customize_link( 'section', 'psl_txt_about', $about ) ),
+			array( 'admin-users', 'O mnie', 'Opis i zdjęcie', psl_customize_link( 'section', 'psl_txt_about', $about ) ),
+			array( 'star-filled', 'Moja przemiana', 'Twoja historia i zdjęcia przed/po', psl_customize_link( 'section', 'psl_story', $about ) ),
 			array( 'chart-bar', 'Pasek z opiniami', 'Ocena, liczba opinii, liczby', psl_customize_link( 'section', 'psl_stats', $home ) ),
 			array( 'phone', 'Dane kontaktowe', 'E-mail, telefon, social media', psl_customize_link( 'section', 'psl_contact', $home ) ),
 		),
 		'Sekcje z listami' => array(
 			array( 'format-quote', 'Opinie', 'Dodaj opinię podopiecznej', admin_url( 'edit.php?post_type=psl_opinion' ), false, psl_count_posts( 'psl_opinion' ) ),
-			array( 'image-flip-horizontal', 'Metamorfozy', 'Zdjęcia przed i po', admin_url( 'edit.php?post_type=psl_meta' ), false, psl_count_posts( 'psl_meta' ) ),
+			array( 'image-flip-horizontal', 'Metamorfozy', 'Zdjęcia, wyniki i historie', admin_url( 'edit.php?post_type=psl_meta' ), false, psl_count_posts( 'psl_meta' ) ),
+			array( 'awards', 'Certyfikaty', 'Dyplomy i kursy na stronie O mnie', admin_url( 'edit.php?post_type=psl_cert' ), false, psl_count_posts( 'psl_cert' ) ),
 			array( 'editor-help', 'Pytania (FAQ)', 'Najczęstsze pytania', admin_url( 'edit.php?post_type=psl_faq' ), false, psl_count_posts( 'psl_faq' ) ),
 			array( 'email-alt', 'Wiadomości', 'Z formularza kontaktowego', admin_url( 'edit.php?post_type=psl_message' ), false, $unread ?: null ),
 		),

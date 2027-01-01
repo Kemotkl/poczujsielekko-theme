@@ -53,7 +53,7 @@ $phone = psl_opt( 'phone' );
 
 		<div class="footer-bottom">
 			<span>Poczuj się lekko © <?php echo esc_html( gmdate( 'Y' ) ); ?> · Wszelkie prawa zastrzeżone</span>
-			<span class="pay-info">Płatność: przelew tradycyjny</span>
+			<span class="pay-info">Płatność: <?php echo esc_html( psl_payment_methods_label() ); ?></span>
 		</div>
 	</div>
 </footer>

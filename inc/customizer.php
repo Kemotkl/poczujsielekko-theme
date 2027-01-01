@@ -46,13 +46,15 @@ function psl_customize_register( $wp_customize ) {
 	// O mnie – sekcja „Moja przemiana”.
 	$wp_customize->add_section( 'psl_story', array(
 		'title'       => __( 'O mnie – Moja przemiana', 'psl' ),
-		'description' => __( 'Tekst i zdjęcia „przed” i „po” w sekcji „Moja przemiana” na stronie O mnie. Bez zdjęć pokazuje się grafika z miską warzyw.', 'psl' ),
+		'description' => __( 'Tekst i zdjęcia „przed” i „po” w sekcji „Moja przemiana” na stronie O mnie. Dopóki nie ma obu zdjęć, pokazują się zdjęcia zastępcze bez podpisów.', 'psl' ),
 		'priority'    => 32,
 	) );
 	$wp_customize->add_setting( 'psl_story_title', array( 'default' => psl_story_defaults()['title'], 'sanitize_callback' => 'sanitize_text_field' ) );
-	$wp_customize->add_control( 'psl_story_title', array( 'label' => __( 'Nagłówek', 'psl' ), 'section' => 'psl_story', 'type' => 'text' ) );
+	$wp_customize->add_control( 'psl_story_title', array( 'label' => __( 'Mały napis nad nagłówkiem', 'psl' ), 'section' => 'psl_story', 'type' => 'text' ) );
 	$wp_customize->add_setting( 'psl_story_text', array( 'default' => psl_story_defaults()['text'], 'sanitize_callback' => 'sanitize_textarea_field' ) );
-	$wp_customize->add_control( 'psl_story_text', array( 'label' => __( 'Tekst (nowa linia = nowy akapit)', 'psl' ), 'section' => 'psl_story', 'type' => 'textarea' ) );
+	$wp_customize->add_control( 'psl_story_text', array( 'label' => __( 'Tekst obok zdjęcia „przed” (nowa linia = nowy akapit)', 'psl' ), 'section' => 'psl_story', 'type' => 'textarea' ) );
+	$wp_customize->add_setting( 'psl_story_text2', array( 'default' => '', 'sanitize_callback' => 'sanitize_textarea_field' ) );
+	$wp_customize->add_control( 'psl_story_text2', array( 'label' => __( 'Tekst obok zdjęcia „po”', 'psl' ), 'description' => __( 'Puste pole = tekst powyżej dzieli się na pół.', 'psl' ), 'section' => 'psl_story', 'type' => 'textarea' ) );
 	foreach ( array( 'before' => 'Zdjęcie „przed”', 'after' => 'Zdjęcie „po”' ) as $k => $label ) {
 		$wp_customize->add_setting( 'psl_story_' . $k, array( 'default' => '', 'sanitize_callback' => 'absint' ) );
 		$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'psl_story_' . $k, array( 'label' => $label, 'section' => 'psl_story', 'mime_type' => 'image' ) ) );
