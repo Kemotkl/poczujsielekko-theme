@@ -340,7 +340,7 @@ add_action( 'wp_head', function () {
 	}
 	$desc  = psl_meta_description();
 	$thumb = has_post_thumbnail( get_queried_object_id() ) && is_singular();
-	$img   = $thumb ? get_the_post_thumbnail_url( get_queried_object_id(), 'large' ) : psl_img( 'og-default.jpg' );
+	$img   = $thumb ? get_the_post_thumbnail_url( get_queried_object_id(), 'large' ) : psl_img( 'og-default-2.jpg' );
 	$title = wp_get_document_title();
 	$url   = is_singular() ? get_permalink( get_queried_object_id() ) : home_url( add_query_arg( array() ) );
 	echo '<meta name="description" content="' . esc_attr( $desc ) . '">' . "\n";
