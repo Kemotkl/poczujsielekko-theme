@@ -219,12 +219,22 @@ add_action( 'woocommerce_admin_process_product_object', function ( $product ) {
 	}
 } );
 
+/**
+ * Czy produkt ma plik do pobrania?
+ */
+function psl_has_file( $product ) {
+	return $product->is_downloadable() && count( $product->get_downloads() ) > 0;
+}
+
 function psl_after_purchase_text( $product, $email_id = '' ) {
 	$own = trim( (string) $product->get_meta( '_psl_after_purchase' ) );
 	if ( '' !== $own ) {
 		return $own;
 	}
 	if ( psl_is_ebook( $product ) ) {
+		if ( ! psl_has_file( $product ) ) {
+			return 'Plik PDF wyślę Ci w osobnym e-mailu.';
+		}
 		$where = 'customer_completed_order' === $email_id ? 'Plik PDF pobierzesz z linku w tym e-mailu.' : 'Wkrótce dostaniesz kolejny e-mail z linkiem do pliku PDF.';
 		return $where . ' Jeśli masz konto, znajdziesz go też w zakładce „Moje e-booki (PDF)”. Życzę Ci smacznego i przyjemnej lektury!';
 	}

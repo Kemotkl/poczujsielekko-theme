@@ -3,7 +3,7 @@ Theme Name: Poczuj się lekko
 Theme URI: https://poczujsięlekko.pl
 Author: Poczuj się lekko
 Description: Motyw strony dietetyczki Aleksandry Łapanowskiej – Poczuj się lekko. Obsługuje WooCommerce.
-Version: 2.5.2
+Version: 2.6.0
 Requires at least: 6.3
 Requires PHP: 7.4
 Text Domain: psl
@@ -150,7 +150,7 @@ ul,ol{padding-left:1.2em}
 .hero-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
 
 /* Benefits strip */
-.benefits{position:relative;z-index:3;list-style:none;margin:-64px auto 0;padding:16px 8px;max-width:1160px;background:rgba(251,246,238,.97);border-radius:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));box-shadow:0 10px 40px rgba(60,40,10,.08)}
+.benefits{position:relative;z-index:3;list-style:none;margin:-64px auto 0;padding:16px 8px;max-width:1160px;background:rgba(251,246,238,.97);border-radius:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));box-shadow:0 10px 40px rgba(60,40,10,.08)}
 .benefits li{display:flex;align-items:center;gap:16px;padding:8px 26px;font-size:.98rem;line-height:1.35}
 .benefits li+li{border-left:1px solid var(--line)}
 .benefits .ico{color:var(--green)}
@@ -171,7 +171,7 @@ ul,ol{padding-left:1.2em}
 .about-home .container{z-index:1}
 
 /* ---------- Help cards ---------- */
-.help-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.help-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
 .help-card{background:var(--card);border-radius:var(--radius);padding:32px 28px;text-align:center;box-shadow:var(--shadow);transition:transform .3s ease,box-shadow .3s ease}
 .help-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
 .help-card>.ico{color:var(--green);margin:0 auto 12px}
@@ -179,7 +179,7 @@ ul,ol{padding-left:1.2em}
 .help-card p{font-size:.95rem;color:var(--muted);margin-bottom:14px}
 
 /* ---------- Offer ---------- */
-.offer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.offer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:stretch}
 .offer-card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line-2);border-radius:var(--radius);padding:34px 30px 22px;box-shadow:var(--shadow);transition:transform .3s ease,box-shadow .3s ease}
 .offer-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
 .offer-card--featured{background:linear-gradient(180deg,#EDF3E6 0%,#F8FAF3 55%,var(--card) 100%);border:2px solid #B9CBAA;color:var(--text);box-shadow:0 18px 40px -18px rgba(46,74,44,.35)}
@@ -773,3 +773,7 @@ ul,ol{padding-left:1.2em}
 .meta-form__foot details{margin-left:auto}
 .meta-form__foot summary{cursor:pointer;color:var(--muted)}
 .meta-edit{margin:16px 0 0;text-align:center}
+
+/* Wyczyszczone pole w panelu = element znika */
+h1:empty,h2:empty,h3:empty,p:empty,.benefits li:has(span:empty),.help-card:has(h3:empty + p:empty),.benefits:not(:has(span:not(:empty))),#pomoc:not(:has(.help-card :is(h3,p):not(:empty))){display:none!important}
+.offer-option del{font-weight:400;font-size:.85em;color:var(--muted)}

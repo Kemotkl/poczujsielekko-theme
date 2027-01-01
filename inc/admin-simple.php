@@ -197,6 +197,44 @@ function psl_count_posts( $type, $status = 'publish' ) {
 }
 
 /**
+ * Rzeczy, bez których sklep lub strona nie działa do końca: [tekst, link, napis linku].
+ */
+function psl_dashboard_todo() {
+	$out = array();
+	if ( function_exists( 'wc_get_products' ) ) {
+		$bacs = get_option( 'woocommerce_bacs_settings' );
+		if ( isset( $bacs['enabled'] ) && 'yes' === $bacs['enabled'] && ! array_filter( (array) get_option( 'woocommerce_bacs_accounts' ) ) ) {
+			$out[] = array( 'Brak numeru konta: klientka po zamówieniu nie wie, gdzie zrobić przelew.', admin_url( 'admin.php?page=wc-settings&tab=checkout&section=bacs' ), 'Wpisz numer konta' );
+		}
+		foreach ( wc_get_products( array( 'limit' => 40, 'status' => 'publish', 'category' => array( 'ebooki-dietetyczne', 'gotowe-diety' ) ) ) as $p ) {
+			if ( ! psl_has_file( $p ) ) {
+				$out[] = array( '„' . $p->get_name() . '” nie ma pliku PDF, więc klientka nie dostanie go automatycznie.', get_edit_post_link( $p->get_id(), 'raw' ), 'Dodaj plik' );
+			}
+		}
+	}
+	foreach ( psl_text_fields() as $key => $f ) {
+		if ( 'image' !== $f[3] && preg_match( '/^\s*x{2,}\s*$/iu', (string) get_theme_mod( 'psl_txt_' . $key, '' ) ) ) {
+			$s     = psl_text_sections();
+			$out[] = array( 'Na stronie widać „xxx”: ' . $s[ $f[0] ][0] . ', pole ' . $f[1] . '.', psl_customize_link( 'control', 'psl_txt_' . $key, $s[ $f[0] ][1] ? psl_page_url( $s[ $f[0] ][1] ) : home_url( '/' ) ), 'Popraw tekst' );
+		}
+	}
+	return $out;
+}
+
+/**
+ * Strony, których treść powstaje z pól „Teksty i zdjęcia”: „Edytuj” prowadzi tam, gdzie zmiana naprawdę działa.
+ */
+add_filter( 'get_edit_post_link', function ( $link, $post_id ) {
+	if ( ! $link || 'page' !== get_post_type( $post_id ) || ! psl_simple_admin() ) {
+		return $link;
+	}
+	$map  = array( 'wspolpraca' => 'coop', 'metamorfozy' => 'metapage', 'o-mnie' => 'about', 'kontakt' => 'other', 'blog' => 'other', 'sklep' => 'other' );
+	$slug = get_post_field( 'post_name', $post_id );
+	$sec  = (int) get_option( 'page_on_front' ) === (int) $post_id ? 'home' : ( isset( $map[ $slug ] ) ? $map[ $slug ] : '' );
+	return $sec ? psl_customize_link( 'section', 'psl_txt_' . $sec, get_permalink( $post_id ) ) : $link;
+}, 10, 2 );
+
+/**
  * Dashboard tiles.
  */
 function psl_dashboard_tiles() {
@@ -229,6 +267,7 @@ function psl_dashboard_tiles() {
 			array( 'admin-users', 'O mnie', 'Opis i zdjęcie', psl_customize_link( 'section', 'psl_txt_about', $about ) ),
 			array( 'star-filled', 'Moja przemiana', 'Twoja historia i zdjęcia przed/po', psl_customize_link( 'section', 'psl_story', $about ) ),
 			array( 'chart-bar', 'Pasek z opiniami', 'Ocena, liczba opinii, liczby', psl_customize_link( 'section', 'psl_stats', $home ) ),
+			array( 'welcome-write-blog', 'Kontakt, blog, sklep', 'Nagłówki tych podstron', psl_customize_link( 'section', 'psl_txt_other', function_exists( 'psl_page_url' ) ? psl_page_url( 'kontakt' ) : $home ) ),
 			array( 'phone', 'Dane kontaktowe', 'E-mail, telefon, social media', psl_customize_link( 'section', 'psl_contact', $home ) ),
 		),
 		'Sekcje z listami' => array(
@@ -243,6 +282,12 @@ function psl_dashboard_tiles() {
 	?>
 	<div class="psl-dash">
 		<p class="psl-dash__intro">Kliknij kafelek, żeby przejść do edycji. Zmiany w tekstach widzisz od razu w podglądzie – zapisujesz je przyciskiem <b>„Opublikuj”</b>. <a href="<?php echo esc_url( $home ); ?>" target="_blank" rel="noopener">Zobacz stronę ↗</a></p>
+		<?php $todo = psl_dashboard_todo(); ?>
+		<?php if ( $todo ) : ?>
+			<div class="psl-todo"><b>Do uzupełnienia</b><ul>
+				<?php foreach ( $todo as $t ) : ?><li><?php echo esc_html( $t[0] ); ?> <a href="<?php echo esc_url( $t[1] ); ?>"><?php echo esc_html( $t[2] ); ?></a></li><?php endforeach; ?>
+			</ul></div>
+		<?php endif; ?>
 		<?php foreach ( $groups as $title => $tiles ) : ?>
 			<h3 class="psl-dash__h"><?php echo esc_html( $title ); ?></h3>
 			<div class="psl-dash__grid">
@@ -335,6 +380,8 @@ function psl_admin_css() {
 	#psl_tiles .handle-actions{display:none}
 	.psl-dash{padding:4px 8px 12px}
 	.psl-dash__intro{font-size:14px;color:#5E5B50;margin:6px 0 8px}
+	.psl-todo{margin:14px 0;padding:12px 16px;background:#FFF1DC;border:1px solid #F0B36A;border-radius:12px;font-size:14px}
+	.psl-todo ul{margin:6px 0 0 18px;list-style:disc}
 	.psl-dash__h{margin:22px 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#857F72}
 	.psl-dash__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 	.psl-tile{display:flex;flex-direction:column;gap:4px;padding:18px;border:1px solid #E2D6C4;border-radius:14px;background:#fff;text-decoration:none;color:#2B2A24;transition:transform .15s,box-shadow .15s,border-color .15s}
@@ -360,4 +407,15 @@ function psl_admin_css() {
  * ------------------------------------------------------------- */
 add_filter( 'admin_footer_text', function ( $text ) {
 	return psl_simple_admin() ? 'Panel strony „Poczuj się lekko”. Potrzebujesz wszystkich opcji? Kliknij „Pokaż pełny panel” u góry.' : $text;
+} );
+
+/* ---------------------------------------------------------------
+ * Ceny: kropka zamienia się w przecinek. WooCommerce po cichu odrzuca „39.99”, gdy separatorem jest przecinek.
+ * ------------------------------------------------------------- */
+add_action( 'admin_footer', function () {
+	$screen = get_current_screen();
+	if ( ! $screen || 'product' !== $screen->post_type || ! function_exists( 'wc_get_price_decimal_separator' ) || ',' !== wc_get_price_decimal_separator() ) {
+		return;
+	}
+	echo "<script>['input','change','keyup'].forEach(function(t){document.addEventListener(t,function(e){var i=e.target;if(i.matches&&i.matches('.wc_input_price,input[name=_regular_price],input[name=_sale_price]')&&i.value.indexOf('.')>-1){var p=i.selectionStart;i.value=i.value.replace('.',',');try{i.setSelectionRange(p,p);}catch(x){}}},true);});</script>";
 } );

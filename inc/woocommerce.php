@@ -19,7 +19,9 @@ function psl_product( $sku ) {
 		return null;
 	}
 	$id = wc_get_product_id_by_sku( $sku );
-	return $id ? wc_get_product( $id ) : null;
+	$p  = $id ? wc_get_product( $id ) : null;
+	// Produkt ukryty przez Olę (prywatny, szkic, kosz) nie może prowadzić do strony 404.
+	return $p && 'publish' === $p->get_status() ? $p : null;
 }
 
 /**
@@ -60,9 +62,23 @@ function psl_buy_url( $sku, $checkout = false ) {
  * Format number like the design ("89.99zł").
  */
 function psl_money( $amount ) {
+	return '' === (string) $amount ? '' : psl_num( $amount ) . ' zł';
+}
+
+/**
+ * Nazwa produktu bez końcówki „– e-book”.
+ */
+function psl_product_short_name( $p ) {
+	return preg_replace( '/\s+[–-]\s+e-book$/iu', '', $p->get_name() );
+}
+
+/**
+ * Sama liczba: bez groszy, gdy są zerowe.
+ */
+function psl_num( $amount ) {
 	$amount = (float) $amount;
 	$dec    = floor( $amount ) == $amount ? 0 : 2; // phpcs:ignore
-	return number_format( $amount, $dec, ',', ' ' ) . ' zł';
+	return number_format( $amount, $dec, ',', ' ' );
 }
 
 /**

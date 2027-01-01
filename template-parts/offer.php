@@ -27,25 +27,28 @@ $show_head = ! isset( $args['head'] ) || $args['head'];
 			$base_month = $first ? (float) $first->get_price() : 299;
 			foreach ( $packs as $p ) :
 				$product = function_exists( 'psl_product' ) ? psl_product( $p['sku'] ) : null;
-				$total   = $product ? (float) $product->get_price() : $p['month'] * $p['months'];
-				$month   = $p['months'] > 1 ? round( $total / $p['months'] ) : $total;
+				if ( ! $product || '' === (string) $product->get_price() ) {
+					continue; // Pakiet ukryty w panelu znika ze strony.
+				}
+				$total = (float) $product->get_price();
+				$month = $p['months'] > 1 ? round( $total / $p['months'] ) : $total;
 				$save    = ( $base_month - $month ) * $p['months'];
 				if ( $product ) {
-					$p['old'] = $product->is_on_sale() ? round( (float) $product->get_regular_price() / $p['months'] ) : 0;
+					$p['old'] = $product->is_on_sale() ? ( $p['months'] > 1 ? round( (float) $product->get_regular_price() / $p['months'] ) : (float) $product->get_regular_price() ) : 0;
 				}
 				?>
 				<div class="offer-card<?php echo $p['featured'] ? ' offer-card--featured' : ''; ?> reveal">
 					<?php if ( $p['featured'] ) : ?><span class="offer-badge">Najczęściej wybierana</span><?php elseif ( ! empty( $p['badge'] ) ) : ?><span class="offer-badge offer-badge--green"><?php echo esc_html( $p['badge'] ); ?></span><?php endif; ?>
 					<h3>Współpraca · <?php echo esc_html( $p['title'] ); ?></h3>
-					<div class="price"><span class="amount"><?php echo esc_html( number_format( $month, 0, ',', ' ' ) ); ?></span><span class="unit">zł / mies.</span></div>
-					<p class="price-note"><?php if ( $p['old'] ) : ?><del><?php echo esc_html( number_format( $p['old'], 0, ',', ' ' ) ); ?> zł</del><?php endif; ?><?php if ( $p['months'] > 1 ) : ?><?php echo $p['old'] ? ' · ' : ''; ?><?php echo esc_html( number_format( $total, 0, ',', ' ' ) ); ?> zł za <?php echo (int) $p['months']; ?> mies.<?php endif; ?><?php if ( ! $p['old'] && 1 === $p['months'] ) : ?>&nbsp;<?php endif; ?></p>
+					<div class="price"><span class="amount"><?php echo esc_html( psl_num( $month ) ); ?></span><span class="unit">zł / mies.</span></div>
+					<p class="price-note"><?php if ( $p['old'] ) : ?><del><?php echo esc_html( psl_num( $p['old'] ) ); ?> zł</del><?php endif; ?><?php if ( $p['months'] > 1 ) : ?><?php echo $p['old'] ? ' · ' : ''; ?><?php echo esc_html( psl_num( $total ) ); ?> zł za <?php echo (int) $p['months']; ?> mies.<?php endif; ?><?php if ( ! $p['old'] && 1 === $p['months'] ) : ?>&nbsp;<?php endif; ?></p>
 					<ul class="check-list">
 						<?php foreach ( $p['items'] as $item ) : ?>
 							<li><?php echo psl_line_icon( 'check', 16, 2.2 ); // phpcs:ignore ?><?php echo esc_html( $item ); ?></li>
 						<?php endforeach; ?>
 					</ul>
 					<a class="btn" href="<?php echo esc_url( function_exists( 'psl_buy_url' ) ? psl_buy_url( $p['sku'] ) : psl_page_url( 'kontakt' ) ); ?>" rel="nofollow">Wybieram</a>
-					<span class="save<?php echo $save > 0 ? '' : ' save--none'; ?>"><?php echo $save > 0 ? esc_html( 'Oszczędzasz ' . $save . ' zł' ) : '&nbsp;'; ?></span>
+					<span class="save<?php echo $save > 0 ? '' : ' save--none'; ?>"><?php echo $save > 0 ? esc_html( 'Oszczędzasz ' . psl_num( $save ) . ' zł' ) : '&nbsp;'; ?></span>
 				</div>
 			<?php endforeach; ?>
 		</div>
@@ -56,14 +59,19 @@ $show_head = ! isset( $args['head'] ) || $args['head'];
 			array( 'PSL-KONTYNUACJA', 129, 'Kontynuacja', 'w trakcie współpracy, tyle razy, ile potrzebujesz' ),
 		) as $o ) {
 			$sp     = function_exists( 'psl_product' ) ? psl_product( $o[0] ) : null;
+			if ( ! $sp || '' === (string) $sp->get_price() ) {
+				continue;
+			}
 			$opts[] = array(
 				'label' => $o[2],
 				'note'  => $o[3],
-				'price' => $sp ? (float) $sp->get_price() : $o[1],
+				'price' => (float) $sp->get_price(),
+				'old'   => $sp->is_on_sale() ? (float) $sp->get_regular_price() : 0,
 				'url'   => function_exists( 'psl_buy_url' ) ? psl_buy_url( $o[0] ) : psl_page_url( 'kontakt' ),
 			);
 		}
 		?>
+		<?php if ( $opts ) : ?>
 		<div class="offer-single reveal" data-offer-options>
 			<div class="offer-single__head">
 				<span class="offer-badge offer-badge--static">Konsultacje</span>
@@ -79,16 +87,17 @@ $show_head = ! isset( $args['head'] ) || $args['head'];
 				<legend>Wybierz opcję</legend>
 				<?php foreach ( $opts as $i => $o ) : ?>
 					<label class="offer-option">
-						<input type="radio" name="psl_consult_option" value="<?php echo (int) $i; ?>" data-price="<?php echo esc_attr( number_format( $o['price'], 0, ',', ' ' ) ); ?>" data-url="<?php echo esc_url( $o['url'] ); ?>"<?php checked( 0, $i ); ?>>
+						<input type="radio" name="psl_consult_option" value="<?php echo (int) $i; ?>" data-price="<?php echo esc_attr( psl_num( $o['price'] ) ); ?>" data-url="<?php echo esc_url( $o['url'] ); ?>"<?php checked( 0, $i ); ?>>
 						<span><?php echo esc_html( $o['label'] ); ?><small><?php echo esc_html( $o['note'] ); ?></small></span>
-						<b><?php echo esc_html( number_format( $o['price'], 0, ',', ' ' ) ); ?> zł</b>
+						<b><?php if ( $o['old'] ) : ?><del><?php echo esc_html( psl_num( $o['old'] ) ); ?> zł</del> <?php endif; ?><?php echo esc_html( psl_num( $o['price'] ) ); ?> zł</b>
 					</label>
 				<?php endforeach; ?>
 			</fieldset>
 			<div class="offer-single__buy">
-				<div class="price"><span class="amount" data-offer-price aria-live="polite"><?php echo esc_html( number_format( $opts[0]['price'], 0, ',', ' ' ) ); ?></span><span class="unit">zł</span></div>
+				<div class="price"><span class="amount" data-offer-price aria-live="polite"><?php echo esc_html( psl_num( $opts[0]['price'] ) ); ?></span><span class="unit">zł</span></div>
 				<a class="btn" data-offer-buy href="<?php echo esc_url( $opts[0]['url'] ); ?>" rel="nofollow">Wybieram</a>
 			</div>
 		</div>
+		<?php endif; ?>
 	</div>
 </section>

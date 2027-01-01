@@ -25,7 +25,7 @@ if ( ! $psl_opinions ) {
 				?>
 				<blockquote class="testimonial reveal">
 					<div class="stars" role="img" aria-label="Ocena 5 na 5"><?php echo str_repeat( psl_line_icon( 'star', 16 ), 5 ); // phpcs:ignore ?></div>
-					<p>„<?php echo esc_html( $t[0] ); ?>”</p>
+					<p>„<?php echo nl2br( esc_html( $t[0] ), false ); // phpcs:ignore ?>”</p>
 					<footer><span class="avatar" aria-hidden="true"><?php echo esc_html( mb_substr( $parts[0], 0, 1 ) ); ?></span><span><b><?php echo esc_html( $parts[0] ); ?></b><?php echo isset( $parts[1] ) ? esc_html( $parts[1] ) : ''; ?></span></footer>
 				</blockquote>
 			<?php endforeach; ?>
