@@ -233,6 +233,7 @@ function psl_dashboard_tiles() {
 		),
 		'Sekcje z listami' => array(
 			array( 'format-quote', 'Opinie', 'Dodaj opinię podopiecznej', admin_url( 'edit.php?post_type=psl_opinion' ), false, psl_count_posts( 'psl_opinion' ) ),
+			array( 'plus', 'Dodaj metamorfozę', 'Zdjęcia przed i po, wyniki, historia', admin_url( 'post-new.php?post_type=psl_meta' ), true ),
 			array( 'image-flip-horizontal', 'Metamorfozy', 'Zdjęcia, wyniki i historie', admin_url( 'edit.php?post_type=psl_meta' ), false, psl_count_posts( 'psl_meta' ) ),
 			array( 'awards', 'Certyfikaty', 'Dyplomy i kursy na stronie O mnie', admin_url( 'edit.php?post_type=psl_cert' ), false, psl_count_posts( 'psl_cert' ) ),
 			array( 'editor-help', 'Pytania (FAQ)', 'Najczęstsze pytania', admin_url( 'edit.php?post_type=psl_faq' ), false, psl_count_posts( 'psl_faq' ) ),

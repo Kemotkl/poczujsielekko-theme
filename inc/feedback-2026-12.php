@@ -300,3 +300,12 @@ function psl_payment_methods_label() {
 	}
 	return $names ? implode( ', ', array_unique( $names ) ) : 'Przelew tradycyjny';
 }
+
+/* ---------------------------------------------------------------
+ * Menu „Metamorfozy”: skróty do tekstów podstrony i historii Oli.
+ * ------------------------------------------------------------- */
+add_action( 'admin_menu', function () {
+	$parent = 'edit.php?post_type=psl_meta';
+	add_submenu_page( $parent, 'Nagłówki podstrony', 'Nagłówki podstrony', 'edit_theme_options', 'customize.php?autofocus[section]=psl_txt_metapage' );
+	add_submenu_page( $parent, 'Moja przemiana', 'Moja przemiana (O mnie)', 'edit_theme_options', 'customize.php?autofocus[section]=psl_story' );
+}, 20 );
