@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PSL_VERSION', '2.5.2' );
+define( 'PSL_VERSION', '2.6.0' );
 define( 'PSL_DIR', get_template_directory() );
 define( 'PSL_URI', get_template_directory_uri() );
 
@@ -287,11 +287,11 @@ function psl_testimonials() {
 
 function psl_faq_items() {
 	if ( ! psl_lists_ready() ) {
-		return psl_default_faq();
+		return array_map( null, array_keys( psl_default_faq() ), array_values( psl_default_faq() ) );
 	}
 	$out = array();
 	foreach ( psl_items( 'psl_faq' ) as $p ) {
-		$out[ get_the_title( $p ) ] = $p->post_content;
+		$out[] = array( get_the_title( $p ), $p->post_content );
 	}
 	return $out;
 }
@@ -315,7 +315,7 @@ function psl_meta_description() {
 		}
 	} elseif ( is_singular() ) {
 		$map  = array(
-			'wspolpraca' => 'Współpraca z dietetykiem online: pakiety na 1, 3 lub 6 miesięcy albo jednorazowa konsultacja wyników badań i dobór suplementacji za 149 zł.',
+			'wspolpraca' => 'Współpraca z dietetykiem online: pakiety na 1, 3 lub 6 miesięcy albo jednorazowa konsultacja wyników badań i dobór suplementacji.',
 			'o-mnie'     => 'Poznaj Aleksandrę Łapanowską – dietetyczkę, która pomaga zmienić nawyki bez głodówek i diet cud.',
 			'metamorfozy' => 'Metamorfozy podopiecznych dietetyczki Aleksandry Łapanowskiej: prawdziwe historie, droga do zmiany i efekty współpracy.',
 			'kontakt'    => 'Masz pytania o współpracę lub e-booki? Napisz – chętnie pomogę.',

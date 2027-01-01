@@ -18,6 +18,9 @@ if ( '' === $text2 ) {
 $before = (int) get_theme_mod( 'psl_story_before', 0 );
 $after  = (int) get_theme_mod( 'psl_story_after', 0 );
 $both   = $before && $after;
+if ( ! $both && '' === $text1 && '' === $text2 ) {
+	return;
+}
 ?>
 <section class="section section--sand my-story" id="moja-przemiana">
 	<div class="container">

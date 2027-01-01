@@ -44,7 +44,7 @@ $coop_url = psl_page_url( 'wspolpraca' );
 	<?php echo psl_leaf_deco( 'leaf-deco--right' ); // phpcs:ignore ?>
 	<div class="container split">
 		<div class="split-media reveal">
-			<img src="<?php echo psl_t_img( 'home_about_img', 'blog-salad.webp' ); ?>" alt="Miska kolorowej sałatki z pomidorami" width="800" height="796" loading="lazy">
+			<img src="<?php echo psl_t_img( 'home_about_img', 'blog-salad.webp' ); ?>" alt="<?php echo psl_t_img_alt( 'home_about_img', 'Miska kolorowej sałatki z pomidorami' ); ?>" width="800" height="796" loading="lazy">
 		</div>
 		<div class="split-text reveal">
 			<span class="eyebrow">O mnie</span>
@@ -95,7 +95,7 @@ $coop_url = psl_page_url( 'wspolpraca' );
 			<a class="btn btn--outline" href="<?php echo esc_url( $coop_url ); ?>">Zobacz współpracę <?php echo psl_line_icon( 'arrow', 14, 2 ); // phpcs:ignore ?></a>
 		</div>
 		<div class="split-media reveal">
-			<img src="<?php echo psl_t_img( 'home_duo1_img', 'wspolpraca-plan.webp' ); ?>" alt="Współpraca w telefonie: jadłospis na dziś, rozmowa z dietetyczką, lista zakupów i wykres postępów" width="1200" height="900" loading="lazy">
+			<img src="<?php echo psl_t_img( 'home_duo1_img', 'wspolpraca-plan.webp' ); ?>" alt="<?php echo psl_t_img_alt( 'home_duo1_img', 'Współpraca w telefonie: jadłospis na dziś, rozmowa z dietetyczką, lista zakupów i wykres postępów' ); ?>" width="1200" height="900" loading="lazy">
 		</div>
 	</div>
 </section>
@@ -108,11 +108,13 @@ get_template_part( 'template-parts/metamorphoses', null, array(
 ) );
 ?>
 
+<?php if ( psl_product( 'PSL-EBOOK-TALERZ' ) ) : ?>
 <section class="section">
 	<div class="container">
 		<?php get_template_part( 'template-parts/ebook-banner' ); ?>
 	</div>
 </section>
+<?php endif; ?>
 
 <section class="section section--tight-top" id="blog">
 	<div class="container">

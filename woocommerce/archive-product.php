@@ -48,8 +48,8 @@ $ebooks = wc_get_products( array( 'category' => array( 'ebooki-dietetyczne' ), '
 
 get_template_part( 'template-parts/page-hero', null, array(
 	'eyebrow' => 'Sklep',
-	'title'   => 'E-booki i gotowe jadłospisy',
-	'lead'    => 'Sprawdzone materiały, które pomogą Ci jeść zdrowo, smacznie i bez zgadywania. Pliki PDF dostaniesz w e-mailu i w Moim koncie po zaksięgowaniu wpłaty.',
+	'title'   => psl_t( 'shop_title' ),
+	'lead'    => psl_t( 'shop_lead' ),
 ) );
 ?>
 <div class="container"><?php woocommerce_output_all_notices(); ?></div>
@@ -63,7 +63,7 @@ get_template_part( 'template-parts/page-hero', null, array(
 				<a class="feat-ebook__cover" href="<?php echo esc_url( $p->get_permalink() ); ?>" tabindex="-1" aria-hidden="true"><img src="<?php echo esc_url( $cover ); ?>" alt="" loading="lazy" width="<?php echo (int) $cw; ?>" height="<?php echo (int) $ch; ?>"></a>
 				<div class="feat-ebook__body">
 					<span class="badge"><?php echo esc_html( $badge ); ?></span>
-					<h2><a href="<?php echo esc_url( $p->get_permalink() ); ?>"><?php echo esc_html( preg_replace( '/\s+–\s+e-book$/u', '', $p->get_name() ) ); ?></a></h2>
+					<h2><a href="<?php echo esc_url( $p->get_permalink() ); ?>"><?php echo esc_html( psl_product_short_name( $p ) ); ?></a></h2>
 					<p><?php echo esc_html( psl_product_blurb( $p, $desc ) ); ?></p>
 					<div class="big-price"><?php echo esc_html( psl_money( $p->get_price() ) ); ?><?php if ( $p->is_on_sale() ) : ?> <del><?php echo esc_html( psl_money( $p->get_regular_price() ) ); ?></del><?php endif; ?></div>
 					<div class="feat-ebook__actions">
@@ -82,7 +82,7 @@ get_template_part( 'template-parts/page-hero', null, array(
 	<div class="container">
 		<div class="section-head">
 			<span class="eyebrow eyebrow--rule">Ebooki dietetyczne</span>
-			<h2>Jadłospisy w pakietach</h2>
+			<h2><?php echo psl_t( 'shop_ebooks_title' ); ?></h2>
 			<p class="section-lead">E-booki w formie PDF do pobrania po opłaceniu zamówienia.</p>
 		</div>
 		<div class="products-row"><?php foreach ( $ebooks as $p ) { psl_product_tile( $p ); } ?></div>
@@ -95,7 +95,7 @@ get_template_part( 'template-parts/page-hero', null, array(
 	<div class="container">
 		<div class="section-head">
 			<span class="eyebrow eyebrow--rule">Gotowe diety · e-booki PDF</span>
-			<h2>Gotowe diety na każdą okazję</h2>
+			<h2><?php echo psl_t( 'shop_diets_title' ); ?></h2>
 			<p class="section-lead">Wszystkie jadłospisy są w formie e-booka (plik PDF) – po opłaceniu zamówienia pobierasz je i masz zawsze pod ręką w telefonie lub komputerze.</p>
 		</div>
 		<div class="products-row"><?php foreach ( $diets as $p ) { psl_product_tile( $p ); } ?></div>

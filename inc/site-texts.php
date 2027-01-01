@@ -88,6 +88,14 @@ pacjentami onkologicznymi', 'textarea' ),
 		'opinions_title' => array( 'common', 'Opinie – nagłówek', 'Co mówią moje podopieczne?', 'text' ),
 		'opinions_note' => array( 'common', 'Opinie – skąd pochodzą (informacja wymagana przepisami)', 'Publikuję opinie, które podopieczne przesłały mi po współpracy, za ich zgodą. Nie są one weryfikowane przez zewnętrzny serwis.', 'textarea' ),
 		'faq_title' => array( 'common', 'FAQ – nagłówek', 'Najczęściej zadawane pytania', 'text' ),
+		'kontakt_title' => array( 'other', 'Kontakt – nagłówek', 'Porozmawiajmy', 'text' ),
+		'kontakt_lead' => array( 'other', 'Kontakt – tekst pod nagłówkiem', 'Masz pytanie o współpracę, jadłospis albo e-booka? Napisz do mnie – odpowiadam na każdą wiadomość, zwykle w ciągu 1–2 dni roboczych.', 'textarea' ),
+		'blog_title' => array( 'other', 'Blog – nagłówek', 'Wiedza, która wspiera na co dzień', 'text' ),
+		'blog_lead' => array( 'other', 'Blog – tekst pod nagłówkiem', 'Praktyczne porady, proste przepisy i inspiracje do zdrowego życia.', 'textarea' ),
+		'shop_title' => array( 'other', 'Sklep – nagłówek', 'E-booki i gotowe jadłospisy', 'text' ),
+		'shop_lead' => array( 'other', 'Sklep – tekst pod nagłówkiem', 'Sprawdzone materiały, które pomogą Ci jeść zdrowo, smacznie i bez zgadywania. Pliki PDF dostaniesz w e-mailu i w Moim koncie po zaksięgowaniu wpłaty.', 'textarea' ),
+		'shop_ebooks_title' => array( 'other', 'Sklep – nagłówek listy „Ebooki dietetyczne”', 'E-booki i pakiety jadłospisów', 'text' ),
+		'shop_diets_title' => array( 'other', 'Sklep – nagłówek listy „Gotowe diety”', 'Gotowe diety na każdą okazję', 'text' ),
 		'contact_title' => array( 'common', 'Formularz – nagłówek', 'Masz pytania? Skontaktuj się ze mną!', 'text' ),
 		'contact_lead' => array( 'common', 'Formularz – tekst', 'Chętnie pomogę i odpowiem na wszystkie pytania.', 'text' ),
 	);
@@ -103,7 +111,16 @@ function psl_text_sections() {
 		'metapage' => array( 'Metamorfozy – podstrona', 'metamorfozy' ),
 		'about'  => array( 'O mnie', 'o-mnie' ),
 		'common' => array( 'Nagłówki wspólnych sekcji', 'wspolpraca' ),
+		'other'  => array( 'Kontakt, blog i sklep – nagłówki', 'kontakt' ),
 	);
+}
+
+/**
+ * Pola, bez których strona wyglądałaby na zepsutą (albo wymagane prawem): puste = tekst domyślny.
+ * Każde inne pole po wyczyszczeniu znika ze strony.
+ */
+function psl_text_required() {
+	return array( 'home_hero_title1', 'home_hero_btn', 'home_hero_link', 'coop_hero_title', 'coop_consult_title', 'about_title', 'metapage_title', 'kontakt_title', 'blog_title', 'shop_title', 'opinions_note' );
 }
 
 /**
@@ -113,7 +130,7 @@ function psl_t_raw( $key ) {
 	$f = psl_text_fields();
 	$d = isset( $f[ $key ] ) ? $f[ $key ][2] : '';
 	$v = get_theme_mod( 'psl_txt_' . $key, $d );
-	return '' === trim( (string) $v ) ? $d : (string) $v;
+	return '' === trim( (string) $v ) && in_array( $key, psl_text_required(), true ) ? $d : (string) $v;
 }
 
 /**
@@ -157,6 +174,14 @@ function psl_t_img( $key, $fallback ) {
 	return psl_img( $fallback );
 }
 
+/**
+ * Opis zdjęcia (alt): dla własnego zdjęcia tekst alternatywny z biblioteki, dla domyślnego – z motywu.
+ */
+function psl_t_img_alt( $key, $default ) {
+	$id = (int) get_theme_mod( 'psl_txt_' . $key, 0 );
+	return esc_attr( $id && wp_get_attachment_image_url( $id, 'large' ) ? (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) : $default );
+}
+
 function psl_t_img_custom( $key ) {
 	return (int) get_theme_mod( 'psl_txt_' . $key, 0 ) > 0;
 }
@@ -167,7 +192,7 @@ function psl_t_img_custom( $key ) {
 add_action( 'customize_register', function ( $wp_customize ) {
 	$wp_customize->add_panel( 'psl_texts', array(
 		'title'       => 'Teksty i zdjęcia na stronach',
-		'description' => 'Zmień teksty i zdjęcia – podgląd po prawej odświeża się sam. Na koniec kliknij „Opublikuj” u góry.',
+		'description' => 'Zmień teksty i zdjęcia – podgląd po prawej odświeża się sam. Gdy wyczyścisz pole, ten tekst zniknie ze strony. Na koniec kliknij „Opublikuj” u góry.',
 		'priority'    => 1,
 	) );
 	$i = 0;
@@ -195,9 +220,10 @@ add_action( 'customize_register', function ( $wp_customize ) {
 			'sanitize_callback' => 'textarea' === $f[3] ? 'sanitize_textarea_field' : 'sanitize_text_field',
 		) );
 		$wp_customize->add_control( $setting, array(
-			'label'   => $f[1],
-			'section' => 'psl_txt_' . $f[0],
-			'type'    => $f[3],
+			'label'       => $f[1],
+			'description' => in_array( $key, psl_text_required(), true ) ? 'Puste pole = wróci tekst domyślny.' : '',
+			'section'     => 'psl_txt_' . $f[0],
+			'type'        => $f[3],
 		) );
 	}
 	// Existing theme sections go into the same panel.
@@ -205,7 +231,7 @@ add_action( 'customize_register', function ( $wp_customize ) {
 		$section = $wp_customize->get_section( $sec );
 		if ( $section ) {
 			$section->panel    = 'psl_texts';
-			$section->priority = $prio;
+			$section->priority = $prio + 1;
 		}
 	}
 }, 20 );

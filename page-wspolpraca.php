@@ -17,11 +17,11 @@ get_template_part( 'template-parts/page-hero', null, array(
 	'lead'    => psl_t( 'coop_hero_lead' ),
 	'image'   => 'plate.webp',
 	'img_url' => psl_t_img( 'coop_hero_img', 'plate.webp' ),
-	'alt'     => 'Talerz pełen zdrowych przekąsek',
+	'alt'     => html_entity_decode( psl_t_img_alt( 'coop_hero_img', 'Talerz pełen zdrowych przekąsek' ), ENT_QUOTES ),
 ) );
 ?>
 
-
+<?php if ( $steps ) : ?>
 <section class="section section--sand">
 	<div class="container">
 		<div class="section-head">
@@ -33,29 +33,36 @@ get_template_part( 'template-parts/page-hero', null, array(
 				<li class="step reveal">
 					<span class="num"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span>
 					<h3><?php echo esc_html( $s[0] ); ?></h3>
-					<p><?php echo esc_html( $s[1] ); ?></p>
+					<p><?php echo nl2br( esc_html( trim( $s[1] ) ), false ); ?></p>
 				</li>
 			<?php endforeach; ?>
 		</ol>
 	</div>
 </section>
+<?php endif; ?>
 
+<?php if ( psl_t_list( 'coop_yes_list' ) || psl_t_list( 'coop_no_list' ) ) : ?>
 <section class="section">
 	<div class="container who-grid">
+		<?php if ( psl_t_list( 'coop_yes_list' ) ) : ?>
 		<div class="who-card reveal">
 			<h3><?php echo psl_line_icon( 'check', 22, 2.2 ); // phpcs:ignore ?><?php echo psl_t( 'coop_yes_title' ); ?></h3>
 			<ul>
 				<?php foreach ( psl_t_list( 'coop_yes_list' ) as $li ) : ?><li><?php echo esc_html( $li ); ?></li><?php endforeach; ?>
 			</ul>
 		</div>
+		<?php endif; ?>
+		<?php if ( psl_t_list( 'coop_no_list' ) ) : ?>
 		<div class="who-card who-card--no reveal">
 			<h3><?php echo psl_line_icon( 'x', 22, 2.2 ); // phpcs:ignore ?><?php echo psl_t( 'coop_no_title' ); ?></h3>
 			<ul>
 				<?php foreach ( psl_t_list( 'coop_no_list' ) as $li ) : ?><li><?php echo esc_html( $li ); ?></li><?php endforeach; ?>
 			</ul>
 		</div>
+		<?php endif; ?>
 	</div>
 </section>
+<?php endif; ?>
 
 <?php get_template_part( 'template-parts/offer' ); ?>
 <?php get_template_part( 'template-parts/metamorphoses' ); ?>

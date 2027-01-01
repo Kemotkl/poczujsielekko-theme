@@ -159,7 +159,6 @@ add_action( 'wp_head', function () {
 		'description' => 'Dietetyk online: indywidualne jadłospisy, pomoc w insulinooporności, Hashimoto i PCOS, e-booki i gotowe diety.',
 		'areaServed'  => array( '@type' => 'Country', 'name' => 'Polska' ),
 		'founder'     => array( '@id' => $home . '#aleksandra' ),
-		'priceRange'  => '49–1254 zł',
 	);
 	if ( psl_opt( 'email' ) ) {
 		$business['email'] = psl_opt( 'email' );
