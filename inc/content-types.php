@@ -140,23 +140,58 @@ function psl_meta_textareas() {
 	);
 }
 
-function psl_meta_box_html( $post ) {
-	wp_nonce_field( 'psl_meta_save', 'psl_meta_nonce' );
+/**
+ * Jedno pole metamorfozy (panel i formularz na stronie).
+ */
+function psl_meta_field_html( $k, $post_id ) {
 	$inputs = psl_meta_fields();
 	$areas  = psl_meta_textareas();
-	$field  = function ( $k ) use ( $post, $inputs, $areas ) {
-		$v = get_post_meta( $post->ID, '_psl_' . $k, true );
-		if ( isset( $inputs[ $k ] ) ) {
-			$f    = $inputs[ $k ];
-			$ctrl = '<input type="text" id="psl_' . esc_attr( $k ) . '" name="psl_' . esc_attr( $k ) . '" value="' . esc_attr( $v ) . '" placeholder="' . esc_attr( $f[1] ) . '">';
-		} else {
-			$f    = $areas[ $k ];
-			$ctrl = '<textarea rows="' . (int) $f[2] . '" id="psl_' . esc_attr( $k ) . '" name="psl_' . esc_attr( $k ) . '" placeholder="' . esc_attr( $f[1] ) . '">' . esc_textarea( $v ) . '</textarea>';
+	$v      = $post_id ? get_post_meta( $post_id, '_psl_' . $k, true ) : '';
+	$f      = isset( $inputs[ $k ] ) ? $inputs[ $k ] : $areas[ $k ];
+	$attr   = 'id="psl_' . esc_attr( $k ) . '" name="psl_' . esc_attr( $k ) . '" placeholder="' . esc_attr( $f[1] ) . '"';
+	echo '<p class="psl-f psl-f--' . esc_attr( $k ) . '"><label for="psl_' . esc_attr( $k ) . '">' . esc_html( $f[0] ) . '</label>';
+	if ( isset( $inputs[ $k ] ) ) {
+		echo '<input type="text" ' . $attr . ' value="' . esc_attr( $v ) . '">'; // phpcs:ignore
+	} else {
+		echo '<textarea rows="' . (int) $f[2] . '" ' . $attr . '>' . esc_textarea( $v ) . '</textarea>'; // phpcs:ignore
+	}
+	echo '</p>';
+}
+
+function psl_meta_checks_html( $post_id ) {
+	foreach ( array(
+		'time_on' => array( 'Pokaż czas metamorfozy na stronie', ! $post_id || '0' !== get_post_meta( $post_id, '_psl_time_on', true ) ),
+		'ongoing' => array( 'Współpraca nadal trwa (zamiast „Po” pokaże się „W trakcie współpracy”)', $post_id && '1' === get_post_meta( $post_id, '_psl_ongoing', true ) ),
+	) as $k => $f ) {
+		echo '<p class="psl-f"><label class="psl-check"><input type="checkbox" name="psl_' . esc_attr( $k ) . '" value="1"' . checked( true, $f[1], false ) . '> ' . esc_html( $f[0] ) . '</label></p>';
+	}
+}
+
+/**
+ * Zapis tekstów i pól wyboru z $_POST (uprawnienia i nonce sprawdza wywołujący).
+ */
+function psl_meta_save_fields( $post_id ) {
+	// phpcs:disable WordPress.Security.NonceVerification
+	foreach ( array_keys( psl_meta_fields() ) as $k ) {
+		if ( isset( $_POST[ 'psl_' . $k ] ) ) {
+			update_post_meta( $post_id, '_psl_' . $k, sanitize_text_field( wp_unslash( $_POST[ 'psl_' . $k ] ) ) );
 		}
-		echo '<p class="psl-f psl-f--' . esc_attr( $k ) . '"><label for="psl_' . esc_attr( $k ) . '">' . esc_html( $f[0] ) . '</label>' . $ctrl . '</p>'; // phpcs:ignore
-	};
-	$check  = function ( $k, $label, $on ) {
-		echo '<p class="psl-f"><label class="psl-check"><input type="checkbox" name="psl_' . esc_attr( $k ) . '" value="1"' . checked( true, $on, false ) . '> ' . esc_html( $label ) . '</label></p>';
+	}
+	foreach ( array_keys( psl_meta_textareas() ) as $k ) {
+		if ( isset( $_POST[ 'psl_' . $k ] ) ) {
+			update_post_meta( $post_id, '_psl_' . $k, sanitize_textarea_field( wp_unslash( $_POST[ 'psl_' . $k ] ) ) );
+		}
+	}
+	foreach ( array( 'time_on', 'ongoing' ) as $k ) {
+		update_post_meta( $post_id, '_psl_' . $k, empty( $_POST[ 'psl_' . $k ] ) ? '0' : '1' );
+	}
+	// phpcs:enable
+}
+
+function psl_meta_box_html( $post ) {
+	wp_nonce_field( 'psl_meta_save', 'psl_meta_nonce' );
+	$field = function ( $k ) use ( $post ) {
+		psl_meta_field_html( $k, $post->ID );
 	};
 	?>
 	<style>
@@ -192,8 +227,7 @@ function psl_meta_box_html( $post ) {
 	<h3 class="psl-step">2. Karta: wyniki i krótki opis</h3>
 	<div class="psl-row"><?php $field( 'kg' ); $field( 'cm' ); $field( 'time' ); ?></div>
 	<?php
-	$check( 'time_on', 'Pokaż czas metamorfozy na stronie', '0' !== get_post_meta( $post->ID, '_psl_time_on', true ) );
-	$check( 'ongoing', 'Współpraca nadal trwa (zamiast „Po” pokaże się „W trakcie współpracy”)', '1' === get_post_meta( $post->ID, '_psl_ongoing', true ) );
+	psl_meta_checks_html( $post->ID );
 	$field( 'effect' );
 	?>
 
@@ -222,19 +256,7 @@ add_action( 'save_post_psl_meta', function ( $post_id ) {
 			update_post_meta( $post_id, '_psl_' . $k, absint( $_POST[ 'psl_' . $k ] ) );
 		}
 	}
-	foreach ( array_keys( psl_meta_fields() ) as $k ) {
-		if ( isset( $_POST[ 'psl_' . $k ] ) ) {
-			update_post_meta( $post_id, '_psl_' . $k, sanitize_text_field( wp_unslash( $_POST[ 'psl_' . $k ] ) ) );
-		}
-	}
-	foreach ( array_keys( psl_meta_textareas() ) as $k ) {
-		if ( isset( $_POST[ 'psl_' . $k ] ) ) {
-			update_post_meta( $post_id, '_psl_' . $k, sanitize_textarea_field( wp_unslash( $_POST[ 'psl_' . $k ] ) ) );
-		}
-	}
-	foreach ( array( 'time_on', 'ongoing' ) as $k ) {
-		update_post_meta( $post_id, '_psl_' . $k, empty( $_POST[ 'psl_' . $k ] ) ? '0' : '1' );
-	}
+	psl_meta_save_fields( $post_id );
 } );
 
 /**

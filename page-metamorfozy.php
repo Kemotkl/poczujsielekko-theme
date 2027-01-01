@@ -17,6 +17,7 @@ get_template_part( 'template-parts/page-hero', null, array(
 	'title'   => psl_t( 'metapage_title' ),
 	'lead'    => psl_t( 'metapage_lead' ),
 ) );
+psl_meta_front_panel();
 ?>
 <?php if ( $stories ) : ?>
 <section class="section">
@@ -46,6 +47,7 @@ get_template_part( 'template-parts/page-hero', null, array(
 					?>
 					<ul class="story-facts"><?php foreach ( $facts as $f ) : ?><li><?php echo esc_html( $f ); ?></li><?php endforeach; ?></ul>
 				<?php endif; ?>
+				<?php psl_meta_edit_link( $m['id'] ); ?>
 			</article>
 		<?php endforeach; ?>
 	</div>

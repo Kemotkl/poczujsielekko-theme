@@ -36,5 +36,6 @@ $m = $args['m'];
 		<?php if ( $m['story1'] || $m['story2'] ) : ?>
 			<a class="text-link meta-more" href="<?php echo esc_url( psl_page_url( 'metamorfozy' ) . '#' . $m['anchor'] ); ?>" aria-label="<?php echo esc_attr( $m['name'] . ' – poznaj moją historię' ); ?>">Poznaj moją historię <?php echo psl_line_icon( 'arrow', 14, 2 ); // phpcs:ignore ?></a>
 		<?php endif; ?>
+		<?php psl_meta_edit_link( $m['id'] ); ?>
 	</div>
 </article>

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PSL_VERSION', '2.5.1' );
+define( 'PSL_VERSION', '2.5.2' );
 define( 'PSL_DIR', get_template_directory() );
 define( 'PSL_URI', get_template_directory_uri() );
 
@@ -23,6 +23,7 @@ require PSL_DIR . '/inc/site-texts.php';
 require PSL_DIR . '/inc/admin-simple.php';
 require PSL_DIR . '/inc/audit-fixes.php';
 require PSL_DIR . '/inc/feedback-2026-12.php';
+require PSL_DIR . '/inc/meta-front.php';
 
 /**
  * Theme supports & menus.
@@ -230,6 +231,7 @@ function psl_metamorphoses() {
 		return array_map( function ( $m ) {
 			return array(
 				'name'       => $m['name'],
+				'id'         => 0,
 				'gen'        => '',
 				'anchor'     => 'historia-' . sanitize_title( $m['name'] ),
 				'effect'     => $m['effect'],
@@ -254,6 +256,7 @@ function psl_metamorphoses() {
 		}
 		$out[] = array(
 			'name'       => get_the_title( $p ),
+			'id'         => $p->ID,
 			'gen'        => trim( (string) get_post_meta( $p->ID, '_psl_gen', true ) ),
 			'anchor'     => 'historia-' . $p->ID,
 			'effect'     => (string) get_post_meta( $p->ID, '_psl_effect', true ),
