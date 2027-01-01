@@ -137,7 +137,9 @@ function psl_t_raw( $key ) {
  * Escaped text, new lines become <br>.
  */
 function psl_t( $key ) {
-	return nl2br( esc_html( trim( psl_t_raw( $key ) ) ), false );
+	$html = nl2br( esc_html( trim( psl_t_raw( $key ) ) ), false );
+	// Enter w środku zdania (dalej mała litera) ma łamać wiersz tylko na dużym ekranie.
+	return preg_replace( '/<br>(\s*)(?=\p{Ll})/u', '<br class="soft">$1', $html );
 }
 
 /**
