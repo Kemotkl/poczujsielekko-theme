@@ -9,7 +9,7 @@ $extra = psl_t_list( 'coop_pack_extra' );
 $packs = array(
 	array( 'sku' => 'PSL-COOP-1', 'title' => '1 miesiąc', 'month' => 299, 'old' => 0, 'months' => 1, 'featured' => false, 'items' => $base ),
 	array( 'sku' => 'PSL-COOP-3', 'title' => '3 miesiące', 'month' => 229, 'old' => 0, 'months' => 3, 'featured' => true, 'items' => array_merge( $base, $extra ) ),
-	array( 'sku' => 'PSL-COOP-6', 'title' => '6 miesięcy', 'month' => 209, 'old' => 0, 'months' => 6, 'featured' => false, 'items' => array_merge( $base, $extra ) ),
+	array( 'sku' => 'PSL-COOP-6', 'title' => '6 miesięcy', 'month' => 209, 'old' => 0, 'months' => 6, 'featured' => false, 'badge' => 'Polecana', 'items' => array_merge( $base, $extra ) ),
 );
 $show_head = ! isset( $args['head'] ) || $args['head'];
 ?>
@@ -35,7 +35,7 @@ $show_head = ! isset( $args['head'] ) || $args['head'];
 				}
 				?>
 				<div class="offer-card<?php echo $p['featured'] ? ' offer-card--featured' : ''; ?> reveal">
-					<?php if ( $p['featured'] ) : ?><span class="offer-badge">Najczęściej wybierana</span><?php endif; ?>
+					<?php if ( $p['featured'] ) : ?><span class="offer-badge">Najczęściej wybierana</span><?php elseif ( ! empty( $p['badge'] ) ) : ?><span class="offer-badge offer-badge--green"><?php echo esc_html( $p['badge'] ); ?></span><?php endif; ?>
 					<h3>Współpraca · <?php echo esc_html( $p['title'] ); ?></h3>
 					<div class="price"><span class="amount"><?php echo esc_html( number_format( $month, 0, ',', ' ' ) ); ?></span><span class="unit">zł / mies.</span></div>
 					<p class="price-note"><?php if ( $p['old'] ) : ?><del><?php echo esc_html( number_format( $p['old'], 0, ',', ' ' ) ); ?> zł</del><?php endif; ?><?php if ( $p['months'] > 1 ) : ?><?php echo $p['old'] ? ' · ' : ''; ?><?php echo esc_html( number_format( $total, 0, ',', ' ' ) ); ?> zł za <?php echo (int) $p['months']; ?> mies.<?php endif; ?><?php if ( ! $p['old'] && 1 === $p['months'] ) : ?>&nbsp;<?php endif; ?></p>
@@ -52,12 +52,13 @@ $show_head = ! isset( $args['head'] ) || $args['head'];
 		<?php
 		$opts = array();
 		foreach ( array(
-			array( 'PSL-KONSULTACJA', 149, 'Pierwsza konsultacja' ),
-			array( 'PSL-KONTYNUACJA', 129, 'Kontynuacja (kolejna konsultacja)' ),
+			array( 'PSL-KONSULTACJA', 149, 'Pierwsza konsultacja', 'jednorazowa' ),
+			array( 'PSL-KONTYNUACJA', 129, 'Kontynuacja', 'w trakcie współpracy, tyle razy, ile potrzebujesz' ),
 		) as $o ) {
 			$sp     = function_exists( 'psl_product' ) ? psl_product( $o[0] ) : null;
 			$opts[] = array(
 				'label' => $o[2],
+				'note'  => $o[3],
 				'price' => $sp ? (float) $sp->get_price() : $o[1],
 				'url'   => function_exists( 'psl_buy_url' ) ? psl_buy_url( $o[0] ) : psl_page_url( 'kontakt' ),
 			);
@@ -65,7 +66,7 @@ $show_head = ! isset( $args['head'] ) || $args['head'];
 		?>
 		<div class="offer-single reveal" data-offer-options>
 			<div class="offer-single__head">
-				<span class="offer-badge offer-badge--static">Pakiet jednorazowy</span>
+				<span class="offer-badge offer-badge--static">Konsultacje</span>
 				<h3><?php echo psl_t( 'coop_consult_title' ); ?></h3>
 				<p><?php echo psl_t( 'coop_consult_lead' ); ?></p>
 				<ul class="check-list">
@@ -79,7 +80,7 @@ $show_head = ! isset( $args['head'] ) || $args['head'];
 				<?php foreach ( $opts as $i => $o ) : ?>
 					<label class="offer-option">
 						<input type="radio" name="psl_consult_option" value="<?php echo (int) $i; ?>" data-price="<?php echo esc_attr( number_format( $o['price'], 0, ',', ' ' ) ); ?>" data-url="<?php echo esc_url( $o['url'] ); ?>"<?php checked( 0, $i ); ?>>
-						<span><?php echo esc_html( $o['label'] ); ?></span>
+						<span><?php echo esc_html( $o['label'] ); ?><small><?php echo esc_html( $o['note'] ); ?></small></span>
 						<b><?php echo esc_html( number_format( $o['price'], 0, ',', ' ' ) ); ?> zł</b>
 					</label>
 				<?php endforeach; ?>

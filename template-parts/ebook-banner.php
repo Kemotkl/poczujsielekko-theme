@@ -1,6 +1,6 @@
 <?php
 /**
- * Zielony baner e-booka „Talerz bez zgadywania”.
+ * Zielony baner e-booka „Talerz bez zgadywania”. Grafika: Dostosuj → Strona główna → „Baner e-booka – grafika”.
  *
  * @package psl
  */
@@ -9,7 +9,7 @@ $io     = function_exists( 'psl_product' ) ? psl_product( 'PSL-EBOOK-IO' ) : nul
 $url    = $talerz ? $talerz->get_permalink() : psl_shop_url();
 ?>
 <div class="ebook-banner reveal">
-	<a class="ebook-cover" href="<?php echo esc_url( $url ); ?>" tabindex="-1" aria-hidden="true"><?php list( $cover, $cw, $ch ) = function_exists( 'psl_product_cover' ) ? psl_product_cover( $talerz, 'ebook-talerz.webp', 640, 897 ) : array( PSL_URI . '/assets/img/ebook-talerz.webp', 640, 897 ); ?><img src="<?php echo esc_url( $cover ); ?>" alt="Okładka e-booka „Talerz bez zgadywania”" width="<?php echo (int) $cw; ?>" height="<?php echo (int) $ch; ?>" loading="lazy"></a>
+	<a class="ebook-cover" href="<?php echo esc_url( $url ); ?>" tabindex="-1" aria-hidden="true"><img src="<?php echo psl_t_img( 'home_ebook_img', 'ebook-talerz-tablet.webp' ); ?>" alt="E-book „Talerz bez zgadywania” na tablecie" width="590" height="758" loading="lazy"></a>
 	<div class="ebook-text">
 		<span class="eyebrow">Nowy e-book</span>
 		<h2>Talerz bez zgadywania</h2>

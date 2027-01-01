@@ -83,7 +83,7 @@ add_action( 'init', function () {
  * Plain editor (no block editor) for these short items.
  */
 add_filter( 'use_block_editor_for_post_type', function ( $use, $type ) {
-	return in_array( $type, array( 'psl_opinion', 'psl_meta', 'psl_faq' ), true ) ? false : $use;
+	return in_array( $type, array( 'psl_opinion', 'psl_meta', 'psl_faq', 'psl_cert' ), true ) ? false : $use;
 }, 10, 2 );
 
 /**
@@ -93,6 +93,7 @@ add_filter( 'enter_title_here', function ( $text, $post ) {
 	$map = array(
 		'psl_opinion' => 'Imię i opis, np. Anna, Menedżer marketingu, 35',
 		'psl_meta'    => 'Imię, np. Angelika',
+		'psl_cert'    => 'Nazwa certyfikatu, np. Dietetyka kliniczna – kurs',
 		'psl_faq'     => 'Pytanie, np. Masz ciągłą ochotę na słodycze?',
 	);
 	return isset( $map[ $post->post_type ] ) ? $map[ $post->post_type ] : $text;
@@ -105,7 +106,7 @@ add_action( 'edit_form_after_title', function ( $post ) {
 	$hints = array(
 		'psl_opinion' => 'Wpisz poniżej treść opinii (bez cudzysłowów). Kolejność ustawisz w polu „Kolejność” po prawej (mniejsza liczba = wyżej).',
 		'psl_faq'     => 'Wpisz poniżej odpowiedź na pytanie. Pierwsze pytanie na liście jest od razu rozwinięte.',
-		'psl_meta'    => 'Dodaj zdjęcie „przed” i „po” oraz opis poniżej. Kolejność ustawisz w polu „Kolejność” po prawej.',
+		'psl_meta'    => 'Wpisz powyżej imię, uzupełnij pola poniżej i kliknij „Opublikuj” po prawej. Kolejność ustawisz w polu „Kolejność” (mniejsza liczba = wyżej).',
 	);
 	if ( isset( $hints[ $post->post_type ] ) ) {
 		echo '<p class="psl-hint">' . esc_html( $hints[ $post->post_type ] ) . '</p>';
@@ -117,36 +118,127 @@ add_action( 'edit_form_after_title', function ( $post ) {
  */
 function psl_meta_fields() {
 	return array(
-		'effect' => array( 'Opis efektu', 'np. Redukcja masy ciała po ciąży' ),
-		'time'   => array( 'Czas współpracy', 'np. 5 miesięcy' ),
-		'kg'     => array( 'Wynik (kg)', 'np. -15 kg' ),
+		'kg'   => array( 'Wynik w kg (zielone kółko)', 'np. -15 kg' ),
+		'cm'   => array( 'Wynik w cm (pomarańczowe kółko)', 'np. -75 cm – puste = strzałka' ),
+		'time' => array( 'Czas metamorfozy', 'np. 8 mies.' ),
+		'gen'  => array( 'Imię w nagłówku historii (kogo?)', 'np. Weroniki → „Poznaj historię Weroniki”' ),
 	);
 }
 
 add_action( 'add_meta_boxes', function () {
-	add_meta_box( 'psl_meta_box', 'Zdjęcia i opis', 'psl_meta_box_html', 'psl_meta', 'normal', 'high' );
+	add_meta_box( 'psl_meta_box', 'Metamorfoza krok po kroku', 'psl_meta_box_html', 'psl_meta', 'normal', 'high' );
 } );
+
+/**
+ * Dłuższe teksty: krótki opis na karcie i historia na podstronie Metamorfozy.
+ */
+function psl_meta_textareas() {
+	return array(
+		'effect' => array( 'Krótki opis na karcie', 'np. Po ciąży znów jest wysportowana i lżejsza o 15 kg.', 3 ),
+		'story1' => array( 'Historia – obok zdjęcia „przed”', 'Skąd startowała ta osoba? Z czym przyszła? Nowa linia = nowy akapit.', 7 ),
+		'story2' => array( 'Historia – obok zdjęcia „po”', 'Jak przebiegała współpraca i co udało się osiągnąć?', 7 ),
+	);
+}
+
+/**
+ * Jedno pole metamorfozy (panel i formularz na stronie).
+ */
+function psl_meta_field_html( $k, $post_id ) {
+	$inputs = psl_meta_fields();
+	$areas  = psl_meta_textareas();
+	$v      = $post_id ? get_post_meta( $post_id, '_psl_' . $k, true ) : '';
+	$f      = isset( $inputs[ $k ] ) ? $inputs[ $k ] : $areas[ $k ];
+	$attr   = 'id="psl_' . esc_attr( $k ) . '" name="psl_' . esc_attr( $k ) . '" placeholder="' . esc_attr( $f[1] ) . '"';
+	echo '<p class="psl-f psl-f--' . esc_attr( $k ) . '"><label for="psl_' . esc_attr( $k ) . '">' . esc_html( $f[0] ) . '</label>';
+	if ( isset( $inputs[ $k ] ) ) {
+		echo '<input type="text" ' . $attr . ' value="' . esc_attr( $v ) . '">'; // phpcs:ignore
+	} else {
+		echo '<textarea rows="' . (int) $f[2] . '" ' . $attr . '>' . esc_textarea( $v ) . '</textarea>'; // phpcs:ignore
+	}
+	echo '</p>';
+}
+
+function psl_meta_checks_html( $post_id ) {
+	foreach ( array(
+		'time_on' => array( 'Pokaż czas metamorfozy na stronie', ! $post_id || '0' !== get_post_meta( $post_id, '_psl_time_on', true ) ),
+		'ongoing' => array( 'Współpraca nadal trwa (zamiast „Po” pokaże się „W trakcie współpracy”)', $post_id && '1' === get_post_meta( $post_id, '_psl_ongoing', true ) ),
+	) as $k => $f ) {
+		echo '<p class="psl-f"><label class="psl-check"><input type="checkbox" name="psl_' . esc_attr( $k ) . '" value="1"' . checked( true, $f[1], false ) . '> ' . esc_html( $f[0] ) . '</label></p>';
+	}
+}
+
+/**
+ * Zapis tekstów i pól wyboru z $_POST (uprawnienia i nonce sprawdza wywołujący).
+ */
+function psl_meta_save_fields( $post_id ) {
+	// phpcs:disable WordPress.Security.NonceVerification
+	foreach ( array_keys( psl_meta_fields() ) as $k ) {
+		if ( isset( $_POST[ 'psl_' . $k ] ) ) {
+			update_post_meta( $post_id, '_psl_' . $k, sanitize_text_field( wp_unslash( $_POST[ 'psl_' . $k ] ) ) );
+		}
+	}
+	foreach ( array_keys( psl_meta_textareas() ) as $k ) {
+		if ( isset( $_POST[ 'psl_' . $k ] ) ) {
+			update_post_meta( $post_id, '_psl_' . $k, sanitize_textarea_field( wp_unslash( $_POST[ 'psl_' . $k ] ) ) );
+		}
+	}
+	foreach ( array( 'time_on', 'ongoing' ) as $k ) {
+		update_post_meta( $post_id, '_psl_' . $k, empty( $_POST[ 'psl_' . $k ] ) ? '0' : '1' );
+	}
+	// phpcs:enable
+}
 
 function psl_meta_box_html( $post ) {
 	wp_nonce_field( 'psl_meta_save', 'psl_meta_nonce' );
-	echo '<div class="psl-meta-images">';
-	foreach ( array( 'before' => 'Zdjęcie „przed”', 'after' => 'Zdjęcie „po”' ) as $k => $label ) {
-		$id  = (int) get_post_meta( $post->ID, '_psl_' . $k, true );
-		$src = $id ? wp_get_attachment_image_url( $id, 'medium' ) : '';
-		echo '<div class="psl-img-field">';
-		echo '<strong>' . esc_html( $label ) . '</strong>';
-		echo '<div class="psl-img-preview">' . ( $src ? '<img src="' . esc_url( $src ) . '" alt="">' : '<span>Brak zdjęcia</span>' ) . '</div>';
-		echo '<input type="hidden" name="psl_' . esc_attr( $k ) . '" value="' . (int) $id . '">';
-		echo '<button type="button" class="button psl-img-pick">Wybierz zdjęcie</button> ';
-		echo '<button type="button" class="button-link psl-img-remove"' . ( $id ? '' : ' hidden' ) . '>Usuń</button>';
-		echo '</div>';
-	}
-	echo '</div><table class="form-table" role="presentation">';
-	foreach ( psl_meta_fields() as $k => $f ) {
-		$v = get_post_meta( $post->ID, '_psl_' . $k, true );
-		echo '<tr><th><label for="psl_' . esc_attr( $k ) . '">' . esc_html( $f[0] ) . '</label></th><td><input class="regular-text" type="text" id="psl_' . esc_attr( $k ) . '" name="psl_' . esc_attr( $k ) . '" value="' . esc_attr( $v ) . '" placeholder="' . esc_attr( $f[1] ) . '"></td></tr>';
-	}
-	echo '</table>';
+	$field = function ( $k ) use ( $post ) {
+		psl_meta_field_html( $k, $post->ID );
+	};
+	?>
+	<style>
+		.psl-meta-images,.psl-row{display:flex;flex-wrap:wrap;gap:20px}
+		.psl-step{font-size:15px;margin:26px 0 10px;padding-top:18px;border-top:1px solid #dcdcde}
+		.psl-step:first-of-type{border:0;margin-top:6px;padding-top:0}
+		.psl-img-field{width:210px}
+		.psl-img-preview{width:210px;height:280px;margin:8px 0;border:2px dashed #c3c4c7;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:#f6f7f7;color:#646970}
+		.psl-img-preview img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+		.psl-f{margin:0 0 14px;flex:1 1 200px}
+		.psl-f label{display:block;font-weight:600;margin-bottom:5px}
+		.psl-f label.psl-check{font-weight:400;margin:0}
+		.psl-f input[type=text],.psl-f textarea{width:100%}
+	</style>
+	<h3 class="psl-step">1. Zdjęcia „przed” i „po”</h3>
+	<div class="psl-meta-images">
+		<?php
+		foreach ( array( 'before' => 'Zdjęcie „przed”', 'after' => 'Zdjęcie „po”' ) as $k => $label ) {
+			$id  = (int) get_post_meta( $post->ID, '_psl_' . $k, true );
+			$src = $id ? wp_get_attachment_image_url( $id, 'medium_large' ) : '';
+			echo '<div class="psl-img-field">';
+			echo '<strong>' . esc_html( $label ) . '</strong>';
+			echo '<div class="psl-img-preview">' . ( $src ? '<img src="' . esc_url( $src ) . '" alt="">' : '<span>Brak zdjęcia</span>' ) . '</div>';
+			echo '<input type="hidden" name="psl_' . esc_attr( $k ) . '" value="' . (int) $id . '">';
+			echo '<button type="button" class="button psl-img-pick">Dodaj lub zmień zdjęcie</button> ';
+			echo '<button type="button" class="button-link psl-img-remove"' . ( $id ? '' : ' hidden' ) . '>Usuń</button>';
+			echo '</div>';
+		}
+		?>
+	</div>
+	<p class="description">Najlepiej pionowe. Kadr w ramce jest taki sam jak na stronie. Metamorfoza pokaże się, gdy są oba zdjęcia.</p>
+
+	<h3 class="psl-step">2. Karta: wyniki i krótki opis</h3>
+	<div class="psl-row"><?php $field( 'kg' ); $field( 'cm' ); $field( 'time' ); ?></div>
+	<?php
+	psl_meta_checks_html( $post->ID );
+	$field( 'effect' );
+	?>
+
+	<h3 class="psl-step">3. Historia na podstronie „Metamorfozy” (nieobowiązkowa)</h3>
+	<?php
+	$field( 'gen' );
+	$field( 'story1' );
+	$field( 'story2' );
+	?>
+	<p class="description">Link „Poznaj moją historię” pojawi się na karcie, gdy wpiszesz historię. Puste pola po prostu się nie pokazują.</p>
+	<?php
 }
 
 add_action( 'save_post_psl_meta', function ( $post_id ) {
@@ -164,11 +256,7 @@ add_action( 'save_post_psl_meta', function ( $post_id ) {
 			update_post_meta( $post_id, '_psl_' . $k, absint( $_POST[ 'psl_' . $k ] ) );
 		}
 	}
-	foreach ( array_keys( psl_meta_fields() ) as $k ) {
-		if ( isset( $_POST[ 'psl_' . $k ] ) ) {
-			update_post_meta( $post_id, '_psl_' . $k, sanitize_text_field( wp_unslash( $_POST[ 'psl_' . $k ] ) ) );
-		}
-	}
+	psl_meta_save_fields( $post_id );
 } );
 
 /**
@@ -180,7 +268,7 @@ add_action( 'admin_enqueue_scripts', function ( $hook ) {
 		return;
 	}
 	wp_enqueue_media();
-	wp_add_inline_script( 'jquery-core', "jQuery(function($){\$(document).on('click','.psl-img-pick',function(e){e.preventDefault();var box=\$(this).closest('.psl-img-field');var f=wp.media({title:'Wybierz zdjęcie',button:{text:'Użyj tego zdjęcia'},library:{type:'image'},multiple:false});f.on('select',function(){var a=f.state().get('selection').first().toJSON();var u=(a.sizes&&a.sizes.medium?a.sizes.medium.url:a.url);box.find('input').val(a.id);box.find('.psl-img-preview').html('<img src=\"'+u+'\" alt=\"\">');box.find('.psl-img-remove').prop('hidden',false);});f.open();});\$(document).on('click','.psl-img-remove',function(e){e.preventDefault();var box=\$(this).closest('.psl-img-field');box.find('input').val('0');box.find('.psl-img-preview').html('<span>Brak zdjęcia</span>');\$(this).prop('hidden',true);});});" );
+	wp_add_inline_script( 'jquery-core', "jQuery(function($){\$(document).on('click','.psl-img-pick',function(e){e.preventDefault();var box=\$(this).closest('.psl-img-field');var f=wp.media({title:'Wybierz zdjęcie',button:{text:'Użyj tego zdjęcia'},library:{type:'image'},multiple:false});f.on('select',function(){var a=f.state().get('selection').first().toJSON();var u=(a.sizes&&a.sizes.medium_large?a.sizes.medium_large.url:a.url);box.find('input').val(a.id);box.find('.psl-img-preview').html('<img src=\"'+u+'\" alt=\"\">');box.find('.psl-img-remove').prop('hidden',false);});f.open();});\$(document).on('click','.psl-img-remove',function(e){e.preventDefault();var box=\$(this).closest('.psl-img-field');box.find('input').val('0');box.find('.psl-img-preview').html('<span>Brak zdjęcia</span>');\$(this).prop('hidden',true);});});" );
 } );
 
 /**
@@ -220,7 +308,7 @@ foreach ( array( 'psl_opinion', 'psl_faq' ) as $psl_type ) {
  * Admin lists sorted by order.
  */
 add_action( 'pre_get_posts', function ( $q ) {
-	if ( is_admin() && $q->is_main_query() && in_array( $q->get( 'post_type' ), array( 'psl_opinion', 'psl_meta', 'psl_faq' ), true ) && ! $q->get( 'orderby' ) ) {
+	if ( is_admin() && $q->is_main_query() && in_array( $q->get( 'post_type' ), array( 'psl_opinion', 'psl_meta', 'psl_faq', 'psl_cert' ), true ) && ! $q->get( 'orderby' ) ) {
 		$q->set( 'orderby', array( 'menu_order' => 'ASC', 'date' => 'ASC' ) );
 	}
 } );

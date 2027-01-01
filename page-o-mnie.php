@@ -28,16 +28,23 @@ the_post();
 	</div>
 </section>
 
+<?php $certs = psl_certs(); ?>
+<?php if ( $certs ) : ?>
 <section class="section section--tight-top">
 	<div class="container center">
 		<span class="eyebrow eyebrow--rule">Certyfikaty</span>
 		<div class="certs">
-			<div class="cert reveal"><img src="<?php echo psl_img( 'cert-mz.webp' ); ?>" alt="Ministerstwo Zdrowia" loading="lazy"></div>
-			<div class="cert reveal"><img src="<?php echo psl_img( 'cert-uw.webp' ); ?>" alt="Uniwersytet Warszawski" loading="lazy"></div>
-			<div class="cert reveal"><img src="<?php echo psl_img( 'cert-vizja.webp' ); ?>" alt="Vizja University" loading="lazy"></div>
+			<?php foreach ( $certs as $c ) : ?>
+				<?php if ( $c['full'] ) : ?>
+					<a class="cert cert--doc reveal" href="<?php echo esc_url( $c['full'] ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( 'Powiększ: ' . $c['title'] ); ?>"><span class="cert-img"><img src="<?php echo esc_url( $c['url'] ); ?>" alt="" loading="lazy"></span><span class="cert-name"><?php echo esc_html( $c['title'] ); ?></span></a>
+				<?php else : ?>
+					<div class="cert reveal"><img src="<?php echo esc_url( $c['url'] ); ?>" alt="<?php echo esc_attr( $c['title'] ); ?>" loading="lazy"></div>
+				<?php endif; ?>
+			<?php endforeach; ?>
 		</div>
 	</div>
 </section>
+<?php endif; ?>
 
 <?php get_template_part( 'template-parts/my-story' ); ?>
 <?php get_template_part( 'template-parts/testimonials' ); ?>
