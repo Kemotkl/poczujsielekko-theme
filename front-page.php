@@ -8,14 +8,11 @@ get_header();
 $coop_url = psl_page_url( 'wspolpraca' );
 ?>
 <section class="hero">
-	<div class="hero-photo">
+	<div class="hero-photo<?php echo psl_t_img_custom( 'home_hero_img' ) ? '' : ' hero-photo--ola'; ?>">
 		<?php if ( psl_t_img_custom( 'home_hero_img' ) ) : ?>
 			<img src="<?php echo psl_t_img( 'home_hero_img', 'ola.webp' ); ?>" alt="Aleksandra Łapanowska – dietetyczka" width="900" height="900" fetchpriority="high">
 		<?php else : ?>
-		<picture>
-			<source media="(min-width: 961px)" srcset="<?php echo psl_img( 'ola-hero.webp' ); ?>">
-			<img src="<?php echo psl_img( 'ola.webp' ); ?>" alt="Aleksandra Łapanowska – dietetyczka" width="900" height="900" fetchpriority="high">
-		</picture>
+		<img src="<?php echo psl_img( 'ola-2.webp' ); ?>" alt="Aleksandra Łapanowska – dietetyczka" width="1080" height="987" fetchpriority="high">
 		<?php endif; ?>
 	</div>
 	<div class="container">
@@ -95,7 +92,7 @@ $coop_url = psl_page_url( 'wspolpraca' );
 			<a class="btn btn--outline" href="<?php echo esc_url( $coop_url ); ?>">Zobacz współpracę <?php echo psl_line_icon( 'arrow', 14, 2 ); // phpcs:ignore ?></a>
 		</div>
 		<div class="split-media reveal">
-			<img src="<?php echo psl_t_img( 'home_duo1_img', 'wspolpraca-plan.webp' ); ?>" alt="<?php echo psl_t_img_alt( 'home_duo1_img', 'Współpraca w telefonie: jadłospis na dziś, rozmowa z dietetyczką, lista zakupów i wykres postępów' ); ?>" width="1200" height="900" loading="lazy">
+			<img src="<?php echo psl_t_img( 'home_duo1_img', 'wspolpraca-plan-2.webp' ); ?>" alt="<?php echo psl_t_img_alt( 'home_duo1_img', 'Współpraca w telefonie: jadłospis na dziś, rozmowa z dietetyczką, lista zakupów i wykres postępów' ); ?>" width="1200" height="900" loading="lazy">
 		</div>
 	</div>
 </section>
