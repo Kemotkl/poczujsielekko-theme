@@ -9,7 +9,7 @@ $eyebrow = isset( $args['eyebrow'] ) ? $args['eyebrow'] : '';
 $lead    = isset( $args['lead'] ) ? $args['lead'] : '';
 $image   = isset( $args['image'] ) ? $args['image'] : '';
 ?>
-<section class="page-hero<?php echo $image ? ' page-hero--img' : ''; ?>">
+<section class="page-hero<?php echo $image ? ' page-hero--img' : ''; ?><?php echo isset( $args['class'] ) ? ' ' . esc_attr( $args['class'] ) : ''; ?>">
 	<?php echo psl_leaf_deco( 'leaf-deco--hero' ); // phpcs:ignore ?>
 	<div class="container page-hero__inner">
 		<div class="page-hero__text">

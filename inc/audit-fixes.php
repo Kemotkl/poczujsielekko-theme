@@ -143,7 +143,7 @@ add_action( 'wp_head', function () {
 		'name'     => 'Aleksandra Łapanowska',
 		'jobTitle' => 'Dietetyk',
 		'url'      => psl_page_url( 'o-mnie' ),
-		'image'    => psl_img( 'ola.webp' ),
+		'image'    => psl_img( 'ola-2.webp' ),
 		'worksFor' => array( '@id' => $home . '#firma' ),
 	);
 	if ( $social ) {
@@ -155,7 +155,7 @@ add_action( 'wp_head', function () {
 		'name'        => 'Poczuj się lekko – Dietetyk Aleksandra Łapanowska',
 		'url'         => $home,
 		'logo'        => psl_img( 'logo.webp' ),
-		'image'       => psl_img( 'ola.webp' ),
+		'image'       => psl_img( 'ola-2.webp' ),
 		'description' => 'Dietetyk online: indywidualne jadłospisy, pomoc w insulinooporności, Hashimoto i PCOS, e-booki i gotowe diety.',
 		'areaServed'  => array( '@type' => 'Country', 'name' => 'Polska' ),
 		'founder'     => array( '@id' => $home . '#aleksandra' ),

@@ -29,7 +29,7 @@ if ( ! $both && '' === $text1 && '' === $text2 ) {
 		get_template_part( 'template-parts/story', null, array(
 			'title'        => 'Poznaj moją historię',
 			'before'       => $both ? wp_get_attachment_image( $before, 'large', false, array( 'alt' => 'Aleksandra – przed', 'loading' => 'lazy' ) ) : '<img src="' . psl_img( 'blog-salad.webp' ) . '" alt="" width="800" height="796" loading="lazy">',
-			'after'        => $both ? wp_get_attachment_image( $after, 'large', false, array( 'alt' => 'Aleksandra – po', 'loading' => 'lazy' ) ) : '<img src="' . psl_img( 'ola.webp' ) . '" alt="Aleksandra Łapanowska" width="900" height="900" loading="lazy">',
+			'after'        => $both ? wp_get_attachment_image( $after, 'large', false, array( 'alt' => 'Aleksandra – po', 'loading' => 'lazy' ) ) : '<img src="' . psl_img( 'ola-2.webp' ) . '" alt="Aleksandra Łapanowska" width="1080" height="987" loading="lazy">',
 			'before_label' => $both ? 'Przed' : '',
 			'after_label'  => $both ? 'Po' : '',
 			'text1'        => $text1,

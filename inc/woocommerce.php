@@ -39,6 +39,13 @@ function psl_product_cover( $p, $fallback, $w = 584, $h = 838 ) {
 }
 
 /**
+ * Wysokie zdjęcie (np. 1080×1920) to makieta tabletu na białym tle: pokazujemy ją bez ramki książki.
+ */
+function psl_cover_is_mockup( $w, $h ) {
+	return $w > 0 && $h / $w > 1.6;
+}
+
+/**
  * Krótki opis produktu z panelu (bez HTML), a gdy pusty – tekst zapasowy.
  */
 function psl_product_blurb( $p, $fallback ) {
